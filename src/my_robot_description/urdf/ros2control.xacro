@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+
+  <!-- ===================== -->
+  <!-- GAZEBO MATERIALS -->
+  <!-- ===================== -->
+  <gazebo reference="ground_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="base_link">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="shoulder_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  <gazebo reference="elbow_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="wrist_roll_link">
+    <material>Gazebo/Orange</material>
+  </gazebo>
+  <gazebo reference="wrist_pitch_link">
+    <material>Gazebo/Grey</material>
+  </gazebo>
+  <gazebo reference="right_gear_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+  <gazebo reference="left_gear_link">
+    <material>Gazebo/DarkGrey</material>
+  </gazebo>
+
+  <gazebo reference="right_jaw_link">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+  <gazebo reference="left_jaw_link">
+    <material>Gazebo/Yellow</material>
+  </gazebo>
+
+</robot>
