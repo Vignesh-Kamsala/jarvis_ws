@@ -1,0 +1,43 @@
+# Controller Manager Configuration
+# Following Jaka ZU5 pattern for ROS2 Control
+
+controller_manager:
+  ros__parameters:
+    update_rate: 1000  # Hz - high update rate for smooth motion
+
+    # Joint Trajectory Controller for arm
+    my_robot_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    # Joint State Broadcaster - publishes joint states to /joint_states
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+# Joint Trajectory Controller Configuration
+my_robot_controller:
+  ros__parameters:
+    joints:
+      - joint_1
+      - joint_2
+      - joint_3
+      - joint_4
+      - joint_5
+      - joint_6
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    # Tolerances for trajectory execution
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+
+    allow_partial_joints_goal: false
+    open_loop_control: false
+    
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0

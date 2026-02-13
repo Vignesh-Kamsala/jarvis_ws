@@ -1,0 +1,100 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+
+  <!-- ===================== -->
+  <!-- ROS2 CONTROL HARDWARE INTERFACE -->
+  <!-- ===================== -->
+  <ros2_control name="my_robot_control" type="system">
+    <hardware>
+      <xacro:if value="$(arg use_gazebo)">
+        <!-- For Gazebo Ignition simulation -->
+        <plugin>ign_ros2_control/IgnitionSystem</plugin>
+      </xacro:if>
+      <xacro:if value="$(arg use_rviz_sim)">
+        <!-- For RViz mock simulation (joint_state_publisher_gui) -->
+        <plugin>mock_components/GenericSystem</plugin>
+      </xacro:if>
+    </hardware>
+
+    <!-- Arm joints -->
+    <joint name="joint_1">
+      <command_interface name="position">
+        <param name="min">-3.14159</param>
+        <param name="max">3.14159</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_2">
+      <command_interface name="position">
+        <param name="min">-3.14159</param>
+        <param name="max">3.14159</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_3">
+      <command_interface name="position">
+        <param name="min">-3.14159</param>
+        <param name="max">3.14159</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_4">
+      <command_interface name="position">
+        <param name="min">-3.14159</param>
+        <param name="max">3.14159</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint_5">
+      <command_interface name="position">
+        <param name="min">-3.14159</param>
+        <param name="max">3.14159</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <!-- Gripper motor (joint_6 controls right_gear) -->
+    <joint name="joint_6">
+      <command_interface name="position">
+        <param name="min">-0.8</param>
+        <param name="max">0.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <!-- Left gripper gear (controlled separately since mimic not supported) -->
+    <joint name="left_gear_joint">
+      <command_interface name="position">
+        <param name="min">-0.8</param>
+        <param name="max">0.8</param>
+      </command_interface>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- ===================== -->
+  <!-- GAZEBO IGN_ROS2_CONTROL PLUGIN -->
+  <!-- This plugin connects Gazebo to ROS2 Control -->
+  <!-- ===================== -->
+  <xacro:if value="$(arg use_gazebo)">
+    <gazebo>
+      <plugin filename="ign_ros2_control-system" name="ign_ros2_control::IgnitionROS2ControlPlugin">
+        <parameters>$(find robot_controller)/config/controllers.yaml</parameters>
+        <robot_param>robot_description</robot_param>
+        <robot_param_node>robot_state_publisher</robot_param_node>
+      </plugin>
+    </gazebo>
+  </xacro:if>
+
+</robot>

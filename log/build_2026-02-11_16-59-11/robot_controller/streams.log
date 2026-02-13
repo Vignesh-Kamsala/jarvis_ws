@@ -1,0 +1,98 @@
+[0.013s] Invoking command in '/home/troy/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake /home/troy/jarvis_ws/src/robot_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/troy/jarvis_ws/install/robot_controller
+[0.066s] -- The C compiler identification is GNU 11.4.0
+[0.125s] -- The CXX compiler identification is GNU 11.4.0
+[0.134s] -- Detecting C compiler ABI info
+[0.329s] -- Detecting C compiler ABI info - done
+[0.337s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.337s] -- Detecting C compile features
+[0.338s] -- Detecting C compile features - done
+[0.341s] -- Detecting CXX compiler ABI info
+[0.435s] -- Detecting CXX compiler ABI info - done
+[0.445s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.445s] -- Detecting CXX compile features
+[0.445s] -- Detecting CXX compile features - done
+[0.449s] -- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+[0.620s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[0.701s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.750s] -- Found rclpy: 3.3.19 (/opt/ros/humble/share/rclpy/cmake)
+[0.753s] -- Found sensor_msgs: 4.9.0 (/opt/ros/humble/share/sensor_msgs/cmake)
+[0.804s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[0.813s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[0.826s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[0.846s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.870s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.950s] -- Found trajectory_msgs: 4.9.0 (/opt/ros/humble/share/trajectory_msgs/cmake)
+[0.969s] -- Found control_msgs: 4.8.0 (/opt/ros/humble/share/control_msgs/cmake)
+[1.037s] -- Found controller_manager: 2.53.0 (/opt/ros/humble/share/controller_manager/cmake)
+[1.170s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[1.175s] -- Found rmw_fastrtps_cpp: 6.2.9 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[1.210s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.276s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[1.279s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.303s] -- Found FastRTPS: /opt/ros/humble/include  
+[1.307s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.318s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[1.334s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.347s] -- Looking for pthread.h
+[1.438s] -- Looking for pthread.h - found
+[1.438s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[1.532s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[1.533s] -- Found Threads: TRUE  
+[1.647s] -- Found joint_trajectory_controller: 2.52.0 (/opt/ros/humble/share/joint_trajectory_controller/cmake)
+[1.738s] -- Found joint_state_broadcaster: 2.52.0 (/opt/ros/humble/share/joint_state_broadcaster/cmake)
+[1.873s] -- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.984s] -- Added test 'flake8' to check Python code syntax and style conventions
+[1.985s] -- Added test 'lint_cmake' to check CMake code style
+[1.986s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[1.988s] -- Added test 'xmllint' to check XML markup files
+[1.990s] -- Configuring done
+[1.996s] -- Generating done
+[2.000s] -- Build files have been written to: /home/troy/jarvis_ws/build/robot_controller
+[2.012s] Invoked command in '/home/troy/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake /home/troy/jarvis_ws/src/robot_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/troy/jarvis_ws/install/robot_controller
+[2.014s] Invoking command in '/home/troy/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/robot_controller -- -j22 -l22
+[2.083s] Built target ament_cmake_python_symlink_robot_controller
+[2.400s] running egg_info
+[2.401s] creating robot_controller.egg-info
+[2.401s] writing robot_controller.egg-info/PKG-INFO
+[2.401s] writing dependency_links to robot_controller.egg-info/dependency_links.txt
+[2.401s] writing top-level names to robot_controller.egg-info/top_level.txt
+[2.401s] writing manifest file 'robot_controller.egg-info/SOURCES.txt'
+[2.404s] reading manifest file 'robot_controller.egg-info/SOURCES.txt'
+[2.404s] writing manifest file 'robot_controller.egg-info/SOURCES.txt'
+[2.433s] Built target ament_cmake_python_build_robot_controller_egg
+[2.447s] Invoked command in '/home/troy/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/robot_controller -- -j22 -l22
+[2.460s] Invoking command in '/home/troy/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/robot_controller
+[2.468s] -- Install configuration: ""
+[2.469s] -- Execute custom install script
+[2.469s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller//launch/gripper_controller.launch.py
+[2.479s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller//launch/robot_controller.launch.py
+[2.490s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller//config/controllers.yaml
+[2.500s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/pythonpath.sh
+[2.510s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/pythonpath.dsv
+[2.520s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/PKG-INFO
+[2.530s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/SOURCES.txt
+[2.539s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/dependency_links.txt
+[2.547s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/top_level.txt
+[2.556s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/__init__.py
+[2.566s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/gripper_controller.py
+[2.575s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/mimic_joint_publisher.py
+[2.587s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/lib/robot_controller/gripper_controller.py
+[2.597s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/lib/robot_controller/mimic_joint_publisher.py
+[2.606s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/ament_index/resource_index/package_run_dependencies/robot_controller
+[2.615s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/ament_index/resource_index/parent_prefix_path/robot_controller
+[2.625s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/ament_prefix_path.sh
+[2.635s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/ament_prefix_path.dsv
+[2.645s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/path.sh
+[2.656s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/environment/path.dsv
+[2.665s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.bash
+[2.675s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.sh
+[2.684s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.zsh
+[2.696s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.dsv
+[2.706s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/package.dsv
+[2.717s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/ament_index/resource_index/packages/robot_controller
+[2.729s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/cmake/robot_controllerConfig.cmake
+[2.738s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/cmake/robot_controllerConfig-version.cmake
+[2.749s] -- Symlinking: /home/troy/jarvis_ws/install/robot_controller/share/robot_controller/package.xml
+[2.806s] Listing '/home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller'...
+[2.806s] Compiling '/home/troy/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/mimic_joint_publisher.py'...
+[2.815s] Invoked command in '/home/troy/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/troy/jarvis_ws/install/my_robot_description:/home/troy/jaka_ros2/install/jaka_zu7_moveit_config:/home/troy/jaka_ros2/install/jaka_zu5_moveit_config:/home/troy/jaka_ros2/install/jaka_zu3_moveit_config:/home/troy/jaka_ros2/install/jaka_zu30_moveit_config:/home/troy/jaka_ros2/install/jaka_zu20_moveit_config:/home/troy/jaka_ros2/install/jaka_zu18_moveit_config:/home/troy/jaka_ros2/install/jaka_zu12_moveit_config:/home/troy/jaka_ros2/install/jaka_s7_moveit_config:/home/troy/jaka_ros2/install/jaka_s5_moveit_config:/home/troy/jaka_ros2/install/jaka_s12_moveit_config:/home/troy/jaka_ros2/install/jaka_pro7_moveit_config:/home/troy/jaka_ros2/install/jaka_pro5_moveit_config:/home/troy/jaka_ros2/install/jaka_pro18_moveit_config:/home/troy/jaka_ros2/install/jaka_pro16_moveit_config:/home/troy/jaka_ros2/install/jaka_pro12_moveit_config:/home/troy/jaka_ros2/install/jaka_planner:/home/troy/jaka_ros2/install/jaka_driver:/home/troy/jaka_ros2/install/jaka_msgs:/home/troy/jaka_ros2/install/jaka_minicobo_moveit_config:/home/troy/jaka_ros2/install/jaka_c7_moveit_config:/home/troy/jaka_ros2/install/jaka_c5_moveit_config:/home/troy/jaka_ros2/install/jaka_c12_moveit_config:/home/troy/jaka_ros2/install/jaka_a5_moveit_config:/home/troy/jaka_ros2/install/jaka_a12_moveit_config:/home/troy/jaka_ros2/install/jaka_description:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/robot_controller

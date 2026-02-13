@@ -1,0 +1,13 @@
+Metadata-Version: 2.1
+Name: my-robot-vision
+Version: 0.0.0
+Summary: Color detection package for my_robot vision (RGB object detection)
+Home-page: UNKNOWN
+Maintainer: troy
+Maintainer-email: vigneshchinna191@gmail.com
+License: MIT
+Platform: UNKNOWN
+Provides-Extra: test
+
+UNKNOWN
+

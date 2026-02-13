@@ -1,0 +1,5 @@
+[0.000000] (-) TimerEvent: {}
+[0.000250] (-) JobUnselected: {'identifier': 'my_robot_description'}
+[0.000297] (-) JobUnselected: {'identifier': 'my_robot_moveit'}
+[0.000393] (-) JobUnselected: {'identifier': 'robot_controller'}
+[0.000419] (-) EventReactorShutdown: {}

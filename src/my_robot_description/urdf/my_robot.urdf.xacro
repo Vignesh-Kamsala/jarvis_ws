@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<!--
+  Robot: my_robot
+  Based on: LinkForge v1.2.0 output (2026-02-02)
+  Enhanced for: ROS2 Control + Gazebo Ignition + MoveIt2
+  
+  Gripper mechanism: Single motor drives right_gear which meshes with left_gear.
+  Gears drive the jaws via support links.
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="my_robot">
+
+  <!-- ===================== -->
+  <!-- XACRO ARGUMENTS -->
+  <!-- ===================== -->
+  <xacro:arg name="use_gazebo" default="false"/>
+  <xacro:arg name="use_rviz_sim" default="true"/>
+
+  <xacro:include filename="$(find my_robot_description)/urdf/materials.xacro" />
+  <xacro:include filename="$(find my_robot_description)/urdf/arm.xacro" />
+  <xacro:include filename="$(find my_robot_description)/urdf/ros2control.xacro" />
+  <xacro:include filename="$(find my_robot_description)/urdf/gazebo.xacro" />
+  <xacro:include filename="$(find my_robot_description)/urdf/sensors.xacro" />
+
+</robot>

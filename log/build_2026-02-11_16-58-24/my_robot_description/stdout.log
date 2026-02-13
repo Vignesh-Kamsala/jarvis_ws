@@ -1,0 +1,79 @@
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Override CMake install command with custom implementation using symlinks instead of copying resources
+-- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Added test 'flake8' to check Python code syntax and style conventions
+-- Added test 'lint_cmake' to check CMake code style
+-- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+-- Added test 'xmllint' to check XML markup files
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/troy/jarvis_ws/build/my_robot_description
+-- Install configuration: ""
+-- Execute custom install script
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/display.launch.py
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/gazebo.launch.py
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/arm.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/gazebo.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/materials.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/my_robot.urdf.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/ros2control.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/sensors.xacro
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_support_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_support_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_collision.stl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_visual.mtl
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_visual.obj
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/color_world.sdf
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/empty.world
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/materials/textures/aws_CoffeeTable_01.png
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/model.config
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/model.sdf
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/materials/textures/aws_Trash_01.png
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_collision.DAE
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/model.config
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/model.sdf
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/package_run_dependencies/my_robot_description
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/parent_prefix_path/my_robot_description
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/ament_prefix_path.sh
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/ament_prefix_path.dsv
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/path.sh
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/path.dsv
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.bash
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.sh
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.zsh
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.dsv
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/packages/my_robot_description
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/cmake/my_robot_descriptionConfig.cmake
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/cmake/my_robot_descriptionConfig-version.cmake
+-- Symlinking: /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/package.xml

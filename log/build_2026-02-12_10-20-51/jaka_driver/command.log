@@ -1,0 +1,6 @@
+Invoking command in '/home/troy/jarvis_ws/build/jaka_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/troy/jarvis_ws/jaka_driver -DCMAKE_INSTALL_PREFIX=/home/troy/jarvis_ws/install/jaka_driver
+Invoked command in '/home/troy/jarvis_ws/build/jaka_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake /home/troy/jarvis_ws/jaka_driver -DCMAKE_INSTALL_PREFIX=/home/troy/jarvis_ws/install/jaka_driver
+Invoking command in '/home/troy/jarvis_ws/build/jaka_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/jaka_driver -- -j22 -l22
+Invoked command in '/home/troy/jarvis_ws/build/jaka_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/jaka_driver -- -j22 -l22
+Invoking command in '/home/troy/jarvis_ws/build/jaka_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/jaka_driver
+Invoked command in '/home/troy/jarvis_ws/build/jaka_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/jaka_driver

@@ -1,0 +1,30 @@
+[0.209s] Invoking command in '/home/troy/jarvis_ws/build/jaka_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/troy/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/jaka_driver -- -j22 -l22
+[0.247s] [ 25%] Built target client
+[0.248s] [ 50%] Built target jaka_driver
+[0.251s] [ 75%] Built target sdk_test
+[0.251s] [100%] Built target servoj_demo
+[0.262s] Invoked command in '/home/troy/jarvis_ws/build/jaka_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/troy/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/troy/jarvis_ws/build/jaka_driver -- -j22 -l22
+[0.263s] Invoking command in '/home/troy/jarvis_ws/build/jaka_driver': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/troy/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/jaka_driver
+[0.268s] -- Install configuration: "Debug"
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/lib/jaka_driver/jaka_driver
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/lib/jaka_driver/sdk_test
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/lib/jaka_driver/client
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/lib/jaka_driver/servoj_demo
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/launch
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/launch/robot_start.launch.py
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/ament_index/resource_index/package_run_dependencies/jaka_driver
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/ament_index/resource_index/parent_prefix_path/jaka_driver
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/environment/ament_prefix_path.sh
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/environment/ament_prefix_path.dsv
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/environment/path.sh
+[0.269s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/environment/path.dsv
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/local_setup.bash
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/local_setup.sh
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/local_setup.zsh
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/local_setup.dsv
+[0.270s] -- Installing: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/package.dsv
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/ament_index/resource_index/packages/jaka_driver
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/cmake/jaka_driverConfig.cmake
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/cmake/jaka_driverConfig-version.cmake
+[0.270s] -- Up-to-date: /home/troy/jarvis_ws/install/jaka_driver/share/jaka_driver/package.xml
+[0.271s] Invoked command in '/home/troy/jarvis_ws/build/jaka_driver' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/troy/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/troy/jarvis_ws/build/jaka_driver

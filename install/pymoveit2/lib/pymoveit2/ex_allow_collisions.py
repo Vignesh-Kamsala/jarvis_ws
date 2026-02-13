@@ -1,0 +1,1 @@
+/home/troy/jarvis_ws/src/pymoveit2/examples/ex_allow_collisions.py

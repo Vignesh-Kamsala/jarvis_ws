@@ -1,0 +1,21 @@
+-- Found ament_cmake: 1.3.12 (/opt/ros/humble/share/ament_cmake/cmake)
+-- Found ament_lint_auto: 0.12.14 (/opt/ros/humble/share/ament_lint_auto/cmake)
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/troy/jarvis_ws/build/my_robot_moveit
+-- Install configuration: ""
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/package_run_dependencies/my_robot_moveit
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/parent_prefix_path/my_robot_moveit
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.sh
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.dsv
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.sh
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.dsv
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.bash
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.sh
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.zsh
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.dsv
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.dsv
+-- Up-to-date: /home/troy/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/packages/my_robot_moveit
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig.cmake
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig-version.cmake
+-- Installing: /home/troy/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.xml

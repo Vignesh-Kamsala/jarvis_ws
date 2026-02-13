@@ -1,0 +1,106 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-da9bcb7acb76aef49c82.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.12"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "jaka_driver",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2,
+						3,
+						4,
+						5
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "client::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-client-Debug-e91642e9d6ac32311604.json",
+					"name" : "client",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "jaka_driver::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-jaka_driver-Debug-1ce9c2d60062faabcfff.json",
+					"name" : "jaka_driver",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "jaka_driver_uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-jaka_driver_uninstall-Debug-ef2f4f194a0d9ee480ec.json",
+					"name" : "jaka_driver_uninstall",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "sdk_test::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-sdk_test-Debug-0ac04a58a8a20119d014.json",
+					"name" : "sdk_test",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "servoj_demo::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-servoj_demo-Debug-c60bad502f2e2ca2a727.json",
+					"name" : "servoj_demo",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "uninstall::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-uninstall-Debug-da6a77d979f0d73ecf35.json",
+					"name" : "uninstall",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "/home/troy/jarvis_ws/build/jaka_driver",
+		"source" : "/home/troy/jarvis_ws/jaka_driver"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 3
+	}
+}

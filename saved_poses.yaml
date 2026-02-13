@@ -1,0 +1,35 @@
+close:
+  joint_1: 0.0
+  joint_2: -0.0
+  joint_3: -0.0
+  joint_4: 0.0
+  joint_5: -0.0
+  joint_6: 0.26352
+close_final:
+  joint_1: 0.0
+  joint_2: -0.0
+  joint_3: -0.0
+  joint_4: 0.0
+  joint_5: -0.0
+  joint_6: 0.27296
+red_box:
+  joint_1: 1.633
+  joint_2: 1.11464
+  joint_3: 0.81681
+  joint_4: 0.0
+  joint_5: 0.5592
+  joint_6: -0.0
+red_box_lift_1:
+  joint_1: 0.70309
+  joint_2: 1.11464
+  joint_3: -0.32673
+  joint_4: -0.0754
+  joint_5: -0.76655
+  joint_6: 0.0104
+red_box_drop_1:
+  joint_1: -1.65185
+  joint_2: 1.51048
+  joint_3: -0.32673
+  joint_4: -0.0754
+  joint_5: 0.22619
+  joint_6: -0.08

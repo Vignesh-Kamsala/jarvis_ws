@@ -1,0 +1,1 @@
+urdf;xacro;robot_state_publisher;joint_state_publisher;joint_state_publisher_gui;rviz2;ros2_control;ros2_controllers;controller_manager;joint_trajectory_controller;joint_state_broadcaster;ros_gz_sim;ros_gz_bridge;ros_gz_image;ign_ros2_control;ament_lint_auto;ament_lint_common

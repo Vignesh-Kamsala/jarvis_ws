@@ -1,0 +1,25 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: my_robot_description
+    relative_path: urdf/arm.xacro
+  srdf:
+    relative_path: config/my_robot.srdf
+  package_settings:
+    author_name: troy
+    author_email: vignesh.kamsala@gmail.com
+    generated_timestamp: 1770224500
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity

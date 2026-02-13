@@ -1,0 +1,36 @@
+[0.537s] Invoking command in '/home/troy/jarvis_ws/src/my_robot_vision': PYTHONPATH=/home/troy/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/troy/jarvis_ws/build/my_robot_vision/build install --record /home/troy/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data
+[0.680s] running egg_info
+[0.681s] creating ../../build/my_robot_vision/my_robot_vision.egg-info
+[0.681s] writing ../../build/my_robot_vision/my_robot_vision.egg-info/PKG-INFO
+[0.681s] writing dependency_links to ../../build/my_robot_vision/my_robot_vision.egg-info/dependency_links.txt
+[0.681s] writing entry points to ../../build/my_robot_vision/my_robot_vision.egg-info/entry_points.txt
+[0.681s] writing requirements to ../../build/my_robot_vision/my_robot_vision.egg-info/requires.txt
+[0.682s] writing top-level names to ../../build/my_robot_vision/my_robot_vision.egg-info/top_level.txt
+[0.682s] writing manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+[0.682s] reading manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+[0.682s] writing manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+[0.682s] running build
+[0.682s] running build_py
+[0.682s] creating /home/troy/jarvis_ws/build/my_robot_vision/build
+[0.682s] creating /home/troy/jarvis_ws/build/my_robot_vision/build/lib
+[0.683s] creating /home/troy/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision
+[0.683s] copying my_robot_vision/__init__.py -> /home/troy/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision
+[0.683s] copying my_robot_vision/color_detector.py -> /home/troy/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision
+[0.683s] running install
+[0.683s] running install_lib
+[0.683s] creating /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision
+[0.683s] copying /home/troy/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision/__init__.py -> /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision
+[0.683s] copying /home/troy/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision/color_detector.py -> /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision
+[0.683s] byte-compiling /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__init__.py to __init__.cpython-310.pyc
+[0.683s] byte-compiling /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/color_detector.py to color_detector.cpython-310.pyc
+[0.684s] running install_data
+[0.684s] creating /home/troy/jarvis_ws/install/my_robot_vision/share/ament_index
+[0.684s] creating /home/troy/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index
+[0.684s] creating /home/troy/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index/packages
+[0.684s] copying resource/my_robot_vision -> /home/troy/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index/packages
+[0.684s] copying package.xml -> /home/troy/jarvis_ws/install/my_robot_vision/share/my_robot_vision
+[0.684s] running install_egg_info
+[0.685s] Copying ../../build/my_robot_vision/my_robot_vision.egg-info to /home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision-0.0.0-py3.10.egg-info
+[0.685s] running install_scripts
+[0.696s] writing list of installed files to '/home/troy/jarvis_ws/build/my_robot_vision/install.log'
+[0.711s] Invoked command in '/home/troy/jarvis_ws/src/my_robot_vision' returned '0': PYTHONPATH=/home/troy/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/troy/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/troy/jarvis_ws/build/my_robot_vision/build install --record /home/troy/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data

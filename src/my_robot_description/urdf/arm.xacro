@@ -1,0 +1,341 @@
+<?xml version="1.0" ?>
+<robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <!-- ===================== -->
+  <!-- WORLD (DUMMY ROOT) -->
+  <!-- ===================== -->
+  <link name="world"/>
+
+  <joint name="world_joint" type="fixed">
+    <parent link="world"/>
+    <child link="ground_link"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- GROUND / STAND (Spider legs base) -->
+  <!-- ===================== -->
+  <link name="ground_link">
+    <inertial>
+      <mass value="5.0"/>
+      <inertia ixx="0.003" ixy="0" ixz="0" iyy="0.006" iyz="0" izz="0.003"/>
+    </inertial>
+    <visual>
+      <!-- Rotate 90° around X to make spider legs lie flat on ground -->
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/ground_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/ground_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== -->
+  <!-- BASE -->
+  <!-- ===================== -->
+  <link name="base_link">
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.0003"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/base_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/base_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 1: ground -> base (Z rotation) -->
+  <!-- Original: 0.01571, -0.03578, 0.03995 * 4 -->
+  <joint name="joint_1" type="revolute">
+    <origin xyz="0.06284 -0.14312 0.1598" rpy="0 0 0"/>
+    <parent link="ground_link"/>
+    <child link="base_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- SHOULDER -->
+  <!-- ===================== -->
+  <link name="shoulder_link">
+    <inertial>
+      <mass value="3.0"/>
+      <inertia ixx="0.0009" ixy="0" ixz="0" iyy="0.0009" iyz="0" izz="0.0001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/shoulder_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/shoulder_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 2: base -> shoulder (Y rotation) -->
+  <!-- Original: -0.00515, 0.00123, 0.02304 * 4 -->
+  <joint name="joint_2" type="revolute">
+    <origin xyz="-0.0206 0.00492 0.09216" rpy="0 0 0"/>
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- ELBOW -->
+  <!-- ===================== -->
+  <link name="elbow_link">
+    <inertial>
+      <mass value="2.0"/>
+      <inertia ixx="0.0003" ixy="0" ixz="0" iyy="0.0003" iyz="0" izz="0.00006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/elbow_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/elbow_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 3: shoulder -> elbow (Y rotation) -->
+  <!-- Original: 0, 0, 0.04615 * 4 -->
+  <joint name="joint_3" type="revolute">
+    <origin xyz="0 0 0.1846" rpy="0 0 0"/>
+    <parent link="shoulder_link"/>
+    <child link="elbow_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <dynamics damping="0.5" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- WRIST ROLL (Z rotation) -->
+  <!-- ===================== -->
+  <link name="wrist_roll_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.00003" ixy="0" ixz="0" iyy="0.00004" iyz="0" izz="0.00002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/wrist_roll_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/wrist_roll_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 4: elbow -> wrist_roll (Z rotation) -->
+  <!-- Original: 0, 0.007, 0.036 * 4 -->
+  <joint name="joint_4" type="revolute">
+    <origin xyz="0 0.028 0.144" rpy="0 0 0"/>
+    <parent link="elbow_link"/>
+    <child link="wrist_roll_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="2.5"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- WRIST PITCH (Y rotation) -->
+  <!-- ===================== -->
+  <link name="wrist_pitch_link">
+    <inertial>
+      <mass value="1.0"/>
+      <inertia ixx="0.00007" ixy="0" ixz="0" iyy="0.00007" iyz="0" izz="0.00002"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/wrist_pitch_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/wrist_pitch_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 5: wrist_roll -> wrist_pitch (Y rotation) -->
+  <!-- Original: -0.001, 0.005, 0.01055 * 4 -->
+  <joint name="joint_5" type="revolute">
+    <origin xyz="-0.004 0.02 0.0422" rpy="0 0 0"/>
+    <parent link="wrist_roll_link"/>
+    <child link="wrist_pitch_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="2.5"/>
+    <dynamics damping="0.3" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- GRIPPER: RIGHT GEAR (Motor driven) -->
+  <!-- ===================== -->
+  <link name="right_gear_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/right_gear_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/right_gear_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Joint 6: wrist_pitch -> right_gear (X rotation - MOTOR DRIVEN) -->
+  <!-- Original: 0, 0, 0.01494 * 4 -->
+  <joint name="joint_6" type="revolute">
+    <origin xyz="0 0 0.05976" rpy="0 0 0"/>
+    <parent link="wrist_pitch_link"/>
+    <child link="right_gear_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="20" velocity="3.0"/>
+    <dynamics damping="0.2" friction="0.1"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- GRIPPER: LEFT GEAR (Fixed - meshes with right gear) -->
+  <!-- ===================== -->
+  <link name="left_gear_link">
+    <inertial>
+      <mass value="0.05"/>
+      <inertia ixx="0.000001" ixy="0" ixz="0" iyy="0.000001" iyz="0" izz="0.000001"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/left_gear_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/left_gear_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Left gear joint (mimic joint_6) -->
+  <!-- The 180° Z rotation in origin already inverts the visual direction -->
+  <!-- Original: -0.00083, -0.00932, 0.0149 * 4 -->
+  <joint name="left_gear_joint" type="revolute">
+    <origin xyz="-0.00332 -0.03728 0.0596" rpy="0 0 3.14159"/>
+    <parent link="wrist_pitch_link"/>
+    <child link="left_gear_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.8" upper="0.8" effort="20" velocity="3.0"/>
+    <dynamics damping="0.2" friction="0.1"/>
+    <mimic joint="joint_6" multiplier="1.0" offset="0"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- GRIPPER: RIGHT JAW (child of right gear) -->
+  <!-- ===================== -->
+  <link name="right_jaw_link">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.000005" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.0000006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/right_jaw_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/right_jaw_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Right jaw joint (fixed to right gear) -->
+  <!-- Original: 0.00044, 0.00425, 0.01771 * 4 -->
+  <joint name="right_jaw_joint" type="fixed">
+    <origin xyz="0.00176 0.017 0.07084" rpy="0 0 0"/>
+    <parent link="right_gear_link"/>
+    <child link="right_jaw_link"/>
+  </joint>
+
+  <!-- ===================== -->
+  <!-- GRIPPER: LEFT JAW (child of left gear) -->
+  <!-- ===================== -->
+  <link name="left_jaw_link">
+    <inertial>
+      <mass value="0.1"/>
+      <inertia ixx="0.000005" ixy="0" ixz="0" iyy="0.000005" iyz="0" izz="0.0000006"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/left_jaw_link_visual.obj" scale="0.004 0.004 0.004"/>
+      </geometry>
+      <material name="yellow"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://my_robot_description/meshes/left_jaw_link_collision.stl" scale="0.004 0.004 0.004"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- Left jaw joint (fixed to left gear) -->
+  <!-- Original: 0.00044, 0.00425, 0.01771 * 4 -->
+  <joint name="left_jaw_joint" type="fixed">
+    <origin xyz="0.00176 0.017 0.07084" rpy="0 0 0"/>
+    <parent link="left_gear_link"/>
+    <child link="left_jaw_link"/>
+  </joint>
+
+
+</robot>
