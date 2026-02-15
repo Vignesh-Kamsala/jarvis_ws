@@ -311,8 +311,54 @@ def main():
         node.get_logger().info("STEP 5: Lifting...")
         moveit2_arm.move_to_configuration(hover_joints)
         moveit2_arm.wait_until_executed()
+        time.sleep(0.5)
 
-    node.get_logger().info("Done!")
+    # =========================================================
+    # STEP 6 : GO TO HOME POSITION
+    # =========================================================
+    HOME_JOINTS = [0.0, 0.0, 0.0, 0.0, 0.0]
+    node.get_logger().info("STEP 6: Moving to HOME position...")
+    moveit2_arm.move_to_configuration(HOME_JOINTS)
+    moveit2_arm.wait_until_executed()
+    time.sleep(0.5)
+
+    # =========================================================
+    # STEP 7 : MOVE TO DROP POSITION
+    # =========================================================
+    DROP_JOINTS = [-1.65185, 1.51048, -0.32673, -0.0754, 0.22619]
+    node.get_logger().info("STEP 7: Moving to DROP position...")
+    moveit2_arm.move_to_configuration(DROP_JOINTS)
+    moveit2_arm.wait_until_executed()
+    time.sleep(0.5)
+
+    # =========================================================
+    # STEP 8 : OPEN GRIPPER TO DROP
+    # =========================================================
+    node.get_logger().info("STEP 8: Opening gripper to drop...")
+    time.sleep(1.0)  # Let arm fully settle before gripper release
+    for attempt in range(3):
+        moveit2_gripper.move_to_configuration([0.0])
+        moveit2_gripper.wait_until_executed()
+        # Check if gripper opened
+        js = moveit2_gripper.joint_state
+        if js:
+            for name, val in zip(js.name, js.position):
+                if name == 'joint_6' and abs(val) < 0.05:
+                    break
+            else:
+                node.get_logger().warn(f"  Gripper open attempt {attempt+1} may have failed, retrying...")
+                time.sleep(0.5)
+                continue
+        break
+
+    # =========================================================
+    # STEP 9 : RETURN HOME
+    # =========================================================
+    node.get_logger().info("STEP 9: Returning to HOME...")
+    moveit2_arm.move_to_configuration(HOME_JOINTS)
+    moveit2_arm.wait_until_executed()
+
+    node.get_logger().info("Done — pick and place complete!")
     rclpy.shutdown()
     executor_thread.join()
     exit(0)
