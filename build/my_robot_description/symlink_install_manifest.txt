@@ -1,6 +1,7 @@
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/display.launch.py
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/gazebo.launch.py
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/arm.xacro
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/depth_camera.xacro
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/gazebo.xacro
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/materials.xacro
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/my_robot.urdf.xacro
