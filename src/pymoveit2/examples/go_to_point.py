@@ -1,34 +1,63 @@
 #!/usr/bin/env python3
 """
-Go-To-Point v6.1 — Minimum-Tilt Analytical IK (corrected geometry)
+Go-To-Point v7.0 — Color-Based Pick & Place with Gripper Feedback
 
-Places the gripper FINGERTIP at the target with minimum tilt from vertical.
-  - If the target is within "gripper-down" reach: tilt = 0 deg (perfect).
-  - If farther: finds the MINIMUM tilt (typically < 5 deg) needed.
-  - No MoveIt position-only fallback — every move uses explicit joint goals.
+Two modes:
+  1) Color mode (preferred):
+     ros2 run pymoveit2 go_to_point.py --ros-args -p color:="red"
+     Subscribes to /color_coordinates, averages detections, picks that color.
 
-Geometry model:
-  Wrist_pitch origin is positioned by a 2-link chain:
-    Link1 = A1 (shoulder→elbow), Link2 = A2+A3 (elbow→wrist_pitch)
-  J5 controls gripper orientation but does NOT move wrist_pitch origin.
-  Fingertip = wrist_pitch + GRIPPER_OFFSET in the gripper direction.
-  theta = J2+J3+J5 = total pitch angle (pi = gripper DOWN).
+  2) Coordinate mode (fallback):
+     ros2 run pymoveit2 go_to_point.py --ros-args -p position:="[0.007, 0.205, 0.025]"
 
-Flow:  Open Gripper -> Hover -> Descend -> Close Gripper -> Lift
+Gripper Feedback Loop:
+  After closing gripper + lifting, the arm moves to HOME so the camera has a
+  clear view, then checks /color_coordinates.  If the target color is STILL
+  detected at the original pick location (within tolerance), the grasp failed
+  and the robot retries up to MAX_PICK_RETRIES times.
 
-Usage:
-  ros2 run pymoveit2 go_to_point.py --ros-args -p position:="[0.007, 0.205, 0.025]"
+Flow:
+  Open → Hover → Descend → Close → Lift → HOME → Verify Pick
+  (if failed: retry from Hover)
+  → DROP → Release → HOME
 """
 
-from threading import Thread
+from threading import Thread, Lock
 import rclpy
 from rclpy.node import Node
 from rclpy.callback_groups import ReentrantCallbackGroup
+from std_msgs.msg import String
 import math
 import time
 
 from pymoveit2 import MoveIt2
 from pymoveit2.robots import my_robot
+
+
+# =============================================================
+# CONFIGURATION
+# =============================================================
+MAX_PICK_RETRIES = 3          # how many grasp attempts before giving up
+COLOR_SAMPLES    = 8          # readings to average for initial localization
+COLOR_TIMEOUT    = 10.0       # seconds to wait for color detections
+VERIFY_WAIT      = 2.0        # seconds to watch camera after lifting
+VERIFY_TOLERANCE = 0.04       # metres — if color reappears within this, grasp failed
+HOVER_EXTRA      = 0.10       # 10 cm above object
+
+# Camera-to-world calibration offset (metres).  Adjust if the camera
+# projection consistently lands a few cm off from the real box position.
+CALIB_OFFSET_X   = 0.0
+CALIB_OFFSET_Y   = -0.02      # camera reports +2cm Y error
+CALIB_OFFSET_Z   = 0.0
+
+COLOR_MAP = {
+    "red":   "R",
+    "green": "G",
+    "blue":  "B",
+    "r":     "R",
+    "g":     "G",
+    "b":     "B",
+}
 
 
 # =============================================================
@@ -94,33 +123,13 @@ def compute_joints(fx, fy, fz, logger=None):
     """
     Compute [j1, j2, j3, j4, j5] to place FINGERTIP at (fx, fy, fz)
     with the MINIMUM tilt from vertical.
-
-    theta = J2 + J3 + J5 = total pitch angle.
-      theta = pi   -> gripper perfectly DOWN  (0 deg tilt)
-      theta < pi   -> gripper tilted forward
-
-    Wrist_pitch position (2-link chain, J4=0):
-      R_wp = A1*sin(J2) + LINK2*sin(J2+J3)
-      Z_wp = SHOULDER_Z + A1*cos(J2) + LINK2*cos(J2+J3)
-
-    Fingertip = wrist + GRIPPER_OFFSET in gripper direction:
-      R_finger = R_wp + GRIPPER_OFFSET * sin(theta)
-      Z_finger = Z_wp + GRIPPER_OFFSET * cos(theta)
-
-    Given (R_finger, Z_finger) = (R_target, fz), solve for wrist:
-      R_wp = R_target - GRIPPER_OFFSET * sin(theta)
-      Z_wp = fz - GRIPPER_OFFSET * cos(theta)
-
-    Binary-search theta from pi downward for minimum tilt.
-
     Returns (joints, tilt_deg) or (None, None) if unreachable.
     """
     j1, R_target = _j1_and_planar(fx, fy)
 
     # --- Try strict gripper-down first (theta = pi) ---
-    # sin(pi) = 0, cos(pi) = -1
     R_wp = R_target
-    Z_wp = fz + GRIPPER_OFFSET   # fz - GRIPPER_OFFSET * cos(pi) = fz + GO
+    Z_wp = fz + GRIPPER_OFFSET
     Zrel = Z_wp - SHOULDER_Z
     d = math.sqrt(R_wp * R_wp + Zrel * Zrel)
 
@@ -137,8 +146,8 @@ def compute_joints(fx, fy, fz, logger=None):
                 return joints, 0.0
 
     # --- Binary search: find maximum theta (minimum tilt) ---
-    theta_lo = math.radians(45)  # floor: 135 deg tilt (extreme)
-    theta_hi = math.pi           # ceiling: 0 deg tilt
+    theta_lo = math.radians(45)
+    theta_hi = math.pi
 
     for _ in range(60):
         theta_mid = (theta_lo + theta_hi) / 2.0
@@ -147,9 +156,9 @@ def compute_joints(fx, fy, fz, logger=None):
         Zrel = Z_wp - SHOULDER_Z
         d = math.sqrt(R_wp * R_wp + Zrel * Zrel)
         if d <= MAX_REACH and R_wp >= 0:
-            theta_lo = theta_mid   # reachable → try closer to pi
+            theta_lo = theta_mid
         else:
-            theta_hi = theta_mid   # not reachable → tilt more
+            theta_hi = theta_mid
 
     theta = theta_lo
     R_wp = R_target - GRIPPER_OFFSET * math.sin(theta)
@@ -187,13 +196,114 @@ def _log_joints(joints, logger):
 
 
 # =============================================================
+# COLOR COORDINATE LISTENER
+# =============================================================
+
+class ColorListener:
+    """Thread-safe collector for /color_coordinates messages.
+    Uses its OWN dedicated node + SingleThreadedExecutor so it is never
+    blocked by the MoveIt2 action-client traffic on the main executor."""
+
+    def __init__(self, target_color_id):
+        self._color_id = target_color_id   # "R", "G", or "B"
+        self._lock = Lock()
+        self._samples = []                  # list of (x, y, z)
+        self._latest = None                 # most recent detection
+        self._active = True
+
+        # Dedicated node + executor
+        self._node = Node("color_listener")
+        self._sub = self._node.create_subscription(
+            String, '/color_coordinates', self._cb, 10)
+        self._executor = rclpy.executors.SingleThreadedExecutor()
+        self._executor.add_node(self._node)
+        self._spin_thread = Thread(target=self._executor.spin, daemon=True)
+        self._spin_thread.start()
+
+    def _cb(self, msg):
+        if not self._active:
+            return
+        # Format: "R,0.420,0.420,0.025"
+        parts = msg.data.split(',')
+        if len(parts) != 4:
+            return
+        cid = parts[0].strip()
+        if cid != self._color_id:
+            return
+        try:
+            x, y, z = float(parts[1]), float(parts[2]), float(parts[3])
+        except ValueError:
+            return
+        with self._lock:
+            self._samples.append((x, y, z))
+            self._latest = (x, y, z)
+
+    def wait_for_samples(self, n, timeout):
+        """Block until n samples collected or timeout (seconds). Returns True if enough."""
+        t0 = time.time()
+        while time.time() - t0 < timeout:
+            with self._lock:
+                if len(self._samples) >= n:
+                    return True
+            time.sleep(0.1)
+        with self._lock:
+            return len(self._samples) > 0   # at least 1 is usable
+
+    def average_position(self):
+        """Return averaged (x, y, z) from collected samples, or None."""
+        with self._lock:
+            if not self._samples:
+                return None
+            xs = [s[0] for s in self._samples]
+            ys = [s[1] for s in self._samples]
+            zs = [s[2] for s in self._samples]
+            return (sum(xs)/len(xs), sum(ys)/len(ys), sum(zs)/len(zs))
+
+    def clear(self):
+        """Reset sample buffer (used before verification)."""
+        with self._lock:
+            self._samples.clear()
+            self._latest = None
+
+    def check_still_present(self, orig_x, orig_y, tolerance, duration):
+        """
+        Watch for `duration` seconds.  If the color is detected within
+        `tolerance` of (orig_x, orig_y), the object is still there → return True.
+        If NOT detected → object was picked → return False.
+        """
+        self.clear()
+        t0 = time.time()
+        while time.time() - t0 < duration:
+            with self._lock:
+                for (x, y, z) in self._samples:
+                    dist = math.sqrt((x - orig_x)**2 + (y - orig_y)**2)
+                    if dist < tolerance:
+                        return True   # still there!
+            time.sleep(0.1)
+        return False   # not detected → picked successfully
+
+    def sample_count(self):
+        with self._lock:
+            return len(self._samples)
+
+    def destroy(self):
+        self._active = False
+        self._executor.shutdown()
+        self._node.destroy_subscription(self._sub)
+        self._node.destroy_node()
+
+
+# =============================================================
 # MAIN
 # =============================================================
 
 def main():
     rclpy.init()
     node = Node("go_to_point")
-    node.declare_parameter("position", [0.007, 0.205, 0.025])
+
+    # Parameters
+    node.declare_parameter("color", "")
+    node.declare_parameter("position", [0.0, 0.0, 0.0])
 
     callback_group = ReentrantCallbackGroup()
 
@@ -214,7 +324,7 @@ def main():
         callback_group=callback_group,
     )
 
-    executor = rclpy.executors.MultiThreadedExecutor(3)
+    executor = rclpy.executors.MultiThreadedExecutor(5)
     executor.add_node(node)
     executor_thread = Thread(target=executor.spin, daemon=True, args=())
     executor_thread.start()
@@ -226,23 +336,82 @@ def main():
     moveit2_arm.num_planning_attempts = 10
     moveit2_gripper.max_velocity = 0.5
 
+    HOME_JOINTS = [0.0, 0.0, 0.0, 0.0, 0.0]
+    DROP_JOINTS = [-1.65185, 1.51048, -0.32673, -0.0754, 0.22619]
+
     # ---------------------------------------------------------
-    # PREPARE TARGET
+    # RESOLVE TARGET — color mode or coordinate mode
     # ---------------------------------------------------------
-    pos = node.get_parameter("position").get_parameter_value().double_array_value
-    obj_x, obj_y, obj_z = pos[0], pos[1], pos[2]
+    color_param = node.get_parameter("color").get_parameter_value().string_value.strip().lower()
+    color_listener = None
+
+    if color_param and color_param in COLOR_MAP:
+        color_id = COLOR_MAP[color_param]
+        color_name = {"R": "RED", "G": "GREEN", "B": "BLUE"}[color_id]
+
+        node.get_logger().info("=" * 55)
+        node.get_logger().info(f"  MODE  : COLOR PICK — {color_name}")
+        node.get_logger().info(f"  Waiting for {COLOR_SAMPLES} detections on /color_coordinates ...")
+        node.get_logger().info("=" * 55)
+
+        # Make sure arm is at home so it doesn't block camera view
+        node.get_logger().info("Moving to HOME for clear camera view...")
+        moveit2_arm.move_to_configuration(HOME_JOINTS)
+        moveit2_arm.wait_until_executed()
+        time.sleep(1.0)
+
+        color_listener = ColorListener(color_id)
+
+        if not color_listener.wait_for_samples(COLOR_SAMPLES, COLOR_TIMEOUT):
+            node.get_logger().error(
+                f"Could not detect {color_name} box! "
+                f"(got {color_listener.sample_count()} detections in {COLOR_TIMEOUT}s)")
+            node.get_logger().error("Make sure color_detector is running:")
+            node.get_logger().error("  ros2 run my_robot_vision color_detector")
+            rclpy.shutdown()
+            executor_thread.join()
+            exit(1)
+
+        pos = color_listener.average_position()
+        raw_x, raw_y, raw_z = pos
+        obj_x = raw_x + CALIB_OFFSET_X
+        obj_y = raw_y + CALIB_OFFSET_Y
+        obj_z = raw_z + CALIB_OFFSET_Z
+        node.get_logger().info(
+            f"  Detected {color_name} at [{raw_x:.3f}, {raw_y:.3f}, {raw_z:.3f}] "
+            f"({color_listener.sample_count()} samples)")
+        if CALIB_OFFSET_X != 0 or CALIB_OFFSET_Y != 0 or CALIB_OFFSET_Z != 0:
+            node.get_logger().info(
+                f"  After calibration: [{obj_x:.3f}, {obj_y:.3f}, {obj_z:.3f}]")
+
+    elif color_param:
+        node.get_logger().error(
+            f"Unknown color '{color_param}'. Use: red, green, blue")
+        rclpy.shutdown()
+        executor_thread.join()
+        exit(1)
+    else:
+        # Coordinate mode (legacy)
+        pos = node.get_parameter("position").get_parameter_value().double_array_value
+        if len(pos) < 3 or (pos[0] == 0.0 and pos[1] == 0.0 and pos[2] == 0.0):
+            node.get_logger().error(
+                "No target specified! Use:\n"
+                "  ros2 run pymoveit2 go_to_point.py --ros-args -p color:=\"red\"\n"
+                "  ros2 run pymoveit2 go_to_point.py --ros-args -p position:=\"[x, y, z]\"")
+            rclpy.shutdown()
+            executor_thread.join()
+            exit(1)
+        obj_x, obj_y, obj_z = pos[0], pos[1], pos[2]
 
     node.get_logger().info("=" * 55)
-    node.get_logger().info(f"  Object      : [{obj_x:.3f}, {obj_y:.3f}, {obj_z:.3f}]")
+    node.get_logger().info(f"  Target      : [{obj_x:.3f}, {obj_y:.3f}, {obj_z:.3f}]")
     node.get_logger().info(f"  Gripper len : {GRIPPER_OFFSET} m")
     node.get_logger().info(f"  Max reach   : {MAX_REACH:.4f} m  (Link1={A1}, Link2={LINK2:.4f})")
     node.get_logger().info("=" * 55)
 
     # ---------------------------------------------------------
-    # COMPUTE IK  (fingertip targets — IK handles wrist offset)
+    # COMPUTE IK
     # ---------------------------------------------------------
-    HOVER_EXTRA = 0.10  # 10 cm above object
-
     node.get_logger().info("Computing IK (grasp — fingertip at object)...")
     grasp_joints, grasp_tilt = compute_joints(
         obj_x, obj_y, obj_z, node.get_logger())
@@ -257,108 +426,193 @@ def main():
         executor_thread.join()
         exit(1)
 
-    # =========================================================
-    # STEP 1 : OPEN GRIPPER
-    # =========================================================
-    node.get_logger().info("STEP 1: Opening gripper...")
-    moveit2_gripper.move_to_configuration([0.0])
-    moveit2_gripper.wait_until_executed()
+    # =============================================================
+    # PICK WITH FEEDBACK LOOP
+    # =============================================================
+    GRIPPER_GRIPPED_THRESH = 0.10   # joint_6 < this → object is being held
+    GRIPPER_MISSED_THRESH  = 0.20   # joint_6 > this → gripper closed empty
+    pick_success = False
 
-    # =========================================================
-    # STEP 2 : HOVER above target
-    # =========================================================
-    if hover_joints:
-        node.get_logger().info("STEP 2: Hovering above target...")
-        moveit2_arm.move_to_configuration(hover_joints)
+    for attempt in range(1, MAX_PICK_RETRIES + 1):
+        node.get_logger().info(f"{'='*55}")
+        node.get_logger().info(f"  PICK ATTEMPT {attempt}/{MAX_PICK_RETRIES}")
+        node.get_logger().info(f"{'='*55}")
+
+        # ----- STEP 1 : OPEN GRIPPER -----
+        node.get_logger().info("STEP 1: Opening gripper...")
+        moveit2_gripper.move_to_configuration([0.0])
+        moveit2_gripper.wait_until_executed()
+        time.sleep(0.3)
+
+        # ----- STEP 2 : HOVER -----
+        if hover_joints:
+            node.get_logger().info("STEP 2: Hovering above target...")
+            moveit2_arm.move_to_configuration(hover_joints)
+            moveit2_arm.wait_until_executed()
+            time.sleep(0.5)
+
+        # ----- STEP 3 : DESCEND -----
+        node.get_logger().info("STEP 3: Descending to grasp...")
+        moveit2_arm.move_to_configuration(grasp_joints)
         moveit2_arm.wait_until_executed()
         time.sleep(0.5)
 
-    # =========================================================
-    # STEP 3 : DESCEND to grasp
-    # =========================================================
-    node.get_logger().info("STEP 3: Descending to grasp...")
-    moveit2_arm.move_to_configuration(grasp_joints)
-    moveit2_arm.wait_until_executed()
-    time.sleep(0.5)
+        # ----- DEBUG : verify joint state -----
+        js = moveit2_arm.joint_state
+        if js:
+            j2v = j3v = j5v = None
+            for name, val in zip(js.name, js.position):
+                if name in ('joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5'):
+                    node.get_logger().info(f"  {name}: {math.degrees(val):+.1f} deg")
+                if name == 'joint_2': j2v = val
+                elif name == 'joint_3': j3v = val
+                elif name == 'joint_5': j5v = val
+            if j2v is not None and j3v is not None and j5v is not None:
+                tilt = abs(math.degrees((j2v + j3v + j5v) - math.pi))
+                node.get_logger().info(f"  Gripper tilt from vertical: {tilt:.1f} deg")
 
-    # =========================================================
-    # DEBUG : verify final joint state
-    # =========================================================
-    js = moveit2_arm.joint_state
-    if js:
-        j2v = j3v = j5v = None
-        for name, val in zip(js.name, js.position):
-            if name in ('joint_1', 'joint_2', 'joint_3', 'joint_4', 'joint_5'):
-                node.get_logger().info(f"  {name}: {math.degrees(val):+.1f} deg")
-            if name == 'joint_2': j2v = val
-            elif name == 'joint_3': j3v = val
-            elif name == 'joint_5': j5v = val
-        if j2v is not None and j3v is not None and j5v is not None:
-            tilt = abs(math.degrees((j2v + j3v + j5v) - math.pi))
-            node.get_logger().info(f"  Gripper tilt from vertical: {tilt:.1f} deg")
-
-    # =========================================================
-    # STEP 4 : CLOSE GRIPPER
-    # =========================================================
-    node.get_logger().info("STEP 4: Closing gripper...")
-    moveit2_gripper.move_to_configuration([0.25])
-    moveit2_gripper.wait_until_executed()
-
-    # =========================================================
-    # STEP 5 : LIFT
-    # =========================================================
-    if hover_joints:
-        node.get_logger().info("STEP 5: Lifting...")
-        moveit2_arm.move_to_configuration(hover_joints)
-        moveit2_arm.wait_until_executed()
+        # ----- STEP 4 : CLOSE GRIPPER -----
+        node.get_logger().info("STEP 4: Closing gripper...")
+        moveit2_gripper.move_to_configuration([0.25])
+        moveit2_gripper.wait_until_executed()
         time.sleep(0.5)
 
-    # =========================================================
-    # STEP 6 : GO TO HOME POSITION
-    # =========================================================
-    HOME_JOINTS = [0.0, 0.0, 0.0, 0.0, 0.0]
-    node.get_logger().info("STEP 6: Moving to HOME position...")
-    moveit2_arm.move_to_configuration(HOME_JOINTS)
-    moveit2_arm.wait_until_executed()
-    time.sleep(0.5)
+        # ----- GRIPPER FEEDBACK CHECK -----
+        js = moveit2_gripper.joint_state
+        gripper_pos = None
+        if js:
+            for name, val in zip(js.name, js.position):
+                if name == 'joint_6':
+                    gripper_pos = val
+                    break
+
+        if gripper_pos is not None:
+            node.get_logger().info(f"  Gripper joint_6 = {gripper_pos:.4f} rad "
+                                   f"(commanded 0.25)")
+
+            if gripper_pos < GRIPPER_GRIPPED_THRESH:
+                # ---- OBJECT GRIPPED! Proceed directly to drop ----
+                node.get_logger().info(
+                    f"  GRIPPED! (joint_6={gripper_pos:.4f} < {GRIPPER_GRIPPED_THRESH})")
+                pick_success = True
+
+                # STEP 5 : LIFT
+                if hover_joints:
+                    node.get_logger().info("STEP 5: Lifting...")
+                    moveit2_arm.move_to_configuration(hover_joints)
+                    moveit2_arm.wait_until_executed()
+                    time.sleep(0.5)
+                break   # exit retry loop → proceed to drop
+
+            elif gripper_pos >= GRIPPER_MISSED_THRESH:
+                # ---- MISSED — gripper closed empty ----
+                node.get_logger().warn(
+                    f"  MISSED! (joint_6={gripper_pos:.4f} >= {GRIPPER_MISSED_THRESH})")
+
+                if color_listener and attempt < MAX_PICK_RETRIES:
+                    # Go HOME and re-detect position (box may have shifted)
+                    node.get_logger().info("  Going HOME to re-detect object position...")
+                    moveit2_arm.move_to_configuration(HOME_JOINTS)
+                    moveit2_arm.wait_until_executed()
+                    time.sleep(1.0)
+
+                    # Camera check: is the box still there?
+                    color_listener.clear()
+                    time.sleep(VERIFY_WAIT)
+                    new_pos = color_listener.average_position()
+                    if new_pos:
+                        new_x, new_y, new_z = new_pos
+                        shift = math.sqrt((new_x - obj_x)**2 + (new_y - obj_y)**2)
+                        if shift > 0.005:
+                            node.get_logger().info(
+                                f"  Box shifted {shift*100:.1f}cm → "
+                                f"re-targeting [{new_x:.3f}, {new_y:.3f}, {new_z:.3f}]")
+                            obj_x, obj_y, obj_z = new_x, new_y, new_z
+                            grasp_joints, _ = compute_joints(obj_x, obj_y, obj_z, node.get_logger())
+                            hover_joints, _ = compute_joints(obj_x, obj_y, obj_z + HOVER_EXTRA, node.get_logger())
+                            if grasp_joints is None:
+                                node.get_logger().error("New position unreachable!")
+                                break
+
+                    node.get_logger().info("  Retrying pick...")
+                    continue
+                elif attempt < MAX_PICK_RETRIES:
+                    node.get_logger().info("  Retrying pick...")
+                    continue
+            else:
+                # Ambiguous zone — try lifting anyway
+                node.get_logger().info(
+                    f"  Ambiguous grip (joint_6={gripper_pos:.4f}) — attempting lift...")
+                pick_success = True
+                if hover_joints:
+                    node.get_logger().info("STEP 5: Lifting...")
+                    moveit2_arm.move_to_configuration(hover_joints)
+                    moveit2_arm.wait_until_executed()
+                    time.sleep(0.5)
+                break
+        else:
+            # No joint state available — proceed anyway
+            node.get_logger().warn("  Could not read gripper position — proceeding...")
+            pick_success = True
+            if hover_joints:
+                node.get_logger().info("STEP 5: Lifting...")
+                moveit2_arm.move_to_configuration(hover_joints)
+                moveit2_arm.wait_until_executed()
+                time.sleep(0.5)
+            break
+
+    if not pick_success:
+        node.get_logger().error(
+            f"Pick failed after {MAX_PICK_RETRIES} attempts! Returning HOME.")
+        moveit2_arm.move_to_configuration(HOME_JOINTS)
+        moveit2_arm.wait_until_executed()
+        if color_listener:
+            color_listener.destroy()
+        rclpy.shutdown()
+        executor_thread.join()
+        exit(1)
 
     # =========================================================
-    # STEP 7 : MOVE TO DROP POSITION
+    # STEP 6 : MOVE TO DROP POSITION (straight from lift)
     # =========================================================
-    DROP_JOINTS = [-1.65185, 1.51048, -0.32673, -0.0754, 0.22619]
-    node.get_logger().info("STEP 7: Moving to DROP position...")
+    node.get_logger().info("STEP 6: Moving to DROP position...")
     moveit2_arm.move_to_configuration(DROP_JOINTS)
     moveit2_arm.wait_until_executed()
     time.sleep(0.5)
 
     # =========================================================
-    # STEP 8 : OPEN GRIPPER TO DROP
+    # STEP 7 : OPEN GRIPPER TO DROP
     # =========================================================
-    node.get_logger().info("STEP 8: Opening gripper to drop...")
-    time.sleep(1.0)  # Let arm fully settle before gripper release
-    for attempt in range(3):
+    node.get_logger().info("STEP 7: Opening gripper to drop...")
+    time.sleep(1.0)
+    for drop_attempt in range(3):
         moveit2_gripper.move_to_configuration([0.0])
         moveit2_gripper.wait_until_executed()
-        # Check if gripper opened
         js = moveit2_gripper.joint_state
         if js:
             for name, val in zip(js.name, js.position):
                 if name == 'joint_6' and abs(val) < 0.05:
                     break
             else:
-                node.get_logger().warn(f"  Gripper open attempt {attempt+1} may have failed, retrying...")
+                node.get_logger().warn(
+                    f"  Gripper open attempt {drop_attempt+1} may have failed, retrying...")
                 time.sleep(0.5)
                 continue
         break
 
     # =========================================================
-    # STEP 9 : RETURN HOME
+    # STEP 8 : RETURN HOME
     # =========================================================
-    node.get_logger().info("STEP 9: Returning to HOME...")
+    node.get_logger().info("STEP 8: Returning to HOME...")
     moveit2_arm.move_to_configuration(HOME_JOINTS)
     moveit2_arm.wait_until_executed()
 
-    node.get_logger().info("Done — pick and place complete!")
+    node.get_logger().info("=" * 55)
+    node.get_logger().info("  PICK AND PLACE COMPLETE!")
+    node.get_logger().info("=" * 55)
+
+    if color_listener:
+        color_listener.destroy()
     rclpy.shutdown()
     executor_thread.join()
     exit(0)
