@@ -33,3 +33,31 @@ red_box_drop_1:
   joint_4: -0.0754
   joint_5: 0.22619
   joint_6: -0.08
+red_bin_drop:
+  joint_1: -0.79822
+  joint_2: 0.53491
+  joint_3: 0.0
+  joint_4: -0.0
+  joint_5: 0.0
+  joint_6: -0.0
+red_bin_drop_1:
+  joint_1: -1.4954
+  joint_2: 1.37602
+  joint_3: 0.0
+  joint_4: -0.0
+  joint_5: 0.0
+  joint_6: -0.0
+blue_bin_drop_1:
+  joint_1: -1.22522
+  joint_2: 1.37602
+  joint_3: 0.0
+  joint_4: -0.0
+  joint_5: 0.0
+  joint_6: -0.0
+green_bin_drop_1:
+  joint_1: -1.96664
+  joint_2: 1.37602
+  joint_3: 0.0
+  joint_4: -0.0
+  joint_5: 0.0
+  joint_6: -0.0

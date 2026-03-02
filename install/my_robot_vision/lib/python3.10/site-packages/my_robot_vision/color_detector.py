@@ -32,7 +32,7 @@ class ColorDetector(Node):
 
         # Parameters
         # Default surface height: 0.025m (Assuming blocks are on the ground)
-        self.declare_parameter('surface_height', 0.025)
+        self.declare_parameter('surface_height', 0.05)   # base plate surface Z
         self.surface_height = self.get_parameter('surface_height').value
 
         # Subscriber

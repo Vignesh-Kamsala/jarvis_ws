@@ -1,17 +1,24 @@
 <?xml version="1.0" ?>
 <robot name="my_robot" xmlns:xacro="http://www.ros.org/wiki/xacro">
 
-  <material name="grey">
-    <color rgba="0.7 0.7 0.7 1.0"/>
+  <!-- Main body color (industrial orange) -->
+  <material name="industrial_orange">
+    <color rgba="0.7 0.25 0.0 1.0"/>
   </material>
-  <material name="dark_grey">
-    <color rgba="0.3 0.3 0.3 1.0"/>
+
+  <!-- Joint caps / circular sections (dark grey / near black) -->
+  <material name="joint_dark">
+    <color rgba="0.1 0.1 0.1 1.0"/>
   </material>
-  <material name="orange">
-    <color rgba="1.0 0.5 0.0 1.0"/>
+
+  <!-- Gripper (metallic grey) -->
+  <material name="metal_grey">
+    <color rgba="0.6 0.6 0.6 1.0"/>
   </material>
-  <material name="yellow">
-    <color rgba="1.0 0.8 0.0 1.0"/>
+
+  <!-- Base plate bolts (lighter metal tone) -->
+  <material name="light_metal">
+    <color rgba="0.75 0.75 0.75 1.0"/>
   </material>
 
 </robot>

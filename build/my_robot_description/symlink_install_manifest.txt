@@ -41,6 +41,15 @@
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_visual.obj
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/color_world.sdf
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/empty.world
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/meshes/4x8ftbase.dae
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/model-1_4.sdf
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/model.config
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/model.sdf
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/thumbnails/1.png
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/thumbnails/2.png
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/thumbnails/3.png
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/thumbnails/4.png
+/home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/DRC Practice_ Door debris base/thumbnails/5.png
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/materials/textures/aws_CoffeeTable_01.png
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE
 /home/troy/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE

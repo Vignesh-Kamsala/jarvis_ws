@@ -79,9 +79,9 @@ def generate_launch_description():
         arguments=[
             "-topic", "robot_description",
             "-name", "my_robot",
-            "-x", "0.6",  # Center of table area
-            "-y", "0.3",  
-            "-z", "0.32",  # On coffee table surface
+            "-x", "0.54",   # Compensate joint_1 X offset so base_link centers at X=0.6
+            "-y", "0.44",   # Compensate joint_1 Y offset so base_link centers at Y=0.3
+            "-z", "0.0",    # Spider legs sit on 5cm plate (mesh bottom ≈ Z=0.055)
             "-R", "0.0", 
             "-P", "0.0",
             "-Y", "0.0",
