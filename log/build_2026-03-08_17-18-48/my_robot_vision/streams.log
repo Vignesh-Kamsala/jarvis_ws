@@ -1,0 +1,32 @@
+[2.380s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build --no-deps symlink_data
+[2.992s] running develop
+[3.400s] running egg_info
+[3.400s] creating my_robot_vision.egg-info
+[3.401s] writing my_robot_vision.egg-info/PKG-INFO
+[3.405s] writing dependency_links to my_robot_vision.egg-info/dependency_links.txt
+[3.405s] writing entry points to my_robot_vision.egg-info/entry_points.txt
+[3.405s] writing requirements to my_robot_vision.egg-info/requires.txt
+[3.406s] writing top-level names to my_robot_vision.egg-info/top_level.txt
+[3.406s] writing manifest file 'my_robot_vision.egg-info/SOURCES.txt'
+[3.409s] reading manifest file 'my_robot_vision.egg-info/SOURCES.txt'
+[3.410s] writing manifest file 'my_robot_vision.egg-info/SOURCES.txt'
+[3.414s] running build_ext
+[3.415s] Creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my-robot-vision.egg-link (link to .)
+[3.416s] Installing color_detector script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.418s] Installing contour_trace_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.420s] Installing depth_to_pointcloud script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.421s] Installing record_kinematics script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.423s] Installing yolo_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.427s] Installing calibrate_and_pick.py script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[3.428s] 
+[3.428s] Installed /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision
+[3.429s] running symlink_data
+[3.429s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/ament_index
+[3.430s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index
+[3.430s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index/packages
+[3.431s] symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/resource/my_robot_vision -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/ament_index/resource_index/packages
+[3.432s] symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/package.xml -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision
+[3.432s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/launch
+[3.433s] symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/launch/vision_bringup.launch.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/launch
+[3.434s] symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/launch/contour_trace_bringup.launch.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/launch
+[3.555s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --editable --build-directory /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build --no-deps symlink_data

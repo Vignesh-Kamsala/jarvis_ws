@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit/launch/setup_assistant.launch.py

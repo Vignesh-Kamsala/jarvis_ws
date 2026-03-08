@@ -1,0 +1,99 @@
+[0.061s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description
+[0.673s] -- The C compiler identification is GNU 11.4.0
+[0.674s] -- The CXX compiler identification is GNU 11.4.0
+[0.674s] -- Detecting C compiler ABI info
+[0.674s] -- Detecting C compiler ABI info - done
+[0.674s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.674s] -- Detecting C compile features
+[0.674s] -- Detecting C compile features - done
+[0.674s] -- Detecting CXX compiler ABI info
+[0.852s] -- Detecting CXX compiler ABI info - done
+[0.869s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.869s] -- Detecting CXX compile features
+[0.870s] -- Detecting CXX compile features - done
+[0.882s] -- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.217s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.383s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.471s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.685s] -- Added test 'flake8' to check Python code syntax and style conventions
+[1.688s] -- Added test 'lint_cmake' to check CMake code style
+[1.691s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[1.720s] -- Added test 'xmllint' to check XML markup files
+[1.728s] -- Configuring done
+[1.735s] -- Generating done
+[1.756s] -- Build files have been written to: /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[1.797s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description
+[1.798s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[1.995s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[2.023s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[2.053s] -- Install configuration: ""
+[2.055s] -- Execute custom install script
+[2.058s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/display.launch.py
+[2.078s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/launch/gazebo.launch.py
+[2.101s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/arm.xacro
+[2.125s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/depth_camera.xacro
+[2.159s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/gazebo.xacro
+[2.186s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/materials.xacro
+[2.209s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/my_robot.urdf.xacro
+[2.264s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/ros2control.xacro
+[2.285s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/urdf/sensors.xacro
+[2.313s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_collision.stl
+[2.335s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_visual.mtl
+[2.355s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/base_link_visual.obj
+[2.380s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_collision.stl
+[2.406s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_visual.mtl
+[2.452s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/elbow_link_visual.obj
+[2.479s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_collision.stl
+[2.504s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_visual.mtl
+[2.526s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/ground_link_visual.obj
+[2.549s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_collision.stl
+[2.576s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_visual.mtl
+[2.596s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_gear_link_visual.obj
+[2.620s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_collision.stl
+[2.640s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_visual.mtl
+[2.661s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_jaw_link_visual.obj
+[2.682s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/left_support_link_visual.mtl
+[2.703s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_collision.stl
+[2.723s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_visual.mtl
+[2.750s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_gear_link_visual.obj
+[2.772s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_collision.stl
+[2.788s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_visual.mtl
+[2.807s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_jaw_link_visual.obj
+[2.828s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/right_support_link_visual.mtl
+[2.851s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_collision.stl
+[2.873s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_visual.mtl
+[2.894s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/shoulder_link_visual.obj
+[2.914s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_collision.stl
+[2.934s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_visual.mtl
+[2.962s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_pitch_link_visual.obj
+[2.988s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_collision.stl
+[3.009s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_visual.mtl
+[3.030s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/meshes/wrist_roll_link_visual.obj
+[3.057s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/color_world.sdf
+[3.083s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/worlds/empty.world
+[3.103s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/materials/textures/aws_CoffeeTable_01.png
+[3.123s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_collision.DAE
+[3.148s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/meshes/aws_CoffeeTable_01_visual.DAE
+[3.172s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/model.config
+[3.191s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_CoffeeTable_01/model.sdf
+[3.215s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/materials/textures/aws_Trash_01.png
+[3.237s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_collision.DAE
+[3.256s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/meshes/aws_Trash_01_visual.DAE
+[3.277s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/model.config
+[3.296s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/models/aws_robomaker_residential_Trash_01/model.sdf
+[3.318s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/package_run_dependencies/my_robot_description
+[3.342s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/parent_prefix_path/my_robot_description
+[3.365s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/ament_prefix_path.sh
+[3.388s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/ament_prefix_path.dsv
+[3.413s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/path.sh
+[3.436s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/environment/path.dsv
+[3.462s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.bash
+[3.492s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.sh
+[3.514s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.zsh
+[3.540s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/local_setup.dsv
+[3.572s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv
+[3.595s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/ament_index/resource_index/packages/my_robot_description
+[3.617s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/cmake/my_robot_descriptionConfig.cmake
+[3.639s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/cmake/my_robot_descriptionConfig-version.cmake
+[3.660s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.xml
+[3.683s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description

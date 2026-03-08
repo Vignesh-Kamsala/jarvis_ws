@@ -1,0 +1,62 @@
+[0.021s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit
+[0.145s] -- The C compiler identification is GNU 11.4.0
+[0.264s] -- The CXX compiler identification is GNU 11.4.0
+[0.279s] -- Detecting C compiler ABI info
+[0.468s] -- Detecting C compiler ABI info - done
+[0.483s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.483s] -- Detecting C compile features
+[0.484s] -- Detecting C compile features - done
+[0.492s] -- Detecting CXX compiler ABI info
+[0.691s] -- Detecting CXX compiler ABI info - done
+[0.715s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.715s] -- Detecting CXX compile features
+[0.715s] -- Detecting CXX compile features - done
+[0.724s] -- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.195s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.343s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.405s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[1.555s] -- Configuring done
+[1.564s] -- Generating done
+[1.571s] -- Build files have been written to: /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
+[1.582s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit
+[1.584s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[1.671s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[1.675s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
+[1.691s] -- Install configuration: ""
+[1.692s] -- Execute custom install script
+[1.694s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/demo.launch.py
+[1.714s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/move_group.launch.py
+[1.735s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/moveit.launch.py
+[1.756s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/moveit_rviz.launch.py
+[1.778s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/rsp.launch.py
+[1.795s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/setup_assistant.launch.py
+[1.816s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/spawn_controllers.launch.py
+[1.837s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/static_virtual_joint_tfs.launch.py
+[1.855s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/warehouse_db.launch.py
+[1.876s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/initial_positions.yaml
+[1.895s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/joint_limits.yaml
+[1.919s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/kinematics.yaml
+[1.940s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/minimal.rviz
+[1.960s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/moveit.rviz
+[1.984s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/moveit_controllers.yaml
+[2.005s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.ros2_control.xacro
+[2.029s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.srdf
+[2.049s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.urdf.xacro
+[2.069s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/pilz_cartesian_limits.yaml
+[2.087s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/ros2_controllers.yaml
+[2.108s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/package_run_dependencies/my_robot_moveit
+[2.132s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/parent_prefix_path/my_robot_moveit
+[2.153s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.sh
+[2.171s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.dsv
+[2.192s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.sh
+[2.211s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.dsv
+[2.232s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.bash
+[2.253s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.sh
+[2.274s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.zsh
+[2.296s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.dsv
+[2.321s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.dsv
+[2.345s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/packages/my_robot_moveit
+[2.364s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig.cmake
+[2.383s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig-version.cmake
+[2.400s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.xml
+[2.426s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit

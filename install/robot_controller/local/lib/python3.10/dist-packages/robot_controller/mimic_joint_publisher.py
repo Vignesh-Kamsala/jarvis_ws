@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller/robot_controller/mimic_joint_publisher.py

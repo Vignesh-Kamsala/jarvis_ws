@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller/launch/gripper_controller.launch.py

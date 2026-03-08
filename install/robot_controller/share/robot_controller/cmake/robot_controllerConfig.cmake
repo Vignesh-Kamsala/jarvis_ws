@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller/ament_cmake_core/robot_controllerConfig.cmake

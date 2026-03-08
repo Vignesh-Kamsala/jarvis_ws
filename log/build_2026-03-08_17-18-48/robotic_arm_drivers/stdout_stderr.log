@@ -1,0 +1,24 @@
+running develop
+running egg_info
+creating robotic_arm_drivers.egg-info
+writing robotic_arm_drivers.egg-info/PKG-INFO
+writing dependency_links to robotic_arm_drivers.egg-info/dependency_links.txt
+writing entry points to robotic_arm_drivers.egg-info/entry_points.txt
+writing requirements to robotic_arm_drivers.egg-info/requires.txt
+writing top-level names to robotic_arm_drivers.egg-info/top_level.txt
+writing manifest file 'robotic_arm_drivers.egg-info/SOURCES.txt'
+reading manifest file 'robotic_arm_drivers.egg-info/SOURCES.txt'
+writing manifest file 'robotic_arm_drivers.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic-arm-drivers.egg-link (link to .)
+Installing joint_calibration_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+Installing pca9685_hardware_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+Installing vision_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+
+Installed /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers
+running symlink_data
+creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/ament_index
+creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/ament_index/resource_index
+creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/ament_index/resource_index/packages
+symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/resource/robotic_arm_drivers -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/ament_index/resource_index/packages
+symbolically linking /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/package.xml -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers

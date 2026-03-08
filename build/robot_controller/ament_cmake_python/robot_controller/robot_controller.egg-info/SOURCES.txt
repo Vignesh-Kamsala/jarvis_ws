@@ -1,0 +1,10 @@
+setup.py
+robot_controller/__init__.py
+robot_controller/calibration_recorder.py
+robot_controller/gripper_controller.py
+robot_controller/mimic_joint_publisher.py
+robot_controller/pose_manager.py
+robot_controller.egg-info/PKG-INFO
+robot_controller.egg-info/SOURCES.txt
+robot_controller.egg-info/dependency_links.txt
+robot_controller.egg-info/top_level.txt

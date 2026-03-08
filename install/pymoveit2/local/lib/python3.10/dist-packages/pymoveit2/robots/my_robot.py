@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2/pymoveit2/robots/my_robot.py

@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2/examples/pick_and_place.py

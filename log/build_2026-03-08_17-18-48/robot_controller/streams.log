@@ -1,0 +1,106 @@
+[0.020s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller
+[0.146s] -- The C compiler identification is GNU 11.4.0
+[0.283s] -- The CXX compiler identification is GNU 11.4.0
+[0.299s] -- Detecting C compiler ABI info
+[0.509s] -- Detecting C compiler ABI info - done
+[0.530s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.531s] -- Detecting C compile features
+[0.532s] -- Detecting C compile features - done
+[0.541s] -- Detecting CXX compiler ABI info
+[0.759s] -- Detecting CXX compiler ABI info - done
+[0.772s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.773s] -- Detecting CXX compile features
+[0.775s] -- Detecting CXX compile features - done
+[0.784s] -- Found ament_cmake: 1.3.13 (/opt/ros/humble/share/ament_cmake/cmake)
+[1.210s] -- Found Python3: /usr/bin/python3 (found version "3.10.12") found components: Interpreter 
+[1.367s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[1.441s] -- Found rclpy: 3.3.20 (/opt/ros/humble/share/rclpy/cmake)
+[1.446s] -- Found sensor_msgs: 4.9.1 (/opt/ros/humble/share/sensor_msgs/cmake)
+[1.530s] -- Found rosidl_generator_c: 3.1.8 (/opt/ros/humble/share/rosidl_generator_c/cmake)
+[1.541s] -- Found rosidl_adapter: 3.1.8 (/opt/ros/humble/share/rosidl_adapter/cmake)
+[1.559s] -- Found rosidl_generator_cpp: 3.1.8 (/opt/ros/humble/share/rosidl_generator_cpp/cmake)
+[1.588s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[1.623s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[1.744s] -- Found trajectory_msgs: 4.9.1 (/opt/ros/humble/share/trajectory_msgs/cmake)
+[1.778s] -- Found control_msgs: 4.8.0 (/opt/ros/humble/share/control_msgs/cmake)
+[1.882s] -- Found controller_manager: 2.53.1 (/opt/ros/humble/share/controller_manager/cmake)
+[2.068s] -- Found rmw_implementation_cmake: 6.1.2 (/opt/ros/humble/share/rmw_implementation_cmake/cmake)
+[2.075s] -- Found rmw_fastrtps_cpp: 6.2.10 (/opt/ros/humble/share/rmw_fastrtps_cpp/cmake)
+[2.129s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.250s] -- Found OpenSSL: /usr/lib/aarch64-linux-gnu/libcrypto.so (found version "3.0.2")  
+[2.258s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.297s] -- Found FastRTPS: /opt/ros/humble/include  
+[2.305s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.324s] -- Found TinyXML2 via Config file: TinyXML2_DIR-NOTFOUND
+[2.348s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[2.368s] -- Looking for pthread.h
+[2.521s] -- Looking for pthread.h - found
+[2.521s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[2.676s] -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[2.679s] -- Found Threads: TRUE  
+[2.891s] -- Found joint_trajectory_controller: 2.52.0 (/opt/ros/humble/share/joint_trajectory_controller/cmake)
+[3.021s] -- Found joint_state_broadcaster: 2.52.0 (/opt/ros/humble/share/joint_state_broadcaster/cmake)
+[3.227s] -- Found ament_lint_auto: 0.12.15 (/opt/ros/humble/share/ament_lint_auto/cmake)
+[3.411s] -- Added test 'flake8' to check Python code syntax and style conventions
+[3.413s] -- Added test 'lint_cmake' to check CMake code style
+[3.414s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[3.417s] -- Added test 'xmllint' to check XML markup files
+[3.422s] -- Configuring done
+[3.443s] -- Generating done
+[3.452s] -- Build files have been written to: /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller
+[3.487s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller
+[3.489s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller -- -j6 -l6
+[3.616s] Built target ament_cmake_python_symlink_robot_controller
+[4.132s] running egg_info
+[4.133s] creating robot_controller.egg-info
+[4.133s] writing robot_controller.egg-info/PKG-INFO
+[4.134s] writing dependency_links to robot_controller.egg-info/dependency_links.txt
+[4.134s] writing top-level names to robot_controller.egg-info/top_level.txt
+[4.135s] writing manifest file 'robot_controller.egg-info/SOURCES.txt'
+[4.140s] reading manifest file 'robot_controller.egg-info/SOURCES.txt'
+[4.141s] writing manifest file 'robot_controller.egg-info/SOURCES.txt'
+[4.220s] Built target ament_cmake_python_build_robot_controller_egg
+[4.250s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller -- -j6 -l6
+[4.255s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller
+[4.275s] -- Install configuration: ""
+[4.275s] -- Execute custom install script
+[4.276s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller//launch/gripper_controller.launch.py
+[4.295s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller//launch/robot_controller.launch.py
+[4.317s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller//config/controllers.yaml
+[4.341s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/pythonpath.sh
+[4.361s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/pythonpath.dsv
+[4.385s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/PKG-INFO
+[4.404s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/SOURCES.txt
+[4.429s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/dependency_links.txt
+[4.450s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller-0.0.0-py3.10.egg-info/top_level.txt
+[4.472s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/__init__.py
+[4.493s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/calibration_recorder.py
+[4.514s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/gripper_controller.py
+[4.535s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/mimic_joint_publisher.py
+[4.557s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/pose_manager.py
+[4.585s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/robot_controller/gripper_controller.py
+[4.607s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/robot_controller/mimic_joint_publisher.py
+[4.626s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/robot_controller/pose_manager.py
+[4.650s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/robot_controller/calibration_recorder.py
+[4.670s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/ament_index/resource_index/package_run_dependencies/robot_controller
+[4.690s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/ament_index/resource_index/parent_prefix_path/robot_controller
+[4.707s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/ament_prefix_path.sh
+[4.727s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/ament_prefix_path.dsv
+[4.751s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/path.sh
+[4.771s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/environment/path.dsv
+[4.789s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.bash
+[4.809s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.sh
+[4.829s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.zsh
+[4.850s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/local_setup.dsv
+[4.872s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.dsv
+[4.896s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/ament_index/resource_index/packages/robot_controller
+[4.920s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/cmake/robot_controllerConfig.cmake
+[4.944s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/cmake/robot_controllerConfig-version.cmake
+[4.967s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.xml
+[5.084s] Listing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller'...
+[5.085s] Compiling '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/__init__.py'...
+[5.085s] Compiling '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/calibration_recorder.py'...
+[5.085s] Compiling '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/gripper_controller.py'...
+[5.086s] Compiling '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/mimic_joint_publisher.py'...
+[5.086s] Compiling '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/local/lib/python3.10/dist-packages/robot_controller/pose_manager.py'...
+[5.106s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller

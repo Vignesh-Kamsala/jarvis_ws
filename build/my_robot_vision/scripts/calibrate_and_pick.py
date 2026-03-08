@@ -1,0 +1,1 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision/scripts/calibrate_and_pick.py

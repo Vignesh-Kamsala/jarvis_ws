@@ -1,0 +1,9 @@
+source;share/robotic_arm_drivers/hook/pythonpath.ps1
+source;share/robotic_arm_drivers/hook/pythonpath.dsv
+source;share/robotic_arm_drivers/hook/pythonpath.sh
+source;share/robotic_arm_drivers/hook/ament_prefix_path.ps1
+source;share/robotic_arm_drivers/hook/ament_prefix_path.dsv
+source;share/robotic_arm_drivers/hook/ament_prefix_path.sh
+source;../../build/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath_develop.ps1
+source;../../build/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath_develop.dsv
+source;../../build/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath_develop.sh
