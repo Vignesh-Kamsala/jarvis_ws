@@ -1,0 +1,23 @@
+digraph G {
+"camera_link" -> "camera_depth_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"ground_link" -> "camera_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_depth_frame" -> "camera_depth_optical_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_link" -> "camera_color_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"camera_color_frame" -> "camera_color_optical_frame"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"ground_link" -> "base_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"world" -> "ground_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"base_link" -> "shoulder_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"shoulder_link" -> "elbow_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"elbow_link" -> "wrist_roll_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"wrist_roll_link" -> "wrist_pitch_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"wrist_pitch_link" -> "right_gear_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"wrist_pitch_link" -> "left_gear_link"[label=" Broadcaster: default_authority\nAverage rate: 17.131\nBuffer length: 2.16\nMost recent transform: 1772428013.083648\nOldest transform: 1772428010.923775\n"];
+"camera_link" -> "camera_link_optical"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"left_gear_link" -> "left_jaw_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"right_gear_link" -> "right_jaw_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+"world" -> "table_link"[label=" Broadcaster: default_authority\nAverage rate: 10000.0\nBuffer length: 0.0\nMost recent transform: 0.0\nOldest transform: 0.0\n"];
+edge [style=invis];
+ subgraph cluster_legend { style=bold; color=black; label ="view_frames Result";
+"Recorded at time: 1772428013.1172137"[ shape=plaintext ] ;
+}->"world";
+}

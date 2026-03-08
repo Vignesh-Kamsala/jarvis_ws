@@ -61,7 +61,7 @@ class ColorDetector(Node):
         self.cy = 240.0 
         self.intrinsics_initialized = False
 
-        self.camera_z = 1.0
+        self.camera_z = 0.50
 
         # Store latest Transform for mouse usage
         self.latest_transform = None

@@ -44,6 +44,7 @@ install(PROGRAMS
   ${PROJECT_NAME}/gripper_controller.py
   ${PROJECT_NAME}/mimic_joint_publisher.py
   ${PROJECT_NAME}/pose_manager.py
+  ${PROJECT_NAME}/calibration_recorder.py
   DESTINATION lib/${PROJECT_NAME}
 )
 

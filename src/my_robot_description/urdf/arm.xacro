@@ -12,6 +12,36 @@
   </joint>
 
   <!-- ===================== -->
+  <!-- TABLE (Collision floor) -->
+  <!-- ===================== -->
+  <link name="table_link">
+    <collision>
+      <!-- Thick 2cm table, top surface is at Z=0 -->
+      <origin xyz="0 0 -0.01" rpy="0 0 0"/>
+      <geometry>
+        <!-- 2x2 meter table -->
+        <box size="2.0 2.0 0.02"/>
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0 0 -0.01" rpy="0 0 0"/>
+      <geometry>
+        <box size="2.0 2.0 0.02"/>
+      </geometry>
+      <material name="table_color">
+        <color rgba="0.5 0.5 0.5 0.5"/>
+      </material>
+    </visual>
+  </link>
+
+  <joint name="table_joint" type="fixed">
+    <parent link="world"/>
+    <child link="table_link"/>
+    <!-- Raised to meet spider legs bottom (mesh bottom at Z=0.0553) -->
+    <origin xyz="0 0 0.0553" rpy="0 0 0"/>
+  </joint>
+
+  <!-- ===================== -->
   <!-- GROUND / STAND (Spider legs base) -->
   <!-- ===================== -->
   <link name="ground_link">
@@ -27,10 +57,11 @@
       </geometry>
       <material name="dark_grey"/>
     </visual>
+    <!-- Conservative base collision so planners do not route links through the stand. -->
     <collision>
-      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <origin xyz="0 0 0.045" rpy="0 0 0"/>
       <geometry>
-        <mesh filename="package://my_robot_description/meshes/ground_link_collision.stl" scale="0.004 0.004 0.004"/>
+        <cylinder radius="0.08" length="0.09"/>
       </geometry>
     </collision>
   </link>
@@ -59,13 +90,14 @@
   </link>
 
   <!-- Joint 1: ground -> base (Z rotation) -->
-  <!-- Original: 0.01571, -0.03578, 0.03995 * 4 -->
+  <!-- Original measured offsets: 0.01571, -0.03578, 0.03995 * 4mm scale -->
   <joint name="joint_1" type="revolute">
     <origin xyz="0.06284 -0.14312 0.1598" rpy="0 0 0"/>
     <parent link="ground_link"/>
     <child link="base_link"/>
-    <axis xyz="0 0 1"/>
-    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <axis xyz="0 0 -1"/>
+    <!-- Restrict base to calibrated physical limits -->
+    <limit lower="-0.900" upper="0.800" effort="100" velocity="2.0"/>
     <dynamics damping="0.5" friction="0.1"/>
   </joint>
 
@@ -99,7 +131,7 @@
     <parent link="base_link"/>
     <child link="shoulder_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <limit lower="-1.945" upper="1.967" effort="100" velocity="2.0"/>
     <dynamics damping="0.5" friction="0.1"/>
   </joint>
 
@@ -129,11 +161,11 @@
   <!-- Joint 3: shoulder -> elbow (Y rotation) -->
   <!-- Original: 0, 0, 0.04615 * 4 -->
   <joint name="joint_3" type="revolute">
-    <origin xyz="0 0 0.1846" rpy="0 0 0"/>
+    <origin xyz="0 0 0.15" rpy="0 0 0"/>
     <parent link="shoulder_link"/>
     <child link="elbow_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14159" upper="3.14159" effort="100" velocity="2.0"/>
+    <limit lower="-1.461" upper="1.250" effort="100" velocity="2.0"/>
     <dynamics damping="0.5" friction="0.1"/>
   </joint>
 
@@ -163,11 +195,11 @@
   <!-- Joint 4: elbow -> wrist_roll (Z rotation) -->
   <!-- Original: 0, 0.007, 0.036 * 4 -->
   <joint name="joint_4" type="revolute">
-    <origin xyz="0 0.028 0.144" rpy="0 0 0"/>
+    <origin xyz="0 0.028 0.05" rpy="0 0 0"/>
     <parent link="elbow_link"/>
     <child link="wrist_roll_link"/>
     <axis xyz="0 0 1"/>
-    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="2.5"/>
+    <limit lower="-0.992" upper="1.890" effort="50" velocity="2.5"/>
     <dynamics damping="0.3" friction="0.1"/>
   </joint>
 
@@ -197,11 +229,11 @@
   <!-- Joint 5: wrist_roll -> wrist_pitch (Y rotation) -->
   <!-- Original: -0.001, 0.005, 0.01055 * 4 -->
   <joint name="joint_5" type="revolute">
-    <origin xyz="-0.004 0.02 0.0422" rpy="0 0 0"/>
+    <origin xyz="-0.004 0.02 0.065" rpy="0 0 0"/>
     <parent link="wrist_roll_link"/>
     <child link="wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-3.14159" upper="3.14159" effort="50" velocity="2.5"/>
+    <limit lower="-1.400" upper="1.126" effort="50" velocity="2.5"/>
     <dynamics damping="0.3" friction="0.1"/>
   </joint>
 
@@ -235,7 +267,7 @@
     <parent link="wrist_pitch_link"/>
     <child link="right_gear_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.8" upper="0.8" effort="20" velocity="3.0"/>
+    <limit lower="0.037" upper="0.520" effort="20" velocity="3.0"/>
     <dynamics damping="0.2" friction="0.1"/>
   </joint>
 
@@ -270,7 +302,7 @@
     <parent link="wrist_pitch_link"/>
     <child link="left_gear_link"/>
     <axis xyz="1 0 0"/>
-    <limit lower="-0.8" upper="0.8" effort="20" velocity="3.0"/>
+    <limit lower="0.0" upper="0.520" effort="20" velocity="3.0"/>
     <dynamics damping="0.2" friction="0.1"/>
     <mimic joint="joint_6" multiplier="1.0" offset="0"/>
   </joint>
@@ -301,7 +333,7 @@
   <!-- Right jaw joint (fixed to right gear) -->
   <!-- Original: 0.00044, 0.00425, 0.01771 * 4 -->
   <joint name="right_jaw_joint" type="fixed">
-    <origin xyz="0.00176 0.017 0.07084" rpy="0 0 0"/>
+    <origin xyz="0.00176 0.017 0.08524" rpy="0 0 0"/>
     <parent link="right_gear_link"/>
     <child link="right_jaw_link"/>
   </joint>
@@ -332,7 +364,7 @@
   <!-- Left jaw joint (fixed to left gear) -->
   <!-- Original: 0.00044, 0.00425, 0.01771 * 4 -->
   <joint name="left_jaw_joint" type="fixed">
-    <origin xyz="0.00176 0.017 0.07084" rpy="0 0 0"/>
+    <origin xyz="0.00176 0.017 0.08524" rpy="0 0 0"/>
     <parent link="left_gear_link"/>
     <child link="left_jaw_link"/>
   </joint>

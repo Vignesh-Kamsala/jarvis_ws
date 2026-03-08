@@ -33,6 +33,14 @@ import time
 from pymoveit2 import MoveIt2
 from pymoveit2.robots import my_robot
 
+import sys
+sys.path.append("/home/smal/Pictures/robotic-hand")
+try:
+    from vision.kinematics_interpolator import KinematicsInterpolator
+    kin_interp = KinematicsInterpolator()
+except ImportError as e:
+    print(f"Warning: could not load KinematicsInterpolator: {e}")
+    kin_interp = None
 
 # =============================================================
 # CONFIGURATION
@@ -65,14 +73,14 @@ COLOR_MAP = {
 # =============================================================
 J1_X, J1_Y, J1_Z = 0.06284, -0.14312, 0.1598   # J1 origin in ground_link
 J2_DX, J2_DY, J2_DZ = -0.0206, 0.00492, 0.09216 # J2 offset in base_link
-A1     = 0.1846      # shoulder -> elbow
-A2     = 0.144       # elbow -> wrist_roll
-A3     = 0.0422      # wrist_roll -> wrist_pitch
-LINK2  = A2 + A3     # Combined second link = 0.1862 m
-MAX_REACH = A1 + LINK2                           # 0.3708 m
+A1     = 0.15        # shoulder -> elbow
+A2     = 0.114       # elbow -> wrist_roll
+A3     = 0.05        # wrist_roll -> wrist_pitch
+LINK2  = A2 + A3     # Combined second link = 0.164 m
+MAX_REACH = A1 + LINK2                           # 0.314 m
 SHOULDER_Z = J1_Z + J2_DZ                        # ~0.252 m
 LATERAL_Y  = 0.028 + 0.02                        # cumulative Y offsets
-GRIPPER_OFFSET = 0.15                             # wrist_pitch -> fingertip
+GRIPPER_OFFSET = 0.145                            # wrist_pitch -> fingertip
 
 
 # =============================================================
@@ -97,7 +105,9 @@ def _j1_and_planar(fx, fy):
     dx = adj_x - sh_x
     dy = adj_y - sh_y
     R = math.sqrt(dx * dx + dy * dy)
-    return j1, R
+    
+    # Negate j1 because joint_1 axis is '0 0 -1' (CW-positive)
+    return -j1, R
 
 
 def _solve_2link(R2, Z2):
@@ -119,12 +129,38 @@ def _solve_2link(R2, Z2):
     return None
 
 
+def empirical_x(fx):
+    """
+    Transforms desired physical X to commanded mathematical X to overcome
+    severe forward kinematics scaling divergence observed on the physical robot.
+    Observation: commanded=30cm reaches 15cm. commanded=35cm reaches 27cm.
+    Line maps actual reached X to commanded X.
+    """
+    if fx < 0.10:
+        return fx + 0.15
+    return (5.0 / 12.0) * fx + 0.2375
+
 def compute_joints(fx, fy, fz, logger=None):
     """
     Compute [j1, j2, j3, j4, j5] to place FINGERTIP at (fx, fy, fz)
     with the MINIMUM tilt from vertical.
     Returns (joints, tilt_deg) or (None, None) if unreachable.
     """
+    
+    # --- 1. Try ML Interpolator (if user trained it) ---
+    if kin_interp is not None and kin_interp.is_ready:
+        j = kin_interp.get_joints(fx, fy, fz, roll=0.0)
+        if j is not None:
+            if logger:
+                logger.info(f"  [IK-ML] Used Custom Trained IK for target ({fx:.3f}, {fy:.3f}, {fz:.3f})m")
+            return j, 0.0
+
+    # --- 2. Fall back to analytical IK ---
+    original_fx = fx
+    fx = empirical_x(fx)
+    if logger:
+        logger.info(f"  [X-CORRECT] empirical remap: {original_fx:.3f}m -> IK Target {fx:.3f}m")
+
     j1, R_target = _j1_and_planar(fx, fy)
 
     # --- Try strict gripper-down first (theta = pi) ---

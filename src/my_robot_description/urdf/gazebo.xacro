@@ -14,6 +14,13 @@
         <!-- For RViz mock simulation (joint_state_publisher_gui) -->
         <plugin>mock_components/GenericSystem</plugin>
       </xacro:if>
+      <xacro:unless value="$(arg use_gazebo)">
+        <xacro:unless value="$(arg use_rviz_sim)">
+          <!-- Real hardware: pca9685_hardware_node handles servos directly.
+               GenericSystem is a no-op placeholder so controller_manager loads. -->
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:unless>
+      </xacro:unless>
     </hardware>
 
     <!-- Arm joints -->

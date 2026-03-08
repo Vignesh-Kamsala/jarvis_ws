@@ -26,9 +26,9 @@
     </link>
     
     <!-- Camera Joint - Fixed to ground_link, positioned to overlook workspace -->
-    <!-- Camera above red box (y=0.3 relative to ground_link), 1m above table surface, pointing down -->
+    <!-- 28cm forward, 50cm high, looking straight down -->
     <joint name="camera_joint" type="fixed">
-        <origin xyz="0 0.3 1.0" rpy="0.0 1.5708 0.0"/>
+        <origin xyz="0.28 0.0 0.50" rpy="0 1.5708 0"/>
         <parent link="ground_link"/>
         <child link="camera_link"/>
     </joint>

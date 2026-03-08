@@ -3,5 +3,5 @@ from moveit_configs_utils.launches import generate_demo_launch
 
 
 def generate_launch_description():
-    moveit_config = MoveItConfigsBuilder("my_robot", package_name="moveit_config_1").to_moveit_configs()
+    moveit_config = MoveItConfigsBuilder("my_robot", package_name="my_robot_moveit").to_moveit_configs()
     return generate_demo_launch(moveit_config)

@@ -19,7 +19,7 @@
   <xacro:include filename="$(find my_robot_description)/urdf/arm.xacro" />
   <xacro:include filename="$(find my_robot_description)/urdf/ros2control.xacro" />
   <xacro:include filename="$(find my_robot_description)/urdf/gazebo.xacro" />
-  <xacro:include filename="$(find my_robot_description)/urdf/sensors.xacro" />
-  <!-- <xacro:include filename="$(find my_robot_description)/urdf/depth_camera.xacro" /> -->
+  <!-- <xacro:include filename="$(find my_robot_description)/urdf/sensors.xacro" /> -->
+  <xacro:include filename="$(find my_robot_description)/urdf/depth_camera.xacro" />
 
 </robot>

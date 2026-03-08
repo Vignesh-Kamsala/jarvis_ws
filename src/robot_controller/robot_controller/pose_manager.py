@@ -8,7 +8,6 @@ Launches a tkinter window with:
   - List of all saved poses (click to select)
 """
 import os
-import threading
 import tkinter as tk
 from tkinter import messagebox
 import rclpy
@@ -310,7 +309,9 @@ class PoseManagerGUI:
 def main(args=None):
     rclpy.init(args=args)
     node = PoseManager()
+    
     gui = PoseManagerGUI(node)
+    
     try:
         gui.run()
     except KeyboardInterrupt:
@@ -318,7 +319,6 @@ def main(args=None):
     finally:
         node.destroy_node()
         rclpy.shutdown()
-
 
 if __name__ == '__main__':
     main()

@@ -34,7 +34,49 @@
     <!--VIRTUAL JOINT: Purpose: this element defines a virtual joint between a robot link and an external frame of reference (considered fixed with respect to the robot)-->
     <virtual_joint name="virtual_joint" type="fixed" parent_frame="world" child_link="ground_link"/>
     <!--DISABLE COLLISIONS: By default it is assumed that any link of the robot could potentially come into collision with any other link in the robot. This tag disables collision checking between a specified pair of links. -->
+    <!-- Table vs base/shoulder/ground: always above or touching mount -->
+    <disable_collisions link1="ground_link" link2="table_link" reason="Adjacent"/>
+    <disable_collisions link1="base_link" link2="table_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="table_link" reason="Never"/>
+    <!-- elbow_link, wrist_roll_link, wrist_pitch_link vs table_link: ENABLED (must avoid table!) -->
+    <!-- Gripper links vs table: disabled so jaws can reach near the surface to grasp -->
+    <disable_collisions link1="left_gear_link" link2="table_link" reason="Never"/>
+    <disable_collisions link1="right_gear_link" link2="table_link" reason="Never"/>
+    <disable_collisions link1="left_jaw_link" link2="table_link" reason="Never"/>
+    <disable_collisions link1="right_jaw_link" link2="table_link" reason="Never"/>
+    <!-- Self-collision: adjacent and near-adjacent pairs -->
+    <disable_collisions link1="shoulder_link" link2="elbow_link" reason="Adjacent"/>
     <disable_collisions link1="left_jaw_link" link2="right_jaw_link" reason="Never"/>
+    <!-- Cross-gripper pairs: gears and jaws on opposite sides always overlap -->
+    <disable_collisions link1="left_gear_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="right_gear_link" link2="left_jaw_link" reason="Never"/>
+    <!-- Ground/base vs gripper and wrist - far enough or adjacent chain -->
+    <disable_collisions link1="ground_link" link2="shoulder_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="right_gear_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="wrist_roll_link" reason="Never"/>
+    <disable_collisions link1="ground_link" link2="wrist_pitch_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="elbow_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="wrist_roll_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="wrist_pitch_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="right_gear_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="base_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="wrist_roll_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="wrist_pitch_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="right_gear_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="shoulder_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="elbow_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="elbow_link" link2="right_gear_link" reason="Never"/>
+    <disable_collisions link1="elbow_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="elbow_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="wrist_roll_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="wrist_roll_link" link2="right_gear_link" reason="Never"/>
     <disable_collisions link1="base_link" link2="camera_link" reason="Never"/>
     <disable_collisions link1="base_link" link2="ground_link" reason="Adjacent"/>
     <disable_collisions link1="base_link" link2="shoulder_link" reason="Adjacent"/>
@@ -47,16 +89,31 @@
     <disable_collisions link1="camera_link" link2="shoulder_link" reason="Never"/>
     <disable_collisions link1="camera_link" link2="wrist_pitch_link" reason="Never"/>
     <disable_collisions link1="camera_link" link2="wrist_roll_link" reason="Never"/>
-    <disable_collisions link1="elbow_link" link2="shoulder_link" reason="Adjacent"/>
+    <disable_collisions link1="elbow_link" link2="wrist_pitch_link" reason="Never"/>
     <disable_collisions link1="elbow_link" link2="wrist_roll_link" reason="Adjacent"/>
     <disable_collisions link1="left_gear_link" link2="left_jaw_link" reason="Adjacent"/>
     <disable_collisions link1="left_gear_link" link2="right_gear_link" reason="Never"/>
     <disable_collisions link1="left_gear_link" link2="wrist_pitch_link" reason="Adjacent"/>
     <disable_collisions link1="left_jaw_link" link2="wrist_pitch_link" reason="Never"/>
     <disable_collisions link1="left_jaw_link" link2="wrist_roll_link" reason="Never"/>
+    <disable_collisions link1="left_jaw_link" link2="left_gear_link" reason="Adjacent"/>
     <disable_collisions link1="right_gear_link" link2="right_jaw_link" reason="Adjacent"/>
     <disable_collisions link1="right_gear_link" link2="wrist_pitch_link" reason="Adjacent"/>
     <disable_collisions link1="right_jaw_link" link2="wrist_pitch_link" reason="Never"/>
     <disable_collisions link1="right_jaw_link" link2="wrist_roll_link" reason="Never"/>
+    <!-- ALL gripper internal pairs: gears+jaws always overlap when closing (physical gripper is fine) -->
+    <disable_collisions link1="right_jaw_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="left_jaw_link" link2="right_gear_link" reason="Never"/>
+    <disable_collisions link1="right_jaw_link" link2="right_gear_link" reason="Adjacent"/>
+    <disable_collisions link1="left_jaw_link" link2="left_gear_link" reason="Adjacent"/>
+    <!-- Wrist pitch housing overlaps with gear/jaw collision meshes -->
+    <disable_collisions link1="wrist_pitch_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="wrist_pitch_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="wrist_pitch_link" link2="left_gear_link" reason="Adjacent"/>
+    <disable_collisions link1="wrist_pitch_link" link2="right_gear_link" reason="Adjacent"/>
+    <disable_collisions link1="wrist_roll_link" link2="left_jaw_link" reason="Never"/>
+    <disable_collisions link1="wrist_roll_link" link2="right_jaw_link" reason="Never"/>
+    <disable_collisions link1="wrist_roll_link" link2="left_gear_link" reason="Never"/>
+    <disable_collisions link1="wrist_roll_link" link2="right_gear_link" reason="Never"/>
     <disable_collisions link1="wrist_pitch_link" link2="wrist_roll_link" reason="Adjacent"/>
 </robot>
