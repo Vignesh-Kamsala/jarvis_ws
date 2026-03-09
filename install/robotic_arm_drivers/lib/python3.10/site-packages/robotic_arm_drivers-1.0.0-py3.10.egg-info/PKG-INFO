@@ -1,0 +1,12 @@
+Metadata-Version: 2.1
+Name: robotic-arm-drivers
+Version: 1.0.0
+Summary: PCA9685 servo driver for controlling a physical robotic arm via ROS2
+Home-page: UNKNOWN
+Maintainer: smal
+Maintainer-email: smal@todo.todo
+License: MIT
+Platform: UNKNOWN
+
+UNKNOWN
+

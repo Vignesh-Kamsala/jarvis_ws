@@ -1,0 +1,50 @@
+[2.086s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build
+[2.622s] running develop
+[3.004s] Removing /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic-arm-drivers.egg-link (link to .)
+[3.090s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py develop --uninstall --editable --build-directory /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build
+[3.094s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data --force
+[3.596s] running egg_info
+[3.597s] writing ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/PKG-INFO
+[3.598s] writing dependency_links to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/dependency_links.txt
+[3.598s] writing entry points to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/entry_points.txt
+[3.599s] writing requirements to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/requires.txt
+[3.599s] writing top-level names to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/top_level.txt
+[3.602s] reading manifest file '../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/SOURCES.txt'
+[3.604s] writing manifest file '../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/SOURCES.txt'
+[3.604s] running build
+[3.605s] running build_py
+[3.605s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build
+[3.605s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib
+[3.605s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/pca9685_driver.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/vision_pick_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/pca9685_hardware_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/joint_calibration_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/servo_config.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.606s] copying robotic_arm_drivers/__init__.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers
+[3.607s] running install
+[3.607s] running install_lib
+[3.609s] creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.609s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/pca9685_driver.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.609s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/vision_pick_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.610s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/pca9685_hardware_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.610s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/joint_calibration_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.610s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/servo_config.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.610s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build/lib/robotic_arm_drivers/__init__.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers
+[3.615s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/pca9685_driver.py to pca9685_driver.cpython-310.pyc
+[3.615s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/vision_pick_node.py to vision_pick_node.cpython-310.pyc
+[3.620s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/pca9685_hardware_node.py to pca9685_hardware_node.cpython-310.pyc
+[3.625s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/joint_calibration_node.py to joint_calibration_node.cpython-310.pyc
+[3.626s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/servo_config.py to servo_config.cpython-310.pyc
+[3.628s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__init__.py to __init__.cpython-310.pyc
+[3.628s] running install_data
+[3.628s] copying resource/robotic_arm_drivers -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/ament_index/resource_index/packages
+[3.628s] copying package.xml -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers
+[3.629s] running install_egg_info
+[3.633s] Copying ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers-1.0.0-py3.10.egg-info
+[3.635s] running install_scripts
+[3.674s] Installing joint_calibration_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[3.674s] Installing pca9685_hardware_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[3.674s] Installing vision_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[3.675s] writing list of installed files to '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log'
+[3.754s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data --force

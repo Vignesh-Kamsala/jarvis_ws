@@ -233,7 +233,7 @@
     <parent link="wrist_roll_link"/>
     <child link="wrist_pitch_link"/>
     <axis xyz="0 1 0"/>
-    <limit lower="-1.400" upper="1.126" effort="50" velocity="2.5"/>
+    <limit lower="-1.400" upper="1.400" effort="50" velocity="2.5"/>
     <dynamics damping="0.3" friction="0.1"/>
   </joint>
 

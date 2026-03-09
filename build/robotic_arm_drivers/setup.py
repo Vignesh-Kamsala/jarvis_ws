@@ -1,1 +1,0 @@
-/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers/setup.py

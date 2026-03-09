@@ -1,1 +1,0 @@
-/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision/setup.py
