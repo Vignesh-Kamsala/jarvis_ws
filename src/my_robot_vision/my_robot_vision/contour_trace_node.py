@@ -1309,7 +1309,7 @@ class ContourTraceNode(Node):
                         tag = "edge"
                     waypoints.append({"joints": joints, "xyz": xyz_tuple, "tag": tag})
 
-            # 3) Close the loop: return to C0
+            # 3) Close the loop: return to C
             waypoints.append({"joints": corner_joints[0], "xyz": pts_robot[0], "tag": "corner"})
             log.info(f"  Close loop: back to Corner 0")
 
