@@ -1284,7 +1284,6 @@ class ContourTraceNode(Node):
             waypoints = []
             # 1) Move to staging position
             waypoints.append({"joints": start_joints_ik, "xyz": start_xyz, "tag": "start"})
-
             # 2) Trace edges: generate dense IK-solved points
             for ci in range(n_corners):
                 ci_next = (ci + 1) % n_corners
