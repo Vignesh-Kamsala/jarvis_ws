@@ -207,6 +207,78 @@ def _adjust_joints_for_delta(base_joints, delta_xyz, n_iters=5):
         remaining = np.array(delta_xyz) - actual_delta
     return joints
 
+# ── Calibrated IK anchor database ──────────────────────────────────────────
+# Every calibrated (XYZ, joints) pair becomes an anchor.  For any target
+# XYZ from the camera, we find the nearest anchor and use iterative
+# Jacobian correction to reach the target.  The FK model's Jacobian
+# captures local physical sensitivity accurately, so corrections from a
+# nearby anchor produce correct physical joint positions.
+_CALIB_ANCHOR_DB = []
+for _ci in range(4):
+    _CALIB_ANCHOR_DB.append((np.array(CALIB_REF_CORNERS[_ci]), list(CALIB_CORNER_JOINTS[_ci])))
+for _mi in range(4):
+    _nxt = (_mi + 1) % 4
+    _mid = np.array([(CALIB_REF_CORNERS[_mi][k] + CALIB_REF_CORNERS[_nxt][k]) / 2 for k in range(3)])
+    _CALIB_ANCHOR_DB.append((_mid, list(CALIB_MIDPOINT_JOINTS[_mi])))
+# Quarter-point anchors: interpolate joints at 1/4 and 3/4 along each edge
+for _mi in range(4):
+    _nxt = (_mi + 1) % 4
+    _c_joints = CALIB_CORNER_JOINTS[_mi]
+    _m_joints = CALIB_MIDPOINT_JOINTS[_mi]
+    _n_joints = CALIB_CORNER_JOINTS[_nxt]
+    # Quarter-point between corner and midpoint
+    _q1_xyz = np.array([(CALIB_REF_CORNERS[_mi][k] + CALIB_REF_CORNERS[_nxt][k]) * 0.25 +
+                         CALIB_REF_CORNERS[_mi][k] * 0.5 for k in range(3)])
+    # Actually: 1/4 of edge = corner + 0.25*(next_corner - corner)
+    _q1_xyz = np.array([CALIB_REF_CORNERS[_mi][k] + 0.25 * (CALIB_REF_CORNERS[_nxt][k] - CALIB_REF_CORNERS[_mi][k]) for k in range(3)])
+    _q1_joints = [_c_joints[j] + 0.5 * (_m_joints[j] - _c_joints[j]) for j in range(5)]
+    _CALIB_ANCHOR_DB.append((_q1_xyz, _q1_joints))
+    # Three-quarter-point between midpoint and next corner
+    _q3_xyz = np.array([CALIB_REF_CORNERS[_mi][k] + 0.75 * (CALIB_REF_CORNERS[_nxt][k] - CALIB_REF_CORNERS[_mi][k]) for k in range(3)])
+    _q3_joints = [_m_joints[j] + 0.5 * (_n_joints[j] - _m_joints[j]) for j in range(5)]
+    _CALIB_ANCHOR_DB.append((_q3_xyz, _q3_joints))
+_CALIB_ANCHOR_DB.append((np.array(CALIB_REF_CORNERS[0]), list(CALIB_START_JOINTS)))
+
+# Threshold: if target is within this distance of an anchor, use raw
+# anchor joints without Jacobian correction (avoids FK-model error).
+_ANCHOR_SNAP_CM = 0.5
+
+
+def solve_ik(target_xyz, n_iters=8):
+    """Solve IK for an arbitrary target XYZ using calibration anchors.
+
+    1. Find the nearest anchor by XY distance
+    2. If within snap threshold, return exact anchor joints (no FK error)
+    3. Otherwise, iterative Jacobian correction from anchor
+
+    Works for ANY position within the workspace reachable from an anchor
+    (typically ≤ 5-8 cm from nearest anchor).  Wrist-roll (j4) is locked
+    to zero for pen orientation.
+    """
+    target = np.array(target_xyz, dtype=np.float64)
+    # Find nearest anchor by XY distance (most relevant for planar tracing)
+    best_dist = float('inf')
+    best_xyz = None
+    best_joints = None
+    for anchor_xyz, anchor_joints in _CALIB_ANCHOR_DB:
+        d = math.hypot(target[0] - anchor_xyz[0], target[1] - anchor_xyz[1])
+        if d < best_dist:
+            best_dist = d
+            best_xyz = anchor_xyz
+            best_joints = anchor_joints
+
+    # Snap: if very close to a calibrated anchor, use its exact joints
+    if best_dist * 100 < _ANCHOR_SNAP_CM:
+        joints = list(best_joints)
+        joints[3] = 0.0
+        return joints
+
+    delta = target - best_xyz
+    joints = _adjust_joints_for_delta(best_joints, delta, n_iters=n_iters)
+    joints[3] = 0.0  # lock wrist roll
+    return joints
+
+
 def _fk_wrist_roll_z(j1, j2, j3):
     T = np.eye(4, dtype=np.float64)
     T = T @ _tx(J1_X, J1_Y, J1_Z) @ _rz(j1)
@@ -1189,123 +1261,67 @@ class ContourTraceNode(Node):
             for i, (rx, ry, rz) in enumerate(pts_robot):
                 log.info(f"  Corner {i}: X={rx*100:.1f}cm Y={ry*100:.1f}cm Z={rz*100:.1f}cm")
 
-            # ── 3. Adapt calibrated joints to detected object position ──────
-            log.info("═══ PHASE 3: Adapting calibrated joints to detected position ═══")
-            n_corners = min(len(pts_robot), len(CALIB_CORNER_JOINTS))
+            # ── 3. Solve IK from detected image positions ─────────────────
+            log.info("═══ PHASE 3: Solving IK from image ═══")
+            n_corners = min(len(pts_robot), 4)
 
-            # Compute per-corner delta: (detected - reference) in robot frame
-            corner_deltas = []
+            # Points per cm along each edge — IK-solved for straight lines
+            POINTS_PER_CM = 2  # 1 IK point every 0.5 cm
+
+            # Solve IK for each detected corner
+            corner_joints = []
             for ci in range(n_corners):
-                ref = CALIB_REF_CORNERS[ci]
-                det = pts_robot[ci]
-                dx = det[0] - ref[0]
-                dy = det[1] - ref[1]
-                dz = det[2] - ref[2]
-                corner_deltas.append((dx, dy, dz))
+                cj = solve_ik(pts_robot[ci])
+                corner_joints.append(cj)
+                log.info(f"  Corner {ci}: XYZ=({pts_robot[ci][0]*100:.1f},{pts_robot[ci][1]*100:.1f},{pts_robot[ci][2]*100:.1f})cm → joints={[round(j,3) for j in cj]}")
 
-            # Overall shift (centroid delta)
-            avg_dx = sum(d[0] for d in corner_deltas) / n_corners
-            avg_dy = sum(d[1] for d in corner_deltas) / n_corners
-            avg_dz = sum(d[2] for d in corner_deltas) / n_corners
-            shift_cm = math.sqrt(avg_dx**2 + avg_dy**2 + avg_dz**2) * 100
-            log.info(f"  Object shift from reference: dX={avg_dx*100:+.1f}cm dY={avg_dy*100:+.1f}cm dZ={avg_dz*100:+.1f}cm (|{shift_cm:.1f}|cm)")
-
-            # Adjust corner joints
-            adj_corner_joints = []
-            for ci in range(n_corners):
-                if shift_cm < 0.5:
-                    adj = list(CALIB_CORNER_JOINTS[ci])
-                else:
-                    adj = _adjust_joints_for_delta(CALIB_CORNER_JOINTS[ci], corner_deltas[ci])
-                adj_corner_joints.append(adj)
-                log.info(f"  Corner {ci}: delta=({corner_deltas[ci][0]*100:+.1f},{corner_deltas[ci][1]*100:+.1f},{corner_deltas[ci][2]*100:+.1f})cm joints={[round(j,3) for j in adj]}")
-
-            # Adjust midpoint joints (delta = average of surrounding corners)
-            adj_midpoint_joints = []
-            for mi in range(n_corners):
-                ci_a, ci_b = mi, (mi + 1) % n_corners
-                mid_delta = tuple((corner_deltas[ci_a][k] + corner_deltas[ci_b][k]) / 2 for k in range(3))
-                if shift_cm < 0.5:
-                    adj = list(CALIB_MIDPOINT_JOINTS[mi])
-                else:
-                    adj = _adjust_joints_for_delta(CALIB_MIDPOINT_JOINTS[mi], mid_delta)
-                adj_midpoint_joints.append(adj)
-                log.info(f"  Mid {ci_a}→{ci_b}: delta=({mid_delta[0]*100:+.1f},{mid_delta[1]*100:+.1f},{mid_delta[2]*100:+.1f})cm joints={[round(j,3) for j in adj]}")
-
-            # Adjust start joints (use centroid delta)
-            centroid_delta = (avg_dx, avg_dy, avg_dz)
-            if shift_cm < 0.5:
-                adj_start = list(CALIB_START_JOINTS)
-            else:
-                adj_start = _adjust_joints_for_delta(CALIB_START_JOINTS, centroid_delta)
-            log.info(f"  Start: adjusted joints={[round(j,3) for j in adj_start]}")
-
-            # Build waypoints
-            waypoints = []
+            # Solve IK for start position (near C0)
             start_xyz = pts_robot[0]
+            start_joints_ik = solve_ik(start_xyz)
+            log.info(f"  Start: IK joints={[round(j,3) for j in start_joints_ik]}")
 
-            def _mid_xyz(ci_a, ci_b):
-                a, b = pts_robot[ci_a % n_corners], pts_robot[ci_b % n_corners]
-                return ((a[0]+b[0])/2, (a[1]+b[1])/2, (a[2]+b[2])/2)
+            # ── Build waypoints: dense IK-solved points along each edge ──
+            waypoints = []
 
             # 1) Move to staging position
-            waypoints.append({"joints": adj_start, "xyz": start_xyz})
-            log.info(f"  Start: joints={[round(j,3) for j in adj_start]}")
+            waypoints.append({"joints": start_joints_ik, "xyz": start_xyz, "tag": "start"})
 
-            # 2) Trace with quarter-points for accuracy:
-            #    C0 → Q → M01 → Q → C1 → Q → M12 → Q → C2 → … → C0
+            # 2) Trace edges: generate dense IK-solved points
             for ci in range(n_corners):
                 ci_next = (ci + 1) % n_corners
-                mid_xyz = _mid_xyz(ci, ci_next)
+                p1 = np.array(pts_robot[ci])
+                p2 = np.array(pts_robot[ci_next])
+                edge_len_cm = np.linalg.norm(p2[:2] - p1[:2]) * 100
+                n_pts = max(2, int(math.ceil(edge_len_cm * POINTS_PER_CM)))
 
-                # ── Corner ─────────────────────────────────────────
-                waypoints.append({"joints": adj_corner_joints[ci], "xyz": pts_robot[ci]})
+                for step in range(n_pts + 1):
+                    t = step / n_pts
+                    xyz = p1 + t * (p2 - p1)
+                    xyz_tuple = tuple(float(v) for v in xyz)
+                    joints = solve_ik(xyz_tuple)
 
-                # ── Quarter-point: halfway from corner to midpoint ──
-                q1_xyz = tuple(0.5 * (pts_robot[ci][k] + mid_xyz[k]) for k in range(3))
-                q1_delta = tuple(q1_xyz[k] - pts_robot[ci][k] for k in range(3))
-                q1_joints = _adjust_joints_for_delta(adj_corner_joints[ci], q1_delta, n_iters=5)
-                q1_joints[3] = 0.0  # keep wrist roll at zero
-                waypoints.append({"joints": q1_joints, "xyz": q1_xyz})
-
-                # ── Midpoint (manually calibrated) ─────────────────
-                waypoints.append({"joints": adj_midpoint_joints[ci], "xyz": mid_xyz})
-
-                # ── Quarter-point: halfway from midpoint to next corner
-                q3_xyz = tuple(0.5 * (mid_xyz[k] + pts_robot[ci_next][k]) for k in range(3))
-                q3_delta = tuple(q3_xyz[k] - pts_robot[ci_next][k] for k in range(3))
-                q3_joints = _adjust_joints_for_delta(adj_corner_joints[ci_next], q3_delta, n_iters=5)
-                q3_joints[3] = 0.0  # keep wrist roll at zero
-                waypoints.append({"joints": q3_joints, "xyz": q3_xyz})
+                    # Tag corners for dwell detection
+                    if step == 0:
+                        tag = "corner"
+                    elif step == n_pts:
+                        continue  # next edge starts with this corner
+                    elif step == n_pts // 2:
+                        tag = "midpoint"
+                    else:
+                        tag = "edge"
+                    waypoints.append({"joints": joints, "xyz": xyz_tuple, "tag": tag})
 
             # 3) Close the loop: return to C0
-            waypoints.append({"joints": adj_corner_joints[0], "xyz": pts_robot[0]})
+            waypoints.append({"joints": corner_joints[0], "xyz": pts_robot[0], "tag": "corner"})
             log.info(f"  Close loop: back to Corner 0")
 
             # 4) Return to staging position, then home
-            waypoints.append({"joints": adj_start, "xyz": start_xyz})
+            waypoints.append({"joints": start_joints_ik, "xyz": start_xyz, "tag": "start"})
             log.info(f"  Return to start")
-            waypoints.append({"joints": list(HOME_JOINTS), "xyz": start_xyz})
+            waypoints.append({"joints": list(HOME_JOINTS), "xyz": start_xyz, "tag": "home"})
             log.info(f"  Return to HOME")
 
-            locked_j5 = adj_corner_joints[0][4]
-            log.info(f"Waypoints: start + {n_corners} corners + {n_corners} midpoints + {n_corners*2} quarter-pts + close + return = {len(waypoints)}")
-
-            # ── 3b. Interpolate ALL segments smoothly ─────────────────
-            # Waypoints: [START, C0, C1, C2, C3, C0, START]
-            # Interpolate every pair for smooth tracing moves.
-            original_count = len(waypoints)
-            dense = [waypoints[0]]
-            for i in range(len(waypoints) - 1):
-                interps = interpolate_between(
-                    waypoints[i]["joints"], waypoints[i + 1]["joints"],
-                    waypoints[i]["xyz"], waypoints[i + 1]["xyz"],
-                    draw_z, max_gap, locked_j5=locked_j5)
-                dense.extend(interps)
-                dense.append(waypoints[i + 1])
-
-            waypoints = dense
-            log.info(f"Interpolated: {original_count} → {len(waypoints)} waypoints")
+            log.info(f"IK-solved waypoints: {len(waypoints)} (dense edge sampling at {POINTS_PER_CM} pts/cm)")
 
             # ── 4. Publish RViz markers ───────────────────────────────
             log.info("═══ PHASE 4: Publishing RViz path markers ═══")
@@ -1373,21 +1389,11 @@ class ContourTraceNode(Node):
             CORNER_DWELL = 0.5      # pause at each corner so servos settle
             MIDPOINT_DWELL = 0.2    # brief pause at each midpoint
 
-            # Build sets of corner and midpoint joint positions for dwell detection
-            corner_joint_set = set()
-            for cj in adj_corner_joints:
-                corner_joint_set.add(tuple(round(v, 3) for v in cj))
-            midpoint_joint_set = set()
-            for mj in adj_midpoint_joints:
-                midpoint_joint_set.add(tuple(round(v, 3) for v in mj))
-            start_joint_tuple = tuple(round(v, 3) for v in adj_start)
-
-            # Find index of first C0 in dense waypoints (after START)
-            c0_tuple = tuple(round(v, 3) for v in adj_corner_joints[0])
-            first_c0_idx = None
+            # Find index of first corner in waypoints (after start)
+            first_corner_idx = None
             for wi, wp in enumerate(waypoints):
-                if tuple(round(v, 3) for v in wp["joints"]) == c0_tuple and wi > 0:
-                    first_c0_idx = wi
+                if wp.get("tag") == "corner" and wi > 0:
+                    first_corner_idx = wi
                     break
 
             for i in range(len(waypoints)):
@@ -1401,26 +1407,24 @@ class ContourTraceNode(Node):
                 dt = max(MIN_SEGMENT_TIME, base_time * max(0.3, max_delta / 0.15))
                 cumulative_time += dt
 
-                # Identify dwell waypoints (corners, midpoints, first/last)
-                wp_tuple = tuple(round(v, 3) for v in wp["joints"])
-                is_corner = wp_tuple in corner_joint_set and wp_tuple != start_joint_tuple
-                is_midpoint = wp_tuple in midpoint_joint_set
-                is_endpoint = (i == 0 or i == len(waypoints) - 1 or
-                               wp_tuple == start_joint_tuple)
+                tag = wp.get("tag", "edge")
+                is_corner = tag == "corner"
+                is_midpoint = tag == "midpoint"
+                is_endpoint = tag in ("start", "home")
 
                 pt = JointTrajectoryPoint()
                 pt.positions = list(wp["joints"])
                 # Only set zero velocity at dwell/endpoint waypoints;
-                # intermediate points flow through smoothly.
-                if is_corner or is_midpoint or is_endpoint or i == first_c0_idx:
+                # intermediate edge points flow through smoothly.
+                if is_corner or is_midpoint or is_endpoint:
                     pt.velocities = [0.0] * len(ARM_JOINT_NAMES)
                 pt.time_from_start = Duration(
                     sec=int(cumulative_time),
                     nanosec=int((cumulative_time % 1) * 1e9))
                 traj_msg.points.append(pt)
 
-                # Dwell at C0 before tracing begins
-                if i == first_c0_idx:
+                # Dwell at first corner before tracing begins
+                if i == first_corner_idx:
                     cumulative_time += DWELL_TIME
                     pt_dwell = JointTrajectoryPoint()
                     pt_dwell.positions = list(wp["joints"])
@@ -1430,7 +1434,7 @@ class ContourTraceNode(Node):
                         nanosec=int((cumulative_time % 1) * 1e9))
                     traj_msg.points.append(pt_dwell)
                     log.info(f"  Dwelling {DWELL_TIME}s at Corner 0 before tracing")
-                elif is_corner:
+                elif is_corner and i != first_corner_idx:
                     cumulative_time += CORNER_DWELL
                     pt_dwell = JointTrajectoryPoint()
                     pt_dwell.positions = list(wp["joints"])
