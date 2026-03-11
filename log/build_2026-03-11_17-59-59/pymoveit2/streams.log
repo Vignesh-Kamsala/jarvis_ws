@@ -1,0 +1,67 @@
+[0.617s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2 -- -j6 -l6
+[0.722s] Built target ament_cmake_python_symlink_pymoveit2
+[1.233s] running egg_info
+[1.234s] writing pymoveit2.egg-info/PKG-INFO
+[1.234s] writing dependency_links to pymoveit2.egg-info/dependency_links.txt
+[1.235s] writing top-level names to pymoveit2.egg-info/top_level.txt
+[1.237s] reading manifest file 'pymoveit2.egg-info/SOURCES.txt'
+[1.239s] writing manifest file 'pymoveit2.egg-info/SOURCES.txt'
+[1.315s] Built target ament_cmake_python_build_pymoveit2_egg
+[1.344s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2 -- -j6 -l6
+[1.347s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2
+[1.363s] -- Install configuration: ""
+[1.364s] -- Execute custom install script
+[1.365s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/pythonpath.sh
+[1.365s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/pythonpath.dsv
+[1.366s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2-4.0.0-py3.10.egg-info/PKG-INFO
+[1.366s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2-4.0.0-py3.10.egg-info/SOURCES.txt
+[1.366s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2-4.0.0-py3.10.egg-info/dependency_links.txt
+[1.366s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2-4.0.0-py3.10.egg-info/top_level.txt
+[1.367s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/__init__.py
+[1.368s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/gripper_command.py
+[1.368s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/gripper_interface.py
+[1.368s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/moveit2.py
+[1.368s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/moveit2_gripper.py
+[1.368s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/moveit2_servo.py
+[1.369s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/__init__.py
+[1.369s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/crane_x7.py
+[1.369s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/kinova.py
+[1.369s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/lbr.py
+[1.370s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/my_robot.py
+[1.370s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/panda.py
+[1.370s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/phantomx_pincher.py
+[1.371s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots/ur.py
+[1.371s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/utils.py
+[1.371s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_allow_collisions.py
+[1.371s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_clear_planning_scene.py
+[1.371s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_collision_mesh.py
+[1.372s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_collision_primitive.py
+[1.372s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_fk.py
+[1.372s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_gripper.py
+[1.372s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_ik.py
+[1.372s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_joint_goal.py
+[1.373s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_orientation_path_constraint.py
+[1.373s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_pose_goal.py
+[1.373s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/ex_servo.py
+[1.373s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/pick_and_place.py
+[1.373s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/go_to_point.py
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/debug_reachability.py
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pymoveit2/debug_state.py
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/ament_index/resource_index/package_run_dependencies/pymoveit2
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/ament_index/resource_index/parent_prefix_path/pymoveit2
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/ament_prefix_path.sh
+[1.375s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/ament_prefix_path.dsv
+[1.376s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/path.sh
+[1.376s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/environment/path.dsv
+[1.376s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/local_setup.bash
+[1.376s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/local_setup.sh
+[1.377s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/local_setup.zsh
+[1.377s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/local_setup.dsv
+[1.377s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.dsv
+[1.395s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/ament_index/resource_index/packages/pymoveit2
+[1.396s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/cmake/pymoveit2Config.cmake
+[1.396s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/cmake/pymoveit2Config-version.cmake
+[1.396s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.xml
+[1.482s] Listing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2'...
+[1.482s] Listing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages/pymoveit2/robots'...
+[1.508s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2' returned '0': CMAKE_PREFIX_PATH=${CMAKE_PREFIX_PATH}:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2

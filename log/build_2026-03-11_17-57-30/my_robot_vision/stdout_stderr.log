@@ -1,0 +1,20 @@
+running develop
+running egg_info
+writing my_robot_vision.egg-info/PKG-INFO
+writing dependency_links to my_robot_vision.egg-info/dependency_links.txt
+writing entry points to my_robot_vision.egg-info/entry_points.txt
+writing requirements to my_robot_vision.egg-info/requires.txt
+writing top-level names to my_robot_vision.egg-info/top_level.txt
+reading manifest file 'my_robot_vision.egg-info/SOURCES.txt'
+writing manifest file 'my_robot_vision.egg-info/SOURCES.txt'
+running build_ext
+Creating /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my-robot-vision.egg-link (link to .)
+Installing color_detector script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing contour_trace_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing depth_to_pointcloud script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing record_kinematics script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing yolo_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing calibrate_and_pick.py script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+
+Installed /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision
+running symlink_data

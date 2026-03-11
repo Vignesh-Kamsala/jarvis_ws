@@ -1,0 +1,30 @@
+[2.131s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data
+[2.658s] running egg_info
+[2.661s] writing ../../build/my_robot_vision/my_robot_vision.egg-info/PKG-INFO
+[2.661s] writing dependency_links to ../../build/my_robot_vision/my_robot_vision.egg-info/dependency_links.txt
+[2.662s] writing entry points to ../../build/my_robot_vision/my_robot_vision.egg-info/entry_points.txt
+[2.662s] writing requirements to ../../build/my_robot_vision/my_robot_vision.egg-info/requires.txt
+[2.662s] writing top-level names to ../../build/my_robot_vision/my_robot_vision.egg-info/top_level.txt
+[2.667s] reading manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+[2.670s] writing manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+[2.670s] running build
+[2.670s] running build_py
+[2.670s] copying my_robot_vision/contour_trace_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision
+[2.672s] running build_scripts
+[2.672s] running install
+[2.673s] running install_lib
+[2.675s] copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision/contour_trace_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision
+[2.677s] byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/contour_trace_node.py to contour_trace_node.cpython-310.pyc
+[2.697s] running install_data
+[2.697s] running install_egg_info
+[2.701s] removing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision-1.0.0-py3.10.egg-info' (and everything under it)
+[2.701s] Copying ../../build/my_robot_vision/my_robot_vision.egg-info to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision-1.0.0-py3.10.egg-info
+[2.704s] running install_scripts
+[2.744s] changing mode of /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/calibrate_and_pick.py to 775
+[2.746s] Installing color_detector script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[2.747s] Installing contour_trace_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[2.747s] Installing depth_to_pointcloud script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[2.747s] Installing record_kinematics script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[2.748s] Installing yolo_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+[2.748s] writing list of installed files to '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log'
+[2.830s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data

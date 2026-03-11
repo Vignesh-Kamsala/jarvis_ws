@@ -118,30 +118,30 @@ HOME_JOINTS = [0.0, 0.0, 0.0, 0.0, 0.0]
 # ── Calibrated corner joint values (from manual slider positioning) ────────
 # Order matches SAM corner indices (0→1→2→3 traces the rectangle perimeter).
 CALIB_CORNER_JOINTS = [
-    [0.369, 1.203, 0.251, 0.0, 1.178],  # Corner 0: top-right
-    [0.071, 1.147, 0.323, 0.0, 1.178],  # Corner 1: top-left
-    [0.055, 0.681, 0.824, 0.0, 1.178],  # Corner 2: bottom-left
-    [0.558, 0.793, 0.729, 0.0, 1.155],  # Corner 3: bottom-right
+    [0.2985074626865672, 1.3708850135223352, 0.041813511737650084, 0.0, 1.178318931657502],  # Corner 0: top-right (2026-03-11)
+    [-0.05498821681068343, 1.230998787652709, 0.1971208410489218, 0.0, 1.178318931657502],   # Corner 1: top-left (2026-03-11)
+    [-0.06284367635506677, 0.7926886132612142, 0.6869362642613942, 0.0, 1.178318931657502],   # Corner 2: bottom-left (2026-03-11)
+    [0.384917517674784, 0.9139233423482234, 0.5555223702287797, 0.0, 1.178318931657502],    # Corner 3: bottom-right (2026-03-11 measured)
 ]
 # Edge midpoints (from manual slider positioning at centre of each edge).
 # Order: mid of C0→C1, C1→C2, C2→C3, C3→C0
 CALIB_MIDPOINT_JOINTS = [
-    [0.220, 1.138, 0.323, 0.0, 1.178],  # Mid 0→1: top edge
-    [0.055, 0.886, 0.585, 0.0, 1.178],  # Mid 1→2: left edge
-    [0.408, 0.727, 0.783, 0.0, 1.155],  # Mid 2→3: bottom edge
-    [0.401, 0.923, 0.550, 0.0, 1.155],  # Mid 3→0: right edge
+    [0.07069913589945012, 1.324256271565793, 0.10154709993429306, 0.0, 1.178318931657502],  # Mid 0→1: top edge (2026-03-11)
+    [-0.06284367635506677, 1.0071808262613073, 0.4599486291141509, 0.0, 1.178318931657502], # Mid 1→2: left edge (2026-03-11)
+    [0.08641005498821681, 0.8486431036090646, 0.6212293172450869, 0.0, 1.178318931657502],  # Mid 2→3: bottom edge (2026-03-11 measured)
+    [0.34564021995286726, 1.0538095682178494, 0.37632160563885075, 0.0, 1.178318931657502],  # Mid 3→0: right edge (2026-03-11 measured)
 ]
 # Start/stop position: robot goes here before and after tracing
-CALIB_START_JOINTS = [0.306, 1.231, 0.245, 0.0, 1.178]
+CALIB_START_JOINTS = [0.2985074626865672, 1.3708850135223352, 0.041813511737650084, 0.0, 1.178318931657502]
 
 # Reference camera-detected corners (robot-frame XYZ in metres) when
 # calibration was performed.  Used to compute deltas when the object moves.
 # These come from the SAM detection log during calibration.
 CALIB_REF_CORNERS = [
-    (0.324, -0.077, 0.434),  # Corner 0: top-right
-    (0.324, -0.006, 0.421),  # Corner 1: top-left
-    (0.253, -0.006, 0.419),  # Corner 2: bottom-left
-    (0.250, -0.077, 0.433),  # Corner 3: bottom-right
+    (0.362, -0.070, 0.446),  # Corner 0: top-right (SAM log, 2026-03-11)
+    (0.362,  0.002, 0.438),  # Corner 1: top-left  (SAM log, 2026-03-11)
+    (0.292,  0.002, 0.440),  # Corner 2: bottom-left (SAM log, 2026-03-11)
+    (0.291, -0.070, 0.445),  # Corner 3: bottom-right (SAM log, 2026-03-11)
 ]
 
 # Time per waypoint — controls drawing speed
@@ -195,13 +195,23 @@ def _adjust_joints_for_delta(base_joints, delta_xyz, n_iters=5):
     so small Cartesian deltas (± a few cm) translate to correct joint deltas.
     """
     joints = list(base_joints)
+    base = list(base_joints)
     remaining = np.array(delta_xyz, dtype=np.float64)
+    max_total_delta = [0.35, 0.45, 0.45, 0.0, 0.40]
+    max_step_delta = [0.06, 0.08, 0.08, 0.0, 0.06]
     for _ in range(n_iters):
         if np.linalg.norm(remaining) < 1e-6:
             break
         J = _fk_jacobian(joints)
         dj = np.linalg.lstsq(J, remaining, rcond=None)[0]
-        joints = [joints[k] + float(dj[k]) for k in range(5)]
+        next_joints = []
+        for k in range(5):
+            step = float(dj[k])
+            step = max(-max_step_delta[k], min(max_step_delta[k], step))
+            candidate = joints[k] + 0.6 * step
+            candidate = max(base[k] - max_total_delta[k], min(base[k] + max_total_delta[k], candidate))
+            next_joints.append(candidate)
+        joints = next_joints
         # Recompute remaining: desired tip = fk(base) + delta, actual = fk(new)
         actual_delta = _fk_tip(*joints) - _fk_tip(*base_joints)
         remaining = np.array(delta_xyz) - actual_delta
@@ -241,7 +251,7 @@ _CALIB_ANCHOR_DB.append((np.array(CALIB_REF_CORNERS[0]), list(CALIB_START_JOINTS
 
 # Threshold: if target is within this distance of an anchor, use raw
 # anchor joints without Jacobian correction (avoids FK-model error).
-_ANCHOR_SNAP_CM = 0.5
+_ANCHOR_SNAP_CM = 1.0
 
 
 def solve_ik(target_xyz, n_iters=8):
@@ -255,28 +265,33 @@ def solve_ik(target_xyz, n_iters=8):
     (typically ≤ 5-8 cm from nearest anchor).  Wrist-roll (j4) is locked
     to zero for pen orientation.
     """
+    def _clamp_ik_joints(joints):
+        return [
+            max(JOINT_LIMITS["joint_1"][0], min(JOINT_LIMITS["joint_1"][1], float(joints[0]))),
+            max(JOINT_LIMITS["joint_2"][0], min(JOINT_LIMITS["joint_2"][1], float(joints[1]))),
+            max(JOINT_LIMITS["joint_3"][0], min(JOINT_LIMITS["joint_3"][1], float(joints[2]))),
+            0.0,
+            max(JOINT_LIMITS["joint_5"][0], min(JOINT_LIMITS["joint_5"][1], float(joints[4]))),
+        ]
+
     target = np.array(target_xyz, dtype=np.float64)
-    # Find nearest anchor by XY distance (most relevant for planar tracing)
-    best_dist = float('inf')
-    best_xyz = None
-    best_joints = None
+    nearest_xyz = None
+    nearest_joints = None
+    nearest_dist = float("inf")
     for anchor_xyz, anchor_joints in _CALIB_ANCHOR_DB:
-        d = math.hypot(target[0] - anchor_xyz[0], target[1] - anchor_xyz[1])
-        if d < best_dist:
-            best_dist = d
-            best_xyz = anchor_xyz
-            best_joints = anchor_joints
+        d_xy = math.hypot(target[0] - anchor_xyz[0], target[1] - anchor_xyz[1])
+        if d_xy < nearest_dist:
+            nearest_dist = d_xy
+            nearest_xyz = anchor_xyz
+            nearest_joints = anchor_joints
 
     # Snap: if very close to a calibrated anchor, use its exact joints
-    if best_dist * 100 < _ANCHOR_SNAP_CM:
-        joints = list(best_joints)
-        joints[3] = 0.0
-        return joints
+    if nearest_dist * 100 < _ANCHOR_SNAP_CM:
+        return _clamp_ik_joints(nearest_joints)
 
-    delta = target - best_xyz
-    joints = _adjust_joints_for_delta(best_joints, delta, n_iters=n_iters)
-    joints[3] = 0.0  # lock wrist roll
-    return joints
+    delta = target - nearest_xyz
+    joints = _adjust_joints_for_delta(nearest_joints, delta, n_iters=n_iters)
+    return _clamp_ik_joints(joints)
 
 
 def _fk_wrist_roll_z(j1, j2, j3):
@@ -602,6 +617,54 @@ def place_contour_in_robot_frame(points_cam, place_x, place_y, scale=1.0):
             for rdx, rdy in zip(robot_dx, robot_dy)]
 
 
+def _select_locked_z(corners_xyz, mode="mean"):
+    mode = str(mode).strip().lower()
+    z_values = [float(c[2]) for c in corners_xyz[:4]]
+    if not z_values:
+        return 0.0
+    if mode in ("c0", "corner0", "0", "first"):
+        return z_values[0]
+    if mode in ("c1", "corner1", "1") and len(z_values) > 1:
+        return z_values[1]
+    if mode in ("c2", "corner2", "2") and len(z_values) > 2:
+        return z_values[2]
+    if mode in ("c3", "corner3", "3") and len(z_values) > 3:
+        return z_values[3]
+    if mode == "median":
+        return float(np.median(z_values))
+    return float(sum(z_values) / len(z_values))
+
+
+def rectify_axis_aligned_corners(corners_xyz, lock_z):
+    """Rectify 4 corners into axis-aligned box with constant Z.
+
+    Assumes corner order C0→C1→C2→C3 (clockwise around rectangle).
+    """
+    if len(corners_xyz) < 4:
+        return list(corners_xyz)
+
+    c0 = np.array(corners_xyz[0], dtype=np.float64)
+    c1 = np.array(corners_xyz[1], dtype=np.float64)
+    c2 = np.array(corners_xyz[2], dtype=np.float64)
+    c3 = np.array(corners_xyz[3], dtype=np.float64)
+
+    x_right = float((c0[0] + c1[0]) * 0.5)
+    x_left = float((c2[0] + c3[0]) * 0.5)
+    y_top = float((c1[1] + c2[1]) * 0.5)
+    y_bottom = float((c0[1] + c3[1]) * 0.5)
+    z_const = float(lock_z)
+
+    rectified = [
+        (x_right, y_bottom, z_const),  # C0: x fixed, y bottom
+        (x_right, y_top, z_const),     # C1: x fixed, y top
+        (x_left, y_top, z_const),      # C2: x left,  y top
+        (x_left, y_bottom, z_const),   # C3: x left,  y bottom
+    ]
+    if len(corners_xyz) > 4:
+        rectified.extend(corners_xyz[4:])
+    return rectified
+
+
 def interpolate_between(p1_joints, p2_joints, p1_xyz, p2_xyz, draw_z, max_gap_cm=1.0, locked_j5=None):
     """Interpolate between two calibrated waypoints.
 
@@ -690,6 +753,9 @@ class ContourTraceNode(Node):
         self.declare_parameter("simulate", False)
         self.declare_parameter("physical_z_offset", 0.12)  # 12cm extra height for physical robot
         self.declare_parameter("use_external_corners", True)
+        self.declare_parameter("force_axis_aligned_box", True)
+        self.declare_parameter("lock_z_mode", "mean")  # mean|median|c0|c1|c2|c3
+        self.declare_parameter("use_object_depth_for_all_corners", True)
         self.declare_parameter("edge_index", 0)  # which edge: 0=corner0→1, 1=1→2, 2=2→3, 3=3→0
 
         # ── External corner waypoints from /contour_corners ────────
@@ -1031,21 +1097,59 @@ class ContourTraceNode(Node):
                         log.warn("SAM returned no mask. Try clicking again.")
                         continue
 
-                    # ── fit_rect_and_sample: same as main.py ──────
+                    # ── Extract full contour from SAM mask ────────
+                    # Works for ANY shape: boxes, circles, curves, etc.
+                    sam_contours_raw, _ = cv2.findContours(
+                        sam_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+                    if not sam_contours_raw:
+                        log.warn("No contour found in SAM mask.")
+                        continue
+                    main_contour = max(sam_contours_raw, key=cv2.contourArea)
+
+                    # Also get rect + box_result for dimension display
                     rect_corners, sampled_2d = self._sam.fit_rect_and_sample(
                         sam_mask, num_points=num_points)
 
-                    if not sampled_2d or len(sampled_2d) < 3:
-                        log.warn("SAM could not sample enough points.")
+                    # ── Sample N points evenly along the contour ──
+                    contour_pts = main_contour.squeeze()  # (N, 2)
+                    if contour_pts.ndim == 1:
+                        log.warn("Contour too small.")
+                        continue
+                    perimeter = cv2.arcLength(main_contour, closed=True)
+                    n_sample = max(8, int(perimeter / 5))  # ~1 pt per 5px
+                    contour_closed = np.vstack([contour_pts, contour_pts[0]])
+                    seg_lengths = np.linalg.norm(np.diff(contour_closed, axis=0), axis=1)
+                    cumulative = np.concatenate([[0], np.cumsum(seg_lengths)])
+                    total_len = cumulative[-1]
+                    if total_len < 10:
+                        log.warn("Contour perimeter too small.")
+                        continue
+                    spacing = total_len / n_sample
+                    sampled_contour_2d = []
+                    for si in range(n_sample):
+                        target_dist = si * spacing
+                        idx = np.searchsorted(cumulative, target_dist, side='right') - 1
+                        idx = min(idx, len(contour_closed) - 2)
+                        seg_start = cumulative[idx]
+                        seg_len = seg_lengths[idx]
+                        if seg_len > 0:
+                            t = (target_dist - seg_start) / seg_len
+                        else:
+                            t = 0.0
+                        pt = contour_closed[idx] + t * (contour_closed[idx + 1] - contour_closed[idx])
+                        sampled_contour_2d.append((int(round(pt[0])), int(round(pt[1]))))
+
+                    if len(sampled_contour_2d) < 3:
+                        log.warn("Not enough contour sample points.")
                         continue
 
-                    # ── Get box_result for 3D extraction ──────────
+                    # ── Get box_result for centroid depth reference ─
                     box_result = self._sam.get_box_result(sam_mask, color_image)
                     if box_result is None:
                         log.warn("SAM get_box_result failed.")
                         continue
 
-                    # ── 3D extraction (same as main.py) ───────────
+                    # ── 3D extraction for centroid depth ──────────
                     from xyz_extractor import extract_3d_box_data
                     box_3d = extract_3d_box_data(
                         box_result, depth_frame, intrinsics)
@@ -1056,95 +1160,86 @@ class ContourTraceNode(Node):
 
                     obj_depth = box_3d.centroid_3d[2]  # Z from centroid
 
-                    # ── Project sampled 2D edge pts to 3D ─────────
-                    pts_3d = project_clean(
-                        depth_frame, sampled_2d, intrinsics,
-                        obj_depth=obj_depth)
+                    # ── Project contour 2D → 3D with per-point depth ──
+                    ROBOT_OFFSET_X_CM = -2.1
+                    ROBOT_OFFSET_Y_CM = 34.5
 
-                    if len(pts_3d) < 3:
-                        log.warn("Not enough 3D points projected.")
+                    contour_robot = []
+                    for px, py in sampled_contour_2d:
+                        local_depth = depth_frame.get_distance(px, py)
+                        if local_depth <= 0.01:
+                            local_depth = obj_depth  # fallback
+                        c3d = IntrinsicsWrapper.deproject(intrinsics, (px, py), local_depth)
+                        rx = c3d[1] + ROBOT_OFFSET_Y_CM / 100.0
+                        ry = -(c3d[0]) + ROBOT_OFFSET_X_CM / 100.0
+                        rz = c3d[2]  # surface height at this point
+                        contour_robot.append([rx, ry, rz])
+
+                    if len(contour_robot) < 3:
+                        log.warn("Not enough 3D contour points.")
                         continue
 
-                    # ── Use ALL 4 corners from box_3d ──────────────
-                    # Same as contour_plot_vison/main.py: use box_3d.corners_3d
-                    # which are already projected to 3D by extract_3d_box_data.
-                    # Calibrated offsets (empirically tuned for this camera setup)
-                    # NOTE: These are NOT the same as depth_camera.xacro position!
-                    # The xacro values only affect RViz TF visualization.
-                    # Recalibrated 2026-03-08 from 4 manual slider calibrations:
-                    #   User reports image was 2cm bottom + 4.8cm right of actual
-                    ROBOT_OFFSET_X_CM = -2.1    # horizontal (Y-axis): was -6.9, +4.8
-                    ROBOT_OFFSET_Y_CM = 34.5    # forward (X-axis):  was 32.5, +2.0
-
-                    if box_3d.corners_3d and len(box_3d.corners_3d) >= 4:
-                        # Map to robot-frame (same mapping as main.py)
-                        corners_robot = []
-                        for c3d in box_3d.corners_3d:
-                            rx = c3d[1] + ROBOT_OFFSET_Y_CM / 100.0  # X = distance from base
-                            ry = -(c3d[0]) + ROBOT_OFFSET_X_CM / 100.0  # Y = horizontal offset
-                            rz = c3d[2]  # Z = height
-                            corners_robot.append([rx, ry, rz])
-                        result_points = corners_robot
-                    else:
-                        log.warn("box_3d.corners_3d has fewer than 4 corners.")
-                        continue
-
+                    result_points = contour_robot
                     centroid_3d = list(box_3d.centroid_3d)
                     result_centroid = centroid_3d
 
+                    # ── Shape classification ──────────────────────
+                    contour_area = cv2.contourArea(main_contour)
+                    circularity = 4 * math.pi * contour_area / (perimeter ** 2) if perimeter > 0 else 0
+                    if circularity > 0.85:
+                        shape_name = "circle"
+                    elif circularity > 0.7:
+                        shape_name = "oval"
+                    elif len(cv2.approxPolyDP(main_contour, 0.04 * perimeter, True)) <= 4:
+                        shape_name = "rect"
+                    else:
+                        shape_name = "curve"
+
                     # ── Build frozen overlay ──────────────────────
                     overlay = color_image.copy()
-                    # Semi-transparent SAM mask (green tint)
                     mask_color = np.zeros_like(overlay)
                     mask_color[sam_mask > 127] = (0, 120, 0)
                     overlay = cv2.addWeighted(overlay, 1.0, mask_color, 0.3, 0)
 
-                    # Draw SAM contour
-                    sam_contours, _ = cv2.findContours(
-                        sam_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-                    cv2.drawContours(overlay, sam_contours, -1, (0, 255, 0), 2)
+                    # Draw SAM contour (full shape boundary)
+                    cv2.drawContours(overlay, [main_contour], -1, (0, 255, 0), 2)
 
-                    # Draw rect corners if available
-                    if rect_corners is not None:
-                        rc = np.int0(rect_corners)
-                        cv2.drawContours(overlay, [rc], -1, (255, 0, 255), 2)
-
-                    # Draw numbered sampled points
-                    for j, pt in enumerate(sampled_2d):
-                        cv2.circle(overlay, pt, 5, (0, 0, 255), -1)
-                        cv2.putText(overlay, str(j), (pt[0]+6, pt[1]-6),
-                                    cv2.FONT_HERSHEY_SIMPLEX, 0.35,
-                                    (255, 255, 0), 1)
+                    # Draw sampled contour points (the actual trace path)
+                    for j, pt in enumerate(sampled_contour_2d):
+                        cv2.circle(overlay, pt, 4, (0, 0, 255), -1)
+                        if j % max(1, len(sampled_contour_2d) // 8) == 0:
+                            cv2.putText(overlay, str(j), (pt[0]+5, pt[1]-5),
+                                        cv2.FONT_HERSHEY_SIMPLEX, 0.3,
+                                        (255, 255, 0), 1)
 
                     # Centroid
                     if box_result.centroid_2d:
                         cv2.circle(overlay, box_result.centroid_2d, 6,
                                    (255, 0, 0), -1)
 
-                    # Dimensions text
-                    if box_3d:
-                        dim_text = (f"{box_3d.length:.1f}x{box_3d.width:.1f}cm  "
-                                    f"d={obj_depth*100:.1f}cm")
-                    else:
-                        dim_text = f"d={obj_depth*100:.1f}cm"
+                    # Dimensions & shape info
+                    dim_text = (f"{box_3d.length:.1f}x{box_3d.width:.1f}cm  "
+                                f"d={obj_depth*100:.1f}cm") if box_3d else f"d={obj_depth*100:.1f}cm"
                     cv2.putText(
                         overlay,
-                        f"{len(result_points)} corners  {dim_text}  "
+                        f"{shape_name} {len(result_points)}pts  {dim_text}  "
                         f"ENTER=trace  c=redo  q=quit",
                         (10, 30), cv2.FONT_HERSHEY_SIMPLEX,
                         0.5, (0, 255, 0), 2)
                     frozen_display = overlay
 
                     log.info(
-                        f"SAM: {len(result_points)} corners, "
+                        f"SAM: {shape_name}, {len(result_points)} contour pts, "
                         f"{box_3d.length:.1f}x{box_3d.width:.1f}cm, "
-                        f"depth={obj_depth*100:.1f}cm")
+                        f"depth={obj_depth*100:.1f}cm, circ={circularity:.2f}")
 
-                    # Print corner waypoints in robot frame
-                    log.info(f"[ROBOT CORNERS] {len(result_points)} waypoints:")
+                    # Print sample of contour waypoints in robot frame
+                    log.info(f"[ROBOT CONTOUR] {len(result_points)} waypoints:")
+                    step_log = max(1, len(result_points) // 8)
                     for idx, p in enumerate(result_points):
-                        log.info(f"  Corner {idx:2d} | "
-                                 f"X={p[0]*100:6.1f}, Y={p[1]*100:6.1f}, Z={p[2]*100:6.1f} cm")
+                        if idx % step_log == 0 or idx == len(result_points) - 1:
+                            log.info(f"  Pt {idx:3d} | "
+                                     f"X={p[0]*100:6.1f}, Y={p[1]*100:6.1f}, Z={p[2]*100:6.1f} cm")
 
                 # ── Decide what to show ───────────────────────────
                 if frozen_display is not None:
@@ -1223,6 +1318,8 @@ class ContourTraceNode(Node):
             speed = self.get_parameter("speed").value
             max_gap = self.get_parameter("max_gap_cm").value
             ground_depth = self.get_parameter("ground_depth").value
+            force_axis_aligned = self.get_parameter("force_axis_aligned_box").value
+            lock_z_mode = self.get_parameter("lock_z_mode").value
 
             gripper_z = draw_z + PEN_EXTENSION_M
 
@@ -1257,61 +1354,63 @@ class ContourTraceNode(Node):
                 pts_robot = points_cam
                 log.info(f"Using {len(pts_robot)} corner waypoints directly")
 
-            log.info(f"Detected {len(pts_robot)} corners:")
+            if force_axis_aligned and len(pts_robot) == 4:
+                locked_z = _select_locked_z(pts_robot, mode=lock_z_mode)
+                raw_corners = list(pts_robot)
+                pts_robot = rectify_axis_aligned_corners(pts_robot, lock_z=locked_z)
+                log.info(
+                    f"Rectified corners: axis-aligned box, locked Z={locked_z*100:.1f}cm "
+                    f"(mode={lock_z_mode})"
+                )
+                for i in range(4):
+                    rx0, ry0, rz0 = raw_corners[i]
+                    rx1, ry1, rz1 = pts_robot[i]
+                    log.info(
+                        f"  C{i}: raw=({rx0*100:.1f},{ry0*100:.1f},{rz0*100:.1f})cm "
+                        f"→ rect=({rx1*100:.1f},{ry1*100:.1f},{rz1*100:.1f})cm"
+                    )
+
+            log.info(f"Detected {len(pts_robot)} contour points:")
+            step_log = max(1, len(pts_robot) // 8)
             for i, (rx, ry, rz) in enumerate(pts_robot):
-                log.info(f"  Corner {i}: X={rx*100:.1f}cm Y={ry*100:.1f}cm Z={rz*100:.1f}cm")
+                if i % step_log == 0 or i == len(pts_robot) - 1:
+                    log.info(f"  Pt {i}: X={rx*100:.1f}cm Y={ry*100:.1f}cm Z={rz*100:.1f}cm")
 
-            # ── 3. Solve IK from detected image positions ─────────────────
-            log.info("═══ PHASE 3: Solving IK from image ═══")
-            n_corners = min(len(pts_robot), 4)
+            # ── 3. Solve IK for each contour point ────────────────────
+            log.info("═══ PHASE 3: Solving IK from image contour ═══")
+            n_pts = len(pts_robot)
 
-            # Points per cm along each edge — IK-solved for straight lines
-            POINTS_PER_CM = 2  # 1 IK point every 0.5 cm
+            # Dynamic Z: stay above each point's local surface height
+            Z_SAFETY = 0.02  # 2 cm above detected surface
 
-            # Solve IK for each detected corner
-            corner_joints = []
-            for ci in range(n_corners):
-                cj = solve_ik(pts_robot[ci])
-                corner_joints.append(cj)
-                log.info(f"  Corner {ci}: XYZ=({pts_robot[ci][0]*100:.1f},{pts_robot[ci][1]*100:.1f},{pts_robot[ci][2]*100:.1f})cm → joints={[round(j,3) for j in cj]}")
-
-            # Solve IK for start position (near C0)
-            start_xyz = pts_robot[0]
+            # Solve IK for start position (above first contour point)
+            start_z = max(draw_z, pts_robot[0][2] + Z_SAFETY)
+            start_xyz = (pts_robot[0][0], pts_robot[0][1], start_z)
             start_joints_ik = solve_ik(start_xyz)
-            log.info(f"  Start: IK joints={[round(j,3) for j in start_joints_ik]}")
+            log.info(f"  Start: XY=({start_xyz[0]*100:.1f},{start_xyz[1]*100:.1f})cm "
+                     f"Z={start_z*100:.1f}cm → joints={[round(j,3) for j in start_joints_ik]}")
 
-            # ── Build waypoints: dense IK-solved points along each edge ──
+            # ── Build waypoints: IK-solved for every contour point ──
             waypoints = []
+
             # 1) Move to staging position
             waypoints.append({"joints": start_joints_ik, "xyz": start_xyz, "tag": "start"})
-            # 2) Trace edges: generate dense IK-solved points
-            for ci in range(n_corners):
-                ci_next = (ci + 1) % n_corners
-                p1 = np.array(pts_robot[ci])
-                p2 = np.array(pts_robot[ci_next])
-                edge_len_cm = np.linalg.norm(p2[:2] - p1[:2]) * 100
-                n_pts = max(2, int(math.ceil(edge_len_cm * POINTS_PER_CM)))
 
-                for step in range(n_pts + 1):
-                    t = step / n_pts
-                    xyz = p1 + t * (p2 - p1)
-                    xyz_tuple = tuple(float(v) for v in xyz)
-                    joints = solve_ik(xyz_tuple)
+            # 2) Trace contour: solve IK at each sampled point
+            for pi in range(n_pts):
+                px, py, pz_surface = pts_robot[pi]
+                pz = max(draw_z, pz_surface + Z_SAFETY)
+                xyz_tuple = (px, py, pz)
+                joints = solve_ik(xyz_tuple)
+                waypoints.append({"joints": joints, "xyz": xyz_tuple, "tag": "edge"})
 
-                    # Tag corners for dwell detection
-                    if step == 0:
-                        tag = "corner"
-                    elif step == n_pts:
-                        continue  # next edge starts with this corner
-                    elif step == n_pts // 2:
-                        tag = "midpoint"
-                    else:
-                        tag = "edge"
-                    waypoints.append({"joints": joints, "xyz": xyz_tuple, "tag": tag})
-
-            # 3) Close the loop: return to C
-            waypoints.append({"joints": corner_joints[0], "xyz": pts_robot[0], "tag": "corner"})
-            log.info(f"  Close loop: back to Corner 0")
+            # 3) Close the loop: return to first contour point
+            p0x, p0y, p0z_surface = pts_robot[0]
+            close_z = max(draw_z, p0z_surface + Z_SAFETY)
+            close_xyz = (p0x, p0y, close_z)
+            close_joints = solve_ik(close_xyz)
+            waypoints.append({"joints": close_joints, "xyz": close_xyz, "tag": "edge"})
+            log.info(f"  Close loop: back to pt 0")
 
             # 4) Return to staging position, then home
             waypoints.append({"joints": start_joints_ik, "xyz": start_xyz, "tag": "start"})
@@ -1319,7 +1418,7 @@ class ContourTraceNode(Node):
             waypoints.append({"joints": list(HOME_JOINTS), "xyz": start_xyz, "tag": "home"})
             log.info(f"  Return to HOME")
 
-            log.info(f"IK-solved waypoints: {len(waypoints)} (dense edge sampling at {POINTS_PER_CM} pts/cm)")
+            log.info(f"IK-solved waypoints: {len(waypoints)} ({n_pts} contour pts + start/close/home)")
 
             # ── 4. Publish RViz markers ───────────────────────────────
             log.info("═══ PHASE 4: Publishing RViz path markers ═══")

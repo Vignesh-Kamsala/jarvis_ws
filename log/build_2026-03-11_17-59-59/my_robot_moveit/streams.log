@@ -1,0 +1,41 @@
+[0.025s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[0.115s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[0.116s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
+[0.134s] -- Install configuration: ""
+[0.135s] -- Execute custom install script
+[0.137s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/demo.launch.py
+[0.138s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/move_group.launch.py
+[0.138s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/moveit.launch.py
+[0.139s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/moveit_rviz.launch.py
+[0.139s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/rsp.launch.py
+[0.140s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/setup_assistant.launch.py
+[0.141s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/spawn_controllers.launch.py
+[0.141s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/static_virtual_joint_tfs.launch.py
+[0.142s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/launch/warehouse_db.launch.py
+[0.143s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/initial_positions.yaml
+[0.143s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/joint_limits.yaml
+[0.144s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/kinematics.yaml
+[0.145s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/minimal.rviz
+[0.145s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/moveit.rviz
+[0.146s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/moveit_controllers.yaml
+[0.146s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.ros2_control.xacro
+[0.147s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.srdf
+[0.147s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/my_robot.urdf.xacro
+[0.148s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/pilz_cartesian_limits.yaml
+[0.149s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/config/ros2_controllers.yaml
+[0.149s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/package_run_dependencies/my_robot_moveit
+[0.150s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/parent_prefix_path/my_robot_moveit
+[0.151s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.sh
+[0.151s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/ament_prefix_path.dsv
+[0.152s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.sh
+[0.153s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/environment/path.dsv
+[0.154s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.bash
+[0.154s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.sh
+[0.155s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.zsh
+[0.156s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/local_setup.dsv
+[0.156s] -- Symlinking: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.dsv
+[0.172s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/ament_index/resource_index/packages/my_robot_moveit
+[0.172s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig.cmake
+[0.173s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/cmake/my_robot_moveitConfig-version.cmake
+[0.174s] -- Up-to-date symlink: /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.xml
+[0.183s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
