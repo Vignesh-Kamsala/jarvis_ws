@@ -1,0 +1,23 @@
+[2.047s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data
+[2.545s] running egg_info
+[2.546s] writing ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/PKG-INFO
+[2.547s] writing dependency_links to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/dependency_links.txt
+[2.547s] writing entry points to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/entry_points.txt
+[2.547s] writing requirements to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/requires.txt
+[2.548s] writing top-level names to ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/top_level.txt
+[2.551s] reading manifest file '../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/SOURCES.txt'
+[2.553s] writing manifest file '../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info/SOURCES.txt'
+[2.554s] running build
+[2.554s] running build_py
+[2.554s] running install
+[2.555s] running install_lib
+[2.558s] running install_data
+[2.558s] running install_egg_info
+[2.561s] removing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers-1.0.0-py3.10.egg-info' (and everything under it)
+[2.562s] Copying ../../build/robotic_arm_drivers/robotic_arm_drivers.egg-info to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers-1.0.0-py3.10.egg-info
+[2.564s] running install_scripts
+[2.603s] Installing joint_calibration_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[2.603s] Installing pca9685_hardware_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[2.604s] Installing vision_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers
+[2.606s] writing list of installed files to '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log'
+[2.672s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data

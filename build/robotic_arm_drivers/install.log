@@ -1,12 +1,14 @@
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/pca9685_driver.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/vision_pick_node.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/pca9685_hardware_node.py
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/joint_feedback_controller.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/joint_calibration_node.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/servo_config.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__init__.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/pca9685_driver.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/vision_pick_node.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/pca9685_hardware_node.cpython-310.pyc
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/joint_feedback_controller.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/joint_calibration_node.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/servo_config.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers/__pycache__/__init__.cpython-310.pyc
@@ -22,5 +24,6 @@
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers-1.0.0-py3.10.egg-info/entry_points.txt
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages/robotic_arm_drivers-1.0.0-py3.10.egg-info/SOURCES.txt
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers/joint_calibration_node
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers/joint_feedback_controller
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers/pca9685_hardware_node
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/robotic_arm_drivers/vision_pick_node

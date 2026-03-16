@@ -13,6 +13,7 @@
   <exec_depend>my_robot_description</exec_depend>
   <exec_depend>my_robot_moveit</exec_depend>
   <exec_depend>my_robot_vision</exec_depend>
+  <exec_depend>robotic_arm_drivers</exec_depend>
   <exec_depend>pymoveit2</exec_depend>
 
   <test_depend>ament_lint_auto</test_depend>

@@ -11,6 +11,7 @@ setup.py
 resource/robotic_arm_drivers
 robotic_arm_drivers/__init__.py
 robotic_arm_drivers/joint_calibration_node.py
+robotic_arm_drivers/joint_feedback_controller.py
 robotic_arm_drivers/pca9685_driver.py
 robotic_arm_drivers/pca9685_hardware_node.py
 robotic_arm_drivers/servo_config.py

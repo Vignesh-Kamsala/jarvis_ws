@@ -31,6 +31,7 @@ setup(
             'pca9685_hardware_node = robotic_arm_drivers.pca9685_hardware_node:main',
             'joint_calibration_node = robotic_arm_drivers.joint_calibration_node:main',
             'vision_pick_node = robotic_arm_drivers.vision_pick_node:main',
+            'joint_feedback_controller = robotic_arm_drivers.joint_feedback_controller:main',
         ],
     },
 )

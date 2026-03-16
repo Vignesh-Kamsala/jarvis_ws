@@ -4,9 +4,10 @@ real_robot.launch.py — Launch the physical robotic arm with MoveIt2 + RealSens
 Launches:
   1. robot_state_publisher   — TF from URDF (no sim time)
   2. pca9685_hardware_node   — servo driver (subscribes to trajectories, publishes joint_states)
-  3. MoveIt2 move_group      — motion planning (is_sim=false)
-  4. RViz2                   — visualization
-  5. RealSense camera        — depth + RGB (optional, enabled by default)
+  3. joint_feedback_controller — optional closed-loop correction from /joint_states
+  4. MoveIt2 move_group      — motion planning (is_sim=false)
+  5. RViz2                   — visualization
+  6. RealSense camera        — depth + RGB (optional, enabled by default)
 
 Usage:
   ros2 launch my_robot_bringup real_robot.launch.py
@@ -39,6 +40,12 @@ def generate_launch_description():
         description="Enable RealSense depth camera"
     )
     enable_camera = LaunchConfiguration("enable_camera")
+
+    feedback_arg = DeclareLaunchArgument(
+        "enable_feedback_control", default_value="true",
+        description="Run joint feedback controller (/joint_states -> corrected arm trajectory)"
+    )
+    enable_feedback_control = LaunchConfiguration("enable_feedback_control")
 
     # ── Paths ──────────────────────────────────────────────────────
     desc_pkg = get_package_share_directory("my_robot_description")
@@ -74,6 +81,25 @@ def generate_launch_description():
         output="screen",
         parameters=[{
             "simulate": simulate,
+        }],
+    )
+
+    feedback_node = Node(
+        package="robotic_arm_drivers",
+        executable="joint_feedback_controller",
+        name="joint_feedback_controller",
+        output="screen",
+        condition=IfCondition(enable_feedback_control),
+        parameters=[{
+            "joint_state_topic": "/joint_states",
+            "target_topic": "/feedback_controller/target_joint_states",
+            "command_topic": "/arm_controller/joint_trajectory",
+            "controlled_joints": ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5"],
+            "control_rate_hz": 20.0,
+            "kp": 0.7,
+            "max_step_rad": 0.06,
+            "deadband_rad": 0.01,
+            "command_time_from_start": 0.12,
         }],
     )
 
@@ -197,10 +223,11 @@ def generate_launch_description():
         set_rmw,
         simulate_arg,
         camera_arg,
+        feedback_arg,
         rsp_node,
         hw_node,
+        feedback_node,
         camera_node,
         delayed_moveit,
         delayed_rviz,
     ])
-

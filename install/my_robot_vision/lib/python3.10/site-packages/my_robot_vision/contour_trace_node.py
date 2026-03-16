@@ -1116,7 +1116,8 @@ class ContourTraceNode(Node):
                         log.warn("Contour too small.")
                         continue
                     perimeter = cv2.arcLength(main_contour, closed=True)
-                    n_sample = max(8, int(perimeter / 5))  # ~1 pt per 5px
+                    # Increase number of samples for better edge coverage
+                    n_sample = max(num_points, int(perimeter / 3))  # ~1 pt per 3px, min=num_points
                     contour_closed = np.vstack([contour_pts, contour_pts[0]])
                     seg_lengths = np.linalg.norm(np.diff(contour_closed, axis=0), axis=1)
                     cumulative = np.concatenate([[0], np.cumsum(seg_lengths)])
@@ -1138,6 +1139,13 @@ class ContourTraceNode(Node):
                             t = 0.0
                         pt = contour_closed[idx] + t * (contour_closed[idx + 1] - contour_closed[idx])
                         sampled_contour_2d.append((int(round(pt[0])), int(round(pt[1]))))
+                    # Ensure bottom edge is included by checking for lowest Y value
+                    min_y = min([pt[1] for pt in sampled_contour_2d])
+                    if min_y not in [pt[1] for pt in sampled_contour_2d]:
+                        # Add explicit sample at lowest Y
+                        min_y_idx = np.argmin([pt[1] for pt in contour_pts])
+                        min_y_pt = contour_pts[min_y_idx]
+                        sampled_contour_2d.append((int(round(min_y_pt[0])), int(round(min_y_pt[1]))))
 
                     if len(sampled_contour_2d) < 3:
                         log.warn("Not enough contour sample points.")
