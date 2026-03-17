@@ -1,0 +1,33 @@
+[0.098s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs
+[1.163s] -- The C compiler identification is GNU 11.4.0
+[1.163s] -- The CXX compiler identification is GNU 11.4.0
+[1.163s] -- Detecting C compiler ABI info
+[1.163s] -- Detecting C compiler ABI info - done
+[1.163s] -- Check for working C compiler: /usr/bin/cc - skipped
+[1.164s] -- Detecting C compile features
+[1.164s] -- Detecting C compile features - done
+[1.164s] -- Detecting CXX compiler ABI info
+[1.643s] -- Detecting CXX compiler ABI info - done
+[1.692s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[1.697s] -- Detecting CXX compile features
+[1.697s] -- Detecting CXX compile features - done
+[1.768s] [31mCMake Error at CMakeLists.txt:14 (find_package):
+[1.768s]   By not providing "Findcatkin.cmake" in CMAKE_MODULE_PATH this project has
+[1.768s]   asked CMake to find a package configuration file provided by "catkin", but
+[1.768s]   CMake did not find one.
+[1.769s] 
+[1.769s]   Could not find a package configuration file provided by "catkin" with any
+[1.769s]   of the following names:
+[1.769s] 
+[1.769s]     catkinConfig.cmake
+[1.769s]     catkin-config.cmake
+[1.769s] 
+[1.769s]   Add the installation prefix of "catkin" to CMAKE_PREFIX_PATH or set
+[1.770s]   "catkin_DIR" to a directory containing one of the above files.  If "catkin"
+[1.770s]   provides a separate development package or SDK, be sure it has been
+[1.770s]   installed.
+[1.770s] 
+[1.770s] [0m
+[1.770s] -- Configuring incomplete, errors occurred!
+[1.778s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs/CMakeFiles/CMakeOutput.log".
+[1.810s] Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs' returned '1': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs

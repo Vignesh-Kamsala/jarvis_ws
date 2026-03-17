@@ -1,0 +1,39 @@
+[1.047s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/geometric_shapes
+[1.521s] -- The C compiler identification is GNU 11.4.0
+[1.844s] -- The CXX compiler identification is GNU 11.4.0
+[1.874s] -- Detecting C compiler ABI info
+[2.216s] -- Detecting C compiler ABI info - done
+[2.235s] -- Check for working C compiler: /usr/bin/cc - skipped
+[2.236s] -- Detecting C compile features
+[2.239s] -- Detecting C compile features - done
+[2.247s] -- Detecting CXX compiler ABI info
+[2.555s] -- Detecting CXX compiler ABI info - done
+[2.568s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.569s] -- Detecting CXX compile features
+[2.571s] -- Detecting CXX compile features - done
+[2.574s] [0mgeometric_shapes: You did not request a specific build type: Choosing 'Release' for maximum performance[0m
+[2.585s] -- Found PkgConfig: /usr/bin/pkg-config (found version "0.29.2") 
+[2.626s] -- Checking for module 'assimp'
+[2.652s] --   Found assimp, version 5.2.0
+[2.757s] -- Found Boost: /usr/lib/aarch64-linux-gnu/cmake/Boost-1.74.0/BoostConfig.cmake (found version "1.74.0") found components: system filesystem 
+[2.789s] -- Checking for module 'fcl'
+[2.820s] --   Found fcl, version 0.7.0
+[2.955s] -- Configuring incomplete, errors occurred!
+[2.955s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes/CMakeFiles/CMakeOutput.log".
+[2.956s] [31mCMake Error at CMakeLists.txt:60 (find_package):
+[2.957s]   By not providing "Findcatkin.cmake" in CMAKE_MODULE_PATH this project has
+[2.957s]   asked CMake to find a package configuration file provided by "catkin", but
+[2.957s]   CMake did not find one.
+[2.957s] 
+[2.958s]   Could not find a package configuration file provided by "catkin" with any
+[2.958s]   of the following names:
+[2.958s] 
+[2.958s]     catkinConfig.cmake
+[2.959s]     catkin-config.cmake
+[2.959s] 
+[2.959s]   Add the installation prefix of "catkin" to CMAKE_PREFIX_PATH or set
+[2.959s]   "catkin_DIR" to a directory containing one of the above files.  If "catkin"
+[2.959s]   provides a separate development package or SDK, be sure it has been
+[2.959s]   installed.
+[2.959s] 
+[2.959s] [0m

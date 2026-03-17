@@ -1,0 +1,1 @@
+Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/franka_description': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/franka_description

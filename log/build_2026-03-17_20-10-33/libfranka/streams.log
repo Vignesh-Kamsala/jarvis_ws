@@ -1,0 +1,18 @@
+[1.188s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/libfranka/libfranka -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/libfranka
+[1.692s] -- The CXX compiler identification is GNU 11.4.0
+[1.736s] -- Detecting CXX compiler ABI info
+[2.117s] -- Detecting CXX compiler ABI info - done
+[2.132s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.132s] -- Detecting CXX compile features
+[2.133s] -- Detecting CXX compile features - done
+[2.248s] [31mCMake Error at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
+[2.248s]   Could NOT find Poco (missing: Poco_INCLUDE_DIR Poco_LIBRARIES Net
+[2.249s]   Foundation)
+[2.249s] Call Stack (most recent call first):
+[2.249s]   /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:594 (_FPHSA_FAILURE_MESSAGE)
+[2.249s]   cmake/FindPoco.cmake:27 (find_package_handle_standard_args)
+[2.249s]   CMakeLists.txt:23 (find_package)
+[2.250s] 
+[2.250s] [0m
+[2.250s] -- Configuring incomplete, errors occurred!
+[2.250s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka/CMakeFiles/CMakeOutput.log".

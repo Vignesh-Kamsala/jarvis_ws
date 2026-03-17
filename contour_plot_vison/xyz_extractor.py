@@ -220,13 +220,12 @@ def get_line_xyz(p1, p2, depth_frame, intrinsics, num_steps=30):
     return line_pts_3d
 
 
-def draw_3d_info(image, box_3d, box_result, offset_x_cm=0.0, offset_y_cm=33.0):
+def draw_3d_info(image, box_3d, box_result):
     """
     Draws 3D coordinate overlays on the image:
       - Centroid XYZ at the centre
       - (X, Y, Z) label at each corner
-      - Edge-point count overlay
-      - Transformed to Robot Base Coordinates using offset_x_cm, offset_y_cm
+      - Tiny cyan dot for every valid edge point (with depth)
     """
     if not box_3d or not box_result:
         return image
@@ -238,29 +237,16 @@ def draw_3d_info(image, box_3d, box_result, offset_x_cm=0.0, offset_y_cm=33.0):
     cv2.circle(image, (cx, cy), 6, (255, 0, 0), -1)
 
     c = box_3d.centroid_3d
-    z_cm = c[2] * 100.0
-    rx_cm = c[1] * 100.0 + offset_y_cm # Swap for robot distance
-    ry_cm = -(c[0] * 100.0) + offset_x_cm # Invert
-
-    cv2.putText(image, f"Z:{z_cm:.1f}cm",
+    cv2.putText(image, f"Z:{c[2]:.3f}m",
                 (cx - 25, cy - 25), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 0, 0), 2)
-    cv2.putText(image, f"X:{rx_cm:.1f} Y:{ry_cm:.1f}",
+    cv2.putText(image, f"X:{c[0]:.2f} Y:{c[1]:.2f}",
                 (cx - 25, cy + 20), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 220, 0), 2)
 
     # --- Corner labels ----------------------------------------------------
     for i, (pt2d, pt3d) in enumerate(zip(box_result.corners_2d, box_3d.corners_3d)):
-        ctx_cm = pt3d[1] * 100.0 + offset_y_cm # Swap for robot distance
-        cty_cm = -(pt3d[0] * 100.0) + offset_x_cm # Invert
-        ctz_cm = pt3d[2] * 100.0
-        text = f"{i+1}:({ctx_cm:.1f},{cty_cm:.1f},{ctz_cm:.1f})"
-        
-        # Dynamic text offset based on corner direction relative to center
-        # to prevent overlapping text at the center
-        dx = 15 if pt2d[0] >= cx else -120
-        dy = 20 if pt2d[1] >= cy else -10
-        
-        cv2.putText(image, text, (int(pt2d[0]) + dx, int(pt2d[1]) + dy),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 255, 255), 1)
+        text = f"({pt3d[0]:.2f},{pt3d[1]:.2f},{pt3d[2]:.2f})"
+        cv2.putText(image, text, (pt2d[0] + 8, pt2d[1] + 14),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.35, (0, 255, 255), 1)
 
     # --- Edge-point count overlay ----------------------------------------
     cv2.putText(image, f"Edge pts: {len(box_3d.edge_points_3d)}",
@@ -272,4 +258,3 @@ def draw_3d_info(image, box_3d, box_result, offset_x_cm=0.0, offset_y_cm=33.0):
                     (10, 60), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
 
     return image
-

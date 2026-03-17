@@ -13,11 +13,11 @@
     <link name="camera_link" />
 
     <!-- Camera Joint - mounted on a stand overlooking the workspace.
-         Position: 28cm forward (X), 0cm lateral (Y), 50cm high (Z) from ground_link.
+         Position: 27cm forward (X), 0cm lateral (Y), 47cm high (Z) from ground_link.
          Orientation: looking straight down (pitch = pi/2).
          camera_link X-axis = viewing direction. -->
     <joint name="camera_joint" type="fixed">
-        <origin xyz="0.28 -0.16 0.48" rpy="0 1.5708 0"/>
+        <origin xyz="0.27 0.0 0.47" rpy="0 1.5708 0"/>
         <parent link="ground_link"/>
         <child link="camera_link"/>
     </joint>

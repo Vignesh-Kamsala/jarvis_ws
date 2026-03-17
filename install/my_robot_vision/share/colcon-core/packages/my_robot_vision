@@ -1,1 +1,1 @@
-cv_bridge:geometry_msgs:rclpy:sensor_msgs:std_msgs:std_srvs:tf2_ros:visualization_msgs
+cv_bridge:geometry_msgs:open3d:rclpy:scipy:sensor_msgs:std_msgs:std_srvs:tf2_ros:visualization_msgs

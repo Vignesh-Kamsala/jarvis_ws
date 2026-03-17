@@ -17,7 +17,7 @@ class SAMDetector:
         self.device = "cpu"
         if torch.cuda.is_available():
             try:
-                total_mem = torch.cuda.get_device_properties(0).total_memory
+                total_mem = torch.cuda.get_device_properties(0).total_mem
                 # Only use CUDA if >4 GB VRAM available
                 if total_mem > 4 * 1024**3:
                     self.device = "cuda"
@@ -26,7 +26,6 @@ class SAMDetector:
             except Exception:
                 pass  # stay on CPU
         
-        self.model_path = model_path  # store for CPU reload
         logger.info(f"Initializing SAM ({model_path}) on {self.device}...")
         print(f"[SAM] Loading model on {self.device}...")
         try:
@@ -74,17 +73,9 @@ class SAMDetector:
             cuda_errors = ["CUDA", "NVML", "NvMap", "out of memory", "INTERNAL ASSERT"]
             if any(keyword in err_str for keyword in cuda_errors) and self.device == "cuda":
                 logger.warning("Switching SAM to CPU due to CUDA/NvMap memory issue.")
-                print("[SAM] CUDA OOM — reloading model on CPU permanently")
+                print("[SAM] CUDA OOM — switching to CPU permanently")
                 self.device = "cpu"
                 self._cleanup_cuda()
-                # Reload the model entirely on CPU (CUDA-corrupted model is unusable)
-                try:
-                    self.model = SAM(self.model_path)
-                    print(f"[SAM] Model reloaded on CPU successfully")
-                except Exception as reload_err:
-                    logger.error(f"Failed to reload SAM on CPU: {reload_err}")
-                    self.model = None
-                    return None
                 return self.segment_at_point(image, x, y)
             return None
 

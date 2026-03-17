@@ -1,0 +1,32 @@
+[1.024s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/franka_description': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/franka_description
+[1.415s] -- The C compiler identification is GNU 11.4.0
+[1.737s] -- The CXX compiler identification is GNU 11.4.0
+[1.844s] -- Detecting C compiler ABI info
+[2.172s] -- Detecting C compiler ABI info - done
+[2.191s] -- Check for working C compiler: /usr/bin/cc - skipped
+[2.194s] -- Detecting C compile features
+[2.195s] -- Detecting C compile features - done
+[2.205s] -- Detecting CXX compiler ABI info
+[2.415s] -- Detecting CXX compiler ABI info - done
+[2.453s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[2.455s] -- Detecting CXX compile features
+[2.456s] -- Detecting CXX compile features - done
+[2.518s] [31mCMake Error at CMakeLists.txt:4 (find_package):
+[2.518s]   By not providing "Findcatkin.cmake" in CMAKE_MODULE_PATH this project has
+[2.519s]   asked CMake to find a package configuration file provided by "catkin", but
+[2.519s]   CMake did not find one.
+[2.519s] 
+[2.519s]   Could not find a package configuration file provided by "catkin" with any
+[2.519s]   of the following names:
+[2.519s] 
+[2.519s]     catkinConfig.cmake
+[2.519s]     catkin-config.cmake
+[2.520s] 
+[2.520s]   Add the installation prefix of "catkin" to CMAKE_PREFIX_PATH or set
+[2.520s]   "catkin_DIR" to a directory containing one of the above files.  If "catkin"
+[2.520s]   provides a separate development package or SDK, be sure it has been
+[2.520s]   installed.
+[2.520s] 
+[2.520s] [0m
+[2.521s] -- Configuring incomplete, errors occurred!
+[2.521s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/franka_description/CMakeFiles/CMakeOutput.log".

@@ -1,0 +1,30 @@
+running egg_info
+writing ../../build/my_robot_vision/my_robot_vision.egg-info/PKG-INFO
+writing dependency_links to ../../build/my_robot_vision/my_robot_vision.egg-info/dependency_links.txt
+writing entry points to ../../build/my_robot_vision/my_robot_vision.egg-info/entry_points.txt
+writing requirements to ../../build/my_robot_vision/my_robot_vision.egg-info/requires.txt
+writing top-level names to ../../build/my_robot_vision/my_robot_vision.egg-info/top_level.txt
+reading manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+writing manifest file '../../build/my_robot_vision/my_robot_vision.egg-info/SOURCES.txt'
+running build
+running build_py
+copying my_robot_vision/surface_sweep_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision
+running build_scripts
+running install
+running install_lib
+copying /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build/lib/my_robot_vision/surface_sweep_node.py -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision
+byte-compiling /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/surface_sweep_node.py to surface_sweep_node.cpython-310.pyc
+running install_data
+copying package.xml -> /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision
+running install_egg_info
+removing '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision-1.0.0-py3.10.egg-info' (and everything under it)
+Copying ../../build/my_robot_vision/my_robot_vision.egg-info to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision-1.0.0-py3.10.egg-info
+running install_scripts
+changing mode of /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/calibrate_and_pick.py to 775
+Installing color_detector script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing contour_trace_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing depth_to_pointcloud script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing record_kinematics script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing surface_sweep_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+Installing yolo_pick_node script to /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision
+writing list of installed files to '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log'

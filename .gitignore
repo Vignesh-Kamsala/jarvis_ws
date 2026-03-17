@@ -1,3 +1,7 @@
 /.venv
 /jaka_driver
 /my_robotarm_ground_linkwrist_pitch_link_5000_1.000000_1.000000.ikcache
+# Ignore large files
+*.STl
+*.stl
+*.pt

@@ -1,8 +1,10 @@
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/surface_sweep_node.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/depth_to_pointcloud.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/contour_trace_node.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/yolo_pick_node.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/color_detector.py
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__init__.py
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__pycache__/surface_sweep_node.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__pycache__/depth_to_pointcloud.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__pycache__/contour_trace_node.cpython-310.pyc
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages/my_robot_vision/__pycache__/yolo_pick_node.cpython-310.pyc
@@ -24,4 +26,5 @@
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/contour_trace_node
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/depth_to_pointcloud
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/record_kinematics
+/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/surface_sweep_node
 /home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/my_robot_vision/yolo_pick_node

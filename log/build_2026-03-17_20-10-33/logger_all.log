@@ -1,0 +1,682 @@
+[0.241s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.241s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffff8d496fb0>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff8d667e50>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff8d667e50>>, mixin_verb=('build',))
+[0.636s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.637s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.637s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/smal/Pictures/robotic-hand/jarvis_ws'
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.638s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.664s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['ignore', 'ignore_ament_install']
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'ignore'
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'ignore_ament_install'
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['colcon_pkg']
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'colcon_pkg'
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['colcon_meta']
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'colcon_meta'
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['ros']
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'ros'
+[0.666s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['cmake', 'python']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'cmake'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'python'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extensions ['python_setup_py']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main) by extension 'python_setup_py'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['ignore', 'ignore_ament_install']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'ignore'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'ignore_ament_install'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['colcon_pkg']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'colcon_pkg'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['colcon_meta']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'colcon_meta'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['ros']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'ros'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['cmake', 'python']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'cmake'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'python'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extensions ['python_setup_py']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src) by extension 'python_setup_py'
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['ignore', 'ignore_ament_install']
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'ignore'
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'ignore_ament_install'
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['colcon_pkg']
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'colcon_pkg'
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['colcon_meta']
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'colcon_meta'
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['ros']
+[0.669s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'ros'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['cmake', 'python']
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'cmake'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'python'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extensions ['python_setup_py']
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection) by extension 'python_setup_py'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['ignore', 'ignore_ament_install']
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'ignore'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'ignore_ament_install'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['colcon_pkg']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'colcon_pkg'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['colcon_meta']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'colcon_meta'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['ros']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'ros'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['cmake', 'python']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'cmake'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'python'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extensions ['python_setup_py']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata) by extension 'python_setup_py'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['ignore', 'ignore_ament_install']
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'ignore'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'ignore_ament_install'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['colcon_pkg']
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'colcon_pkg'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['colcon_meta']
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'colcon_meta'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['ros']
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'ros'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['cmake', 'python']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'cmake'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'python'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extensions ['python_setup_py']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Profile_Previews) by extension 'python_setup_py'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['ignore', 'ignore_ament_install']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'ignore'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'ignore_ament_install'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['colcon_pkg']
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'colcon_pkg'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['colcon_meta']
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'colcon_meta'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['ros']
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'ros'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['cmake', 'python']
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'cmake'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'python'
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extensions ['python_setup_py']
+[0.674s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/Visual_Inspection/VI_appdata/Robo_object_positions) by extension 'python_setup_py'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extensions ['ignore', 'ignore_ament_install']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extension 'ignore'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extension 'ignore_ament_install'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extensions ['colcon_pkg']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extension 'colcon_pkg'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extensions ['colcon_meta']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extension 'colcon_meta'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extensions ['ros']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/franka_description) by extension 'ros'
+[0.714s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/franka_description' with type 'ros.catkin' and name 'franka_description'
+[0.714s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extensions ['ignore', 'ignore_ament_install']
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extension 'ignore'
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extension 'ignore_ament_install'
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extensions ['colcon_pkg']
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extension 'colcon_pkg'
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extensions ['colcon_meta']
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extension 'colcon_meta'
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extensions ['ros']
+[0.715s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/geometric_shapes) by extension 'ros'
+[0.723s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/geometric_shapes' with type 'ros.catkin' and name 'geometric_shapes'
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['ignore', 'ignore_ament_install']
+[0.723s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'ignore'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'ignore_ament_install'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['colcon_pkg']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'colcon_pkg'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['colcon_meta']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'colcon_meta'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['ros']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'ros'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['cmake', 'python']
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'cmake'
+[0.724s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'python'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extensions ['python_setup_py']
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka) by extension 'python_setup_py'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extensions ['ignore', 'ignore_ament_install']
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'ignore'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'ignore_ament_install'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extensions ['colcon_pkg']
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'colcon_pkg'
+[0.725s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extensions ['colcon_meta']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'colcon_meta'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extensions ['ros']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'ros'
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extensions ['cmake', 'python']
+[0.726s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'cmake'
+[0.752s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/libfranka/libfranka) by extension 'python'
+[0.753s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/libfranka/libfranka' with type 'cmake' and name 'libfranka'
+[0.753s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extensions ['ignore', 'ignore_ament_install']
+[0.753s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extension 'ignore'
+[0.753s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extension 'ignore_ament_install'
+[0.753s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extensions ['colcon_pkg']
+[0.753s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extension 'colcon_pkg'
+[0.754s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extensions ['colcon_meta']
+[0.754s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extension 'colcon_meta'
+[0.754s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extensions ['ros']
+[0.754s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/moveit_msgs) by extension 'ros'
+[0.756s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/moveit_msgs' with type 'ros.catkin' and name 'moveit_msgs'
+[0.756s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['ignore', 'ignore_ament_install']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'ignore'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'ignore_ament_install'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['colcon_pkg']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'colcon_pkg'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['colcon_meta']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'colcon_meta'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['ros']
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'ros'
+[0.757s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['cmake', 'python']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'cmake'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'python'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extensions ['python_setup_py']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros) by extension 'python_setup_py'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['ignore', 'ignore_ament_install']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'ignore'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'ignore_ament_install'
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['colcon_pkg']
+[0.758s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'colcon_pkg'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['colcon_meta']
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'colcon_meta'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['ros']
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'ros'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['cmake', 'python']
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'cmake'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'python'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extensions ['python_setup_py']
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/real_git) by extension 'python_setup_py'
+[0.759s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extensions ['ignore', 'ignore_ament_install']
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extension 'ignore'
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extension 'ignore_ament_install'
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extensions ['colcon_pkg']
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extension 'colcon_pkg'
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extensions ['colcon_meta']
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extension 'colcon_meta'
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extensions ['ros']
+[0.760s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_camera) by extension 'ros'
+[0.764s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/realsense-ros/realsense2_camera' with type 'ros.catkin' and name 'realsense2_camera'
+[0.764s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extensions ['ignore', 'ignore_ament_install']
+[0.764s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extension 'ignore'
+[0.764s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extension 'ignore_ament_install'
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extensions ['colcon_pkg']
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extension 'colcon_pkg'
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extensions ['colcon_meta']
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extension 'colcon_meta'
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extensions ['ros']
+[0.765s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense-ros/realsense2_description) by extension 'ros'
+[0.766s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/realsense-ros/realsense2_description' with type 'ros.catkin' and name 'realsense2_description'
+[0.766s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extensions ['ignore', 'ignore_ament_install']
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extension 'ignore'
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extension 'ignore_ament_install'
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extensions ['colcon_pkg']
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extension 'colcon_pkg'
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extensions ['colcon_meta']
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extension 'colcon_meta'
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extensions ['ros']
+[0.767s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/realsense_gazebo_plugin) by extension 'ros'
+[0.769s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/realsense_gazebo_plugin' with type 'ros.catkin' and name 'realsense_gazebo_plugin'
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extensions ['ignore', 'ignore_ament_install']
+[0.769s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extension 'ignore'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extension 'ignore_ament_install'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extensions ['colcon_pkg']
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extension 'colcon_pkg'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extensions ['colcon_meta']
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extension 'colcon_meta'
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extensions ['ros']
+[0.770s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/rviz_visual_tools) by extension 'ros'
+[0.773s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/rviz_visual_tools' with type 'ros.catkin' and name 'rviz_visual_tools'
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['ignore', 'ignore_ament_install']
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'ignore'
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'ignore_ament_install'
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['colcon_pkg']
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'colcon_pkg'
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['colcon_meta']
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'colcon_meta'
+[0.774s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['ros']
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'ros'
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['cmake', 'python']
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'cmake'
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'python'
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extensions ['python_setup_py']
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models) by extension 'python_setup_py'
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['ignore', 'ignore_ament_install']
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'ignore'
+[0.775s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'ignore_ament_install'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['colcon_pkg']
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'colcon_pkg'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['colcon_meta']
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'colcon_meta'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['ros']
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'ros'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['cmake', 'python']
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'cmake'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'python'
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extensions ['python_setup_py']
+[0.776s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/sdf_models/STLs) by extension 'python_setup_py'
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extensions ['ignore', 'ignore_ament_install']
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extension 'ignore'
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extension 'ignore_ament_install'
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extensions ['colcon_pkg']
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extension 'colcon_pkg'
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extensions ['colcon_meta']
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extension 'colcon_meta'
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extensions ['ros']
+[0.777s] Level 1:colcon.colcon_core.package_identification:_identify(Auto-Path-Planner-main/src/srdfdom) by extension 'ros'
+[0.779s] DEBUG:colcon.colcon_core.package_identification:Package 'Auto-Path-Planner-main/src/srdfdom' with type 'ros.catkin' and name 'srdfdom'
+[0.779s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.779s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.779s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['ignore', 'ignore_ament_install']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ignore'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ignore_ament_install'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['colcon_pkg']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'colcon_pkg'
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['colcon_meta']
+[0.780s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'colcon_meta'
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['ros']
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ros'
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['cmake', 'python']
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'cmake'
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'python'
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['python_setup_py']
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'python_setup_py'
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.781s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ignore'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ignore_ament_install'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['colcon_pkg']
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'colcon_pkg'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['colcon_meta']
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'colcon_meta'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['ros']
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ros'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['cmake', 'python']
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'cmake'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'python'
+[0.782s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['python_setup_py']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'python_setup_py'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.783s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.784s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ignore'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ignore_ament_install'
+[0.785s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['colcon_pkg']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'colcon_pkg'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['colcon_meta']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'colcon_meta'
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['ros']
+[0.786s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ros'
+[0.787s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_bringup' with type 'ros.ament_cmake' and name 'my_robot_bringup'
+[0.787s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['ignore', 'ignore_ament_install']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ignore'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ignore_ament_install'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['colcon_pkg']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'colcon_pkg'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['colcon_meta']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'colcon_meta'
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['ros']
+[0.788s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ros'
+[0.790s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_description' with type 'ros.ament_cmake' and name 'my_robot_description'
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['ignore', 'ignore_ament_install']
+[0.790s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ignore'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ignore_ament_install'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['colcon_pkg']
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'colcon_pkg'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['colcon_meta']
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'colcon_meta'
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['ros']
+[0.791s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ros'
+[0.793s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_moveit' with type 'ros.ament_cmake' and name 'my_robot_moveit'
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['ignore', 'ignore_ament_install']
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ignore'
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ignore_ament_install'
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['colcon_pkg']
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'colcon_pkg'
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['colcon_meta']
+[0.793s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'colcon_meta'
+[0.794s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['ros']
+[0.794s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ros'
+[0.796s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_vision' with type 'ros.ament_python' and name 'my_robot_vision'
+[0.796s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['ignore', 'ignore_ament_install']
+[0.796s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ignore'
+[0.796s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ignore_ament_install'
+[0.796s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['colcon_pkg']
+[0.797s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'colcon_pkg'
+[0.797s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['colcon_meta']
+[0.797s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'colcon_meta'
+[0.797s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['ros']
+[0.797s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ros'
+[0.798s] DEBUG:colcon.colcon_core.package_identification:Package 'src/pymoveit2' with type 'ros.ament_cmake' and name 'pymoveit2'
+[0.798s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.798s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ignore'
+[0.798s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ignore_ament_install'
+[0.798s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['colcon_pkg']
+[0.799s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'colcon_pkg'
+[0.799s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['colcon_meta']
+[0.799s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'colcon_meta'
+[0.799s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['ros']
+[0.799s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ros'
+[0.800s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_controller' with type 'ros.ament_cmake' and name 'robot_controller'
+[0.800s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['ignore', 'ignore_ament_install']
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ignore'
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ignore_ament_install'
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['colcon_pkg']
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'colcon_pkg'
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['colcon_meta']
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'colcon_meta'
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['ros']
+[0.801s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ros'
+[0.803s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robotic_arm_drivers' with type 'ros.ament_python' and name 'robotic_arm_drivers'
+[0.804s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.804s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.804s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.804s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.804s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.855s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.855s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.861s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 374 installed packages in /opt/ros/humble
+[0.864s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.956s] WARNING:colcon.colcon_core.package_selection:Some selected packages are already built in one or more underlay workspaces:
+	'moveit_msgs' is in: /opt/ros/humble
+	'geometric_shapes' is in: /opt/ros/humble
+	'srdfdom' is in: /opt/ros/humble
+If a package in a merged underlay workspace is overridden and it installs headers, then all packages in the overlay must sort their include directories by workspace order. Failure to do so may result in build failures or undefined behavior at run time.
+If the overridden package is used by another package in any underlay, then the overriding package in the overlay must be API and ABI compatible or undefined behavior at run time may occur.
+
+If you understand the risks and want to override a package anyways, add the following to the command line:
+	--allow-overriding geometric_shapes moveit_msgs srdfdom
+
+This may be promoted to an error in a future release of colcon-override-check.
+[0.959s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_args' from command line to 'None'
+[0.959s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_target' from command line to 'None'
+[0.959s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.959s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.959s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.960s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.960s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.960s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.960s] Level 5:colcon.colcon_core.verb:set package 'franka_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.960s] DEBUG:colcon.colcon_core.verb:Building package 'franka_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/franka_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/franka_description', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description', 'symlink_install': False, 'test_result_base': None}
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_args' from command line to 'None'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_target' from command line to 'None'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_clean_cache' from command line to 'False'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_clean_first' from command line to 'False'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'cmake_force_configure' from command line to 'False'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'ament_cmake_args' from command line to 'None'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'catkin_cmake_args' from command line to 'None'
+[0.961s] Level 5:colcon.colcon_core.verb:set package 'geometric_shapes' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.961s] DEBUG:colcon.colcon_core.verb:Building package 'geometric_shapes' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/geometric_shapes', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes', 'symlink_install': False, 'test_result_base': None}
+[0.962s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_args' from command line to 'None'
+[0.962s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_target' from command line to 'None'
+[0.962s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.962s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_clean_cache' from command line to 'False'
+[0.963s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_clean_first' from command line to 'False'
+[0.963s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'cmake_force_configure' from command line to 'False'
+[0.963s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'ament_cmake_args' from command line to 'None'
+[0.963s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'catkin_cmake_args' from command line to 'None'
+[0.963s] Level 5:colcon.colcon_core.verb:set package 'libfranka' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.964s] DEBUG:colcon.colcon_core.verb:Building package 'libfranka' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/libfranka', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/libfranka/libfranka', 'symlink_install': False, 'test_result_base': None}
+[0.964s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_args' from command line to 'None'
+[0.965s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_target' from command line to 'None'
+[0.965s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.965s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_clean_cache' from command line to 'False'
+[0.965s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_clean_first' from command line to 'False'
+[0.966s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'cmake_force_configure' from command line to 'False'
+[0.966s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'ament_cmake_args' from command line to 'None'
+[0.966s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'catkin_cmake_args' from command line to 'None'
+[0.966s] Level 5:colcon.colcon_core.verb:set package 'moveit_msgs' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.966s] DEBUG:colcon.colcon_core.verb:Building package 'moveit_msgs' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs', 'symlink_install': False, 'test_result_base': None}
+[0.967s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_args' from command line to 'None'
+[0.968s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_target' from command line to 'None'
+[0.968s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.968s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.968s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.968s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.969s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.969s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.969s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.969s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description', 'symlink_install': False, 'test_result_base': None}
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_args' from command line to 'None'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_target' from command line to 'None'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_clean_cache' from command line to 'False'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_clean_first' from command line to 'False'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_force_configure' from command line to 'False'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'ament_cmake_args' from command line to 'None'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'catkin_cmake_args' from command line to 'None'
+[0.971s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.972s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_vision' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision', 'symlink_install': False, 'test_result_base': None}
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_args' from command line to 'None'
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_target' from command line to 'None'
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_clean_cache' from command line to 'False'
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_clean_first' from command line to 'False'
+[0.972s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'cmake_force_configure' from command line to 'False'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'ament_cmake_args' from command line to 'None'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'catkin_cmake_args' from command line to 'None'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_camera' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.973s] DEBUG:colcon.colcon_core.verb:Building package 'realsense2_camera' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/realsense2_camera', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/realsense2_camera', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/realsense-ros/realsense2_camera', 'symlink_install': False, 'test_result_base': None}
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_args' from command line to 'None'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_target' from command line to 'None'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.973s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense2_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.974s] DEBUG:colcon.colcon_core.verb:Building package 'realsense2_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/realsense2_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/realsense2_description', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/realsense-ros/realsense2_description', 'symlink_install': False, 'test_result_base': None}
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_args' from command line to 'None'
+[0.974s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_target' from command line to 'None'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_clean_cache' from command line to 'False'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_clean_first' from command line to 'False'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'cmake_force_configure' from command line to 'False'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'ament_cmake_args' from command line to 'None'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'catkin_cmake_args' from command line to 'None'
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'realsense_gazebo_plugin' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.975s] DEBUG:colcon.colcon_core.verb:Building package 'realsense_gazebo_plugin' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/realsense_gazebo_plugin', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/realsense_gazebo_plugin', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/realsense_gazebo_plugin', 'symlink_install': False, 'test_result_base': None}
+[0.975s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_args' from command line to 'None'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_target' from command line to 'None'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_clean_cache' from command line to 'False'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_clean_first' from command line to 'False'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_force_configure' from command line to 'False'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'ament_cmake_args' from command line to 'None'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'catkin_cmake_args' from command line to 'None'
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.976s] DEBUG:colcon.colcon_core.verb:Building package 'robotic_arm_drivers' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers', 'symlink_install': False, 'test_result_base': None}
+[0.976s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_args' from command line to 'None'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_target' from command line to 'None'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_clean_cache' from command line to 'False'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_clean_first' from command line to 'False'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'cmake_force_configure' from command line to 'False'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'ament_cmake_args' from command line to 'None'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'catkin_cmake_args' from command line to 'None'
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'rviz_visual_tools' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.977s] DEBUG:colcon.colcon_core.verb:Building package 'rviz_visual_tools' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/rviz_visual_tools', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/rviz_visual_tools', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/rviz_visual_tools', 'symlink_install': False, 'test_result_base': None}
+[0.977s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_args' from command line to 'None'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_target' from command line to 'None'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_clean_cache' from command line to 'False'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_clean_first' from command line to 'False'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'cmake_force_configure' from command line to 'False'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'ament_cmake_args' from command line to 'None'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'catkin_cmake_args' from command line to 'None'
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'srdfdom' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.978s] DEBUG:colcon.colcon_core.verb:Building package 'srdfdom' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/srdfdom', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/srdfdom', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/srdfdom', 'symlink_install': False, 'test_result_base': None}
+[0.978s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_args' from command line to 'None'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_target' from command line to 'None'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_clean_cache' from command line to 'False'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_clean_first' from command line to 'False'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_force_configure' from command line to 'False'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'ament_cmake_args' from command line to 'None'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'catkin_cmake_args' from command line to 'None'
+[0.979s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.979s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_moveit' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit', 'symlink_install': False, 'test_result_base': None}
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_args' from command line to 'None'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_target' from command line to 'None'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_clean_cache' from command line to 'False'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_clean_first' from command line to 'False'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_force_configure' from command line to 'False'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'ament_cmake_args' from command line to 'None'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'catkin_cmake_args' from command line to 'None'
+[0.980s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.980s] DEBUG:colcon.colcon_core.verb:Building package 'pymoveit2' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2', 'symlink_install': False, 'test_result_base': None}
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_args' from command line to 'None'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_target' from command line to 'None'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.981s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.981s] DEBUG:colcon.colcon_core.verb:Building package 'robot_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller', 'symlink_install': False, 'test_result_base': None}
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_args' from command line to 'None'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_target' from command line to 'None'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[0.982s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[0.983s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.983s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_bringup', 'symlink_install': False, 'test_result_base': None}
+[0.983s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.988s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.990s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description' with build type 'ament_cmake'
+[0.990s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description'
+[0.997s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.997s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.998s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.014s] INFO:colcon.colcon_ros.task.catkin.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs' with build type 'catkin'
+[1.015s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs'
+[1.015s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.015s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.023s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision' with build type 'ament_python'
+[1.024s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_vision', 'ament_prefix_path')
+[1.025s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.ps1'
+[1.027s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.dsv'
+[1.030s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.sh'
+[1.035s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.035s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.042s] INFO:colcon.colcon_ros.task.catkin.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description' with build type 'catkin'
+[1.044s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description'
+[1.045s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.045s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.053s] INFO:colcon.colcon_ros.task.catkin.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes' with build type 'catkin'
+[1.053s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes'
+[1.055s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.055s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.067s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/libfranka/libfranka'
+[1.068s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.070s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.096s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[1.112s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs
+[1.983s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision'
+[1.984s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.984s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.066s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/franka_description': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/franka_description -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/franka_description
+[2.100s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/geometric_shapes
+[2.258s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/libfranka/libfranka -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/libfranka
+[2.292s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[2.386s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[2.566s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_description)
+[2.574s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[2.607s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake module files
+[2.609s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake config files
+[2.612s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_description', 'cmake_prefix_path')
+[2.613s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.ps1'
+[2.617s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.dsv'
+[2.619s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.sh'
+[2.638s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.639s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/pkgconfig/my_robot_description.pc'
+[2.641s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/python3.10/site-packages'
+[2.642s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.657s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.ps1'
+[2.674s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv'
+[2.678s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.sh'
+[2.680s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.bash'
+[2.691s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.zsh'
+[2.696s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/colcon-core/packages/my_robot_description)
+[2.698s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_description)
+[2.698s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake module files
+[2.717s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake config files
+[2.718s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_description', 'cmake_prefix_path')
+[2.719s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.ps1'
+[2.720s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.dsv'
+[2.731s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.sh'
+[2.733s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.733s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/pkgconfig/my_robot_description.pc'
+[2.743s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/python3.10/site-packages'
+[2.744s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.750s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.ps1'
+[2.753s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv'
+[2.763s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.sh'
+[2.772s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.bash'
+[2.776s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.zsh'
+[2.777s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/colcon-core/packages/my_robot_description)
+[2.798s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit' with build type 'ament_cmake'
+[2.802s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit'
+[2.803s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.803s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.824s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/moveit_msgs' returned '1': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/moveit_msgs -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs
+[2.851s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[2.881s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(moveit_msgs)
+[2.882s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs' for CMake module files
+[2.883s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs' for CMake config files
+[2.883s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/bin'
+[2.883s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/lib/pkgconfig/moveit_msgs.pc'
+[2.884s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/lib/python3.10/site-packages'
+[2.884s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/bin'
+[2.885s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/moveit_msgs/package.ps1'
+[2.890s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/moveit_msgs/package.dsv'
+[2.891s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/moveit_msgs/package.sh'
+[2.901s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/moveit_msgs/package.bash'
+[2.902s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/moveit_msgs/package.zsh'
+[2.902s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/moveit_msgs/share/colcon-core/packages/moveit_msgs)
+[4.034s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.035s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.035s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '1'
+[4.035s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.052s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.052s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.052s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.087s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.088s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.ps1'
+[4.091s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/smal/Pictures/robotic-hand/jarvis_ws/install/_local_setup_util_ps1.py'
+[4.095s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.ps1'
+[4.097s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.sh'
+[4.098s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/smal/Pictures/robotic-hand/jarvis_ws/install/_local_setup_util_sh.py'
+[4.099s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.sh'
+[4.101s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.bash'
+[4.103s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.bash'
+[4.105s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.zsh'
+[4.107s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.zsh'

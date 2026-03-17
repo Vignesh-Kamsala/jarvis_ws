@@ -1,0 +1,21 @@
+[0.669s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/geometric_shapes -DCATKIN_INSTALL_INTO_PREFIX_ROOT=0 -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/geometric_shapes
+[0.698s] [0mgeometric_shapes: You did not request a specific build type: Choosing 'Release' for maximum performance[0m
+[0.810s] [31mCMake Error at CMakeLists.txt:60 (find_package):
+[0.810s]   By not providing "Findcatkin.cmake" in CMAKE_MODULE_PATH this project has
+[0.810s]   asked CMake to find a package configuration file provided by "catkin", but
+[0.810s]   CMake did not find one.
+[0.810s] 
+[0.811s]   Could not find a package configuration file provided by "catkin" with any
+[0.811s]   of the following names:
+[0.811s] 
+[0.812s]     catkinConfig.cmake
+[0.812s]     catkin-config.cmake
+[0.812s] 
+[0.812s]   Add the installation prefix of "catkin" to CMAKE_PREFIX_PATH or set
+[0.813s]   "catkin_DIR" to a directory containing one of the above files.  If "catkin"
+[0.813s]   provides a separate development package or SDK, be sure it has been
+[0.813s]   installed.
+[0.813s] 
+[0.813s] [0m
+[0.814s] -- Configuring incomplete, errors occurred!
+[0.815s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/geometric_shapes/CMakeFiles/CMakeOutput.log".

@@ -1,0 +1,18 @@
+[submodule "src/geometric_shapes"]
+	path = src/geometric_shapes
+	url = ./src/geometric_shapes
+[submodule "src/libfranka/libfranka/zz2"]
+	path = src/libfranka/libfranka/zz2
+	url = ./src/libfranka/libfranka/zz2
+[submodule "src/moveit_msgs"]
+	path = src/moveit_msgs
+	url = ./src/moveit_msgs
+[submodule "src/realsense-ros/real_git"]
+	path = src/realsense-ros/real_git
+	url = ./src/realsense-ros/real_git
+[submodule "src/rviz_visual_tools"]
+	path = src/rviz_visual_tools
+	url = ./src/rviz_visual_tools
+[submodule "src/srdfdom"]
+	path = src/srdfdom
+	url = ./src/srdfdom

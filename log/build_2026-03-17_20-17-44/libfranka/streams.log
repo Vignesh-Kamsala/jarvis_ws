@@ -1,0 +1,12 @@
+[0.721s] Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka': /usr/bin/cmake /home/smal/Pictures/robotic-hand/jarvis_ws/Auto-Path-Planner-main/src/libfranka/libfranka -DCMAKE_INSTALL_PREFIX=/home/smal/Pictures/robotic-hand/jarvis_ws/install/libfranka
+[0.820s] -- Configuring incomplete, errors occurred!
+[0.821s] See also "/home/smal/Pictures/robotic-hand/jarvis_ws/build/libfranka/CMakeFiles/CMakeOutput.log".
+[0.823s] [31mCMake Error at /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:230 (message):
+[0.824s]   Could NOT find Poco (missing: Poco_INCLUDE_DIR Poco_LIBRARIES Net
+[0.825s]   Foundation)
+[0.826s] Call Stack (most recent call first):
+[0.826s]   /usr/share/cmake-3.22/Modules/FindPackageHandleStandardArgs.cmake:594 (_FPHSA_FAILURE_MESSAGE)
+[0.826s]   cmake/FindPoco.cmake:27 (find_package_handle_standard_args)
+[0.826s]   CMakeLists.txt:23 (find_package)
+[0.826s] 
+[0.826s] [0m

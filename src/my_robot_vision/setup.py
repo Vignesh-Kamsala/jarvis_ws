@@ -30,6 +30,7 @@ setup(
             'yolo_pick_node = my_robot_vision.yolo_pick_node:main',
             'contour_trace_node = my_robot_vision.contour_trace_node:main',
             'depth_to_pointcloud = my_robot_vision.depth_to_pointcloud:main',
+            'surface_sweep_node = my_robot_vision.surface_sweep_node:main',
             'record_kinematics = scripts.record_kinematics:main',
         ],
     },

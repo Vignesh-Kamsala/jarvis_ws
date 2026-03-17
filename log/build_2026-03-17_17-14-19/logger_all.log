@@ -1,0 +1,518 @@
+[0.231s] DEBUG:colcon:Command line arguments: ['/usr/bin/colcon', 'build']
+[0.231s] DEBUG:colcon:Parsed command line arguments: Namespace(log_base=None, log_level=None, verb_name='build', build_base='build', install_base='install', merge_install=False, symlink_install=False, test_result_base=None, continue_on_error=False, executor='parallel', parallel_workers=6, event_handlers=None, ignore_user_meta=False, metas=['./colcon.meta'], base_paths=['.'], packages_ignore=None, packages_ignore_regex=None, paths=None, packages_up_to=None, packages_up_to_regex=None, packages_above=None, packages_above_and_dependencies=None, packages_above_depth=None, packages_select_by_dep=None, packages_skip_by_dep=None, packages_skip_up_to=None, packages_select_build_failed=False, packages_skip_build_finished=False, packages_select_test_failures=False, packages_skip_test_passed=False, packages_select=None, packages_skip=None, packages_select_regex=None, packages_skip_regex=None, packages_start=None, packages_end=None, allow_overriding=[], cmake_args=None, cmake_target=None, cmake_target_skip_unavailable=False, cmake_clean_cache=False, cmake_clean_first=False, cmake_force_configure=False, ament_cmake_args=None, catkin_cmake_args=None, catkin_skip_building_tests=False, mixin_files=None, mixin=None, verb_parser=<colcon_mixin.mixin.mixin_argument.MixinArgumentDecorator object at 0xffff99b02d40>, verb_extension=<colcon_core.verb.build.BuildVerb object at 0xffff99cdbb50>, main=<bound method BuildVerb.main of <colcon_core.verb.build.BuildVerb object at 0xffff99cdbb50>>, mixin_verb=('build',))
+[0.593s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) check parameters
+[0.593s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) check parameters
+[0.593s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) check parameters
+[0.593s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) check parameters
+[0.593s] Level 1:colcon.colcon_core.package_discovery:discover_packages(colcon_meta) discover
+[0.594s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) discover
+[0.594s] INFO:colcon.colcon_core.package_discovery:Crawling recursively for packages in '/home/smal/Pictures/robotic-hand/jarvis_ws'
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ignore', 'ignore_ament_install']
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore'
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ignore_ament_install'
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_pkg']
+[0.594s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_pkg'
+[0.595s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['colcon_meta']
+[0.595s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'colcon_meta'
+[0.595s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['ros']
+[0.595s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'ros'
+[0.618s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['cmake', 'python']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'cmake'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extensions ['python_setup_py']
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(.) by extension 'python_setup_py'
+[0.619s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extensions ['ignore', 'ignore_ament_install']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(build) by extension 'ignore'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(build) ignored
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['ignore', 'ignore_ament_install']
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ignore'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ignore_ament_install'
+[0.620s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['colcon_pkg']
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'colcon_pkg'
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['colcon_meta']
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'colcon_meta'
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['ros']
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'ros'
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['cmake', 'python']
+[0.621s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'cmake'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'python'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extensions ['python_setup_py']
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison) by extension 'python_setup_py'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['ignore', 'ignore_ament_install']
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ignore'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ignore_ament_install'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['colcon_pkg']
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'colcon_pkg'
+[0.622s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['colcon_meta']
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'colcon_meta'
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['ros']
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'ros'
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['cmake', 'python']
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'cmake'
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'python'
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extensions ['python_setup_py']
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(contour_plot_vison/__pycache__) by extension 'python_setup_py'
+[0.623s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extensions ['ignore', 'ignore_ament_install']
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(install) by extension 'ignore'
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(install) ignored
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extensions ['ignore', 'ignore_ament_install']
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(log) by extension 'ignore'
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(log) ignored
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ignore', 'ignore_ament_install']
+[0.624s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ignore_ament_install'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_pkg']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_pkg'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['colcon_meta']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'colcon_meta'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['ros']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'ros'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['cmake', 'python']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'cmake'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python'
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extensions ['python_setup_py']
+[0.625s] Level 1:colcon.colcon_core.package_identification:_identify(src) by extension 'python_setup_py'
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['ignore', 'ignore_ament_install']
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ignore'
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ignore_ament_install'
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['colcon_pkg']
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'colcon_pkg'
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['colcon_meta']
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'colcon_meta'
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extensions ['ros']
+[0.626s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_bringup) by extension 'ros'
+[0.631s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_bringup' with type 'ros.ament_cmake' and name 'my_robot_bringup'
+[0.631s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['ignore', 'ignore_ament_install']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ignore'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ignore_ament_install'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['colcon_pkg']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'colcon_pkg'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['colcon_meta']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'colcon_meta'
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extensions ['ros']
+[0.632s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_description) by extension 'ros'
+[0.664s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_description' with type 'ros.ament_cmake' and name 'my_robot_description'
+[0.664s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['ignore', 'ignore_ament_install']
+[0.664s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ignore'
+[0.664s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ignore_ament_install'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['colcon_pkg']
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'colcon_pkg'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['colcon_meta']
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'colcon_meta'
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extensions ['ros']
+[0.665s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_moveit) by extension 'ros'
+[0.667s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_moveit' with type 'ros.ament_cmake' and name 'my_robot_moveit'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['ignore', 'ignore_ament_install']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ignore'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ignore_ament_install'
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['colcon_pkg']
+[0.667s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'colcon_pkg'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['colcon_meta']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'colcon_meta'
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extensions ['ros']
+[0.668s] Level 1:colcon.colcon_core.package_identification:_identify(src/my_robot_vision) by extension 'ros'
+[0.670s] DEBUG:colcon.colcon_core.package_identification:Package 'src/my_robot_vision' with type 'ros.ament_python' and name 'my_robot_vision'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['ignore', 'ignore_ament_install']
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ignore'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ignore_ament_install'
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['colcon_pkg']
+[0.670s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'colcon_pkg'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['colcon_meta']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'colcon_meta'
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extensions ['ros']
+[0.671s] Level 1:colcon.colcon_core.package_identification:_identify(src/pymoveit2) by extension 'ros'
+[0.672s] DEBUG:colcon.colcon_core.package_identification:Package 'src/pymoveit2' with type 'ros.ament_cmake' and name 'pymoveit2'
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['ignore', 'ignore_ament_install']
+[0.672s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ignore'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ignore_ament_install'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['colcon_pkg']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'colcon_pkg'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['colcon_meta']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'colcon_meta'
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extensions ['ros']
+[0.673s] Level 1:colcon.colcon_core.package_identification:_identify(src/robot_controller) by extension 'ros'
+[0.675s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robot_controller' with type 'ros.ament_cmake' and name 'robot_controller'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['ignore', 'ignore_ament_install']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ignore'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ignore_ament_install'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['colcon_pkg']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'colcon_pkg'
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['colcon_meta']
+[0.675s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'colcon_meta'
+[0.676s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extensions ['ros']
+[0.676s] Level 1:colcon.colcon_core.package_identification:_identify(src/robotic_arm_drivers) by extension 'ros'
+[0.678s] DEBUG:colcon.colcon_core.package_identification:Package 'src/robotic_arm_drivers' with type 'ros.ament_python' and name 'robotic_arm_drivers'
+[0.678s] Level 1:colcon.colcon_core.package_discovery:discover_packages(recursive) using defaults
+[0.678s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) discover
+[0.678s] Level 1:colcon.colcon_core.package_discovery:discover_packages(ignore) using defaults
+[0.678s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) discover
+[0.678s] Level 1:colcon.colcon_core.package_discovery:discover_packages(path) using defaults
+[0.718s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) check parameters
+[0.719s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) discover
+[0.724s] DEBUG:colcon.colcon_installed_package_information.package_discovery:Found 374 installed packages in /opt/ros/humble
+[0.728s] Level 1:colcon.colcon_core.package_discovery:discover_packages(prefix_path) using defaults
+[0.816s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_args' from command line to 'None'
+[0.816s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_target' from command line to 'None'
+[0.816s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_clean_cache' from command line to 'False'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_clean_first' from command line to 'False'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'cmake_force_configure' from command line to 'False'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'ament_cmake_args' from command line to 'None'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'catkin_cmake_args' from command line to 'None'
+[0.817s] Level 5:colcon.colcon_core.verb:set package 'my_robot_description' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.817s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_description' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description', 'symlink_install': False, 'test_result_base': None}
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_args' from command line to 'None'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_target' from command line to 'None'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_clean_cache' from command line to 'False'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_clean_first' from command line to 'False'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'cmake_force_configure' from command line to 'False'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'ament_cmake_args' from command line to 'None'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'catkin_cmake_args' from command line to 'None'
+[0.818s] Level 5:colcon.colcon_core.verb:set package 'my_robot_vision' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.818s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_vision' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision', 'symlink_install': False, 'test_result_base': None}
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_args' from command line to 'None'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_target' from command line to 'None'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_clean_cache' from command line to 'False'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_clean_first' from command line to 'False'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'cmake_force_configure' from command line to 'False'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'ament_cmake_args' from command line to 'None'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'catkin_cmake_args' from command line to 'None'
+[0.819s] Level 5:colcon.colcon_core.verb:set package 'pymoveit2' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.819s] DEBUG:colcon.colcon_core.verb:Building package 'pymoveit2' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2', 'symlink_install': False, 'test_result_base': None}
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_args' from command line to 'None'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_target' from command line to 'None'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_clean_cache' from command line to 'False'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_clean_first' from command line to 'False'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'cmake_force_configure' from command line to 'False'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'ament_cmake_args' from command line to 'None'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'catkin_cmake_args' from command line to 'None'
+[0.820s] Level 5:colcon.colcon_core.verb:set package 'robotic_arm_drivers' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.821s] DEBUG:colcon.colcon_core.verb:Building package 'robotic_arm_drivers' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers', 'symlink_install': False, 'test_result_base': None}
+[0.821s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_args' from command line to 'None'
+[0.821s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_target' from command line to 'None'
+[0.821s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.821s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_clean_cache' from command line to 'False'
+[0.821s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_clean_first' from command line to 'False'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'cmake_force_configure' from command line to 'False'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'ament_cmake_args' from command line to 'None'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'catkin_cmake_args' from command line to 'None'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'my_robot_moveit' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.822s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_moveit' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit', 'symlink_install': False, 'test_result_base': None}
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_args' from command line to 'None'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_target' from command line to 'None'
+[0.822s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_clean_cache' from command line to 'False'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_clean_first' from command line to 'False'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'cmake_force_configure' from command line to 'False'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'ament_cmake_args' from command line to 'None'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'catkin_cmake_args' from command line to 'None'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'robot_controller' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.823s] DEBUG:colcon.colcon_core.verb:Building package 'robot_controller' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller', 'symlink_install': False, 'test_result_base': None}
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_args' from command line to 'None'
+[0.823s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_target' from command line to 'None'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_target_skip_unavailable' from command line to 'False'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_clean_cache' from command line to 'False'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_clean_first' from command line to 'False'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'cmake_force_configure' from command line to 'False'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'ament_cmake_args' from command line to 'None'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'catkin_cmake_args' from command line to 'None'
+[0.824s] Level 5:colcon.colcon_core.verb:set package 'my_robot_bringup' build argument 'catkin_skip_building_tests' from command line to 'False'
+[0.824s] DEBUG:colcon.colcon_core.verb:Building package 'my_robot_bringup' with the following arguments: {'ament_cmake_args': None, 'build_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup', 'catkin_cmake_args': None, 'catkin_skip_building_tests': False, 'cmake_args': None, 'cmake_clean_cache': False, 'cmake_clean_first': False, 'cmake_force_configure': False, 'cmake_target': None, 'cmake_target_skip_unavailable': False, 'install_base': '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup', 'merge_install': False, 'path': '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_bringup', 'symlink_install': False, 'test_result_base': None}
+[0.824s] INFO:colcon.colcon_core.executor:Executing jobs using 'parallel' executor
+[0.828s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete
+[0.830s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description' with build type 'ament_cmake'
+[0.830s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_description'
+[0.835s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_core.shell.bat': Not used on non-Windows systems
+[0.835s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.835s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.842s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision' with build type 'ament_python'
+[0.842s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_vision', 'ament_prefix_path')
+[0.843s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.ps1'
+[0.845s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.dsv'
+[0.846s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/ament_prefix_path.sh'
+[0.848s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.848s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.854s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2' with build type 'ament_cmake'
+[0.855s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/pymoveit2'
+[0.855s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.855s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.862s] INFO:colcon.colcon_ros.task.ament_python.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers' with build type 'ament_python'
+[0.863s] Level 1:colcon.colcon_core.shell:create_environment_hook('robotic_arm_drivers', 'ament_prefix_path')
+[0.863s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/ament_prefix_path.ps1'
+[0.864s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/ament_prefix_path.dsv'
+[0.865s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/ament_prefix_path.sh'
+[0.866s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[0.867s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[0.880s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[1.514s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision'
+[1.515s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[1.515s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[1.530s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2 -- -j6 -l6
+[2.216s] INFO:colcon.colcon_core.task.python.build:Building Python package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers'
+[2.216s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.217s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.226s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description -- -j6 -l6
+[2.252s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[2.303s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_description)
+[2.307s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake module files
+[2.309s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_description
+[2.309s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake config files
+[2.310s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_description', 'cmake_prefix_path')
+[2.311s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.ps1'
+[2.312s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.dsv'
+[2.312s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.sh'
+[2.314s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.314s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/pkgconfig/my_robot_description.pc'
+[2.315s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/python3.10/site-packages'
+[2.315s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.316s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.ps1'
+[2.318s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv'
+[2.320s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.sh'
+[2.321s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.bash'
+[2.322s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.zsh'
+[2.324s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/colcon-core/packages/my_robot_description)
+[2.325s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_description)
+[2.326s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake module files
+[2.327s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description' for CMake config files
+[2.328s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_description', 'cmake_prefix_path')
+[2.329s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.ps1'
+[2.329s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.dsv'
+[2.330s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/hook/cmake_prefix_path.sh'
+[2.331s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.331s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/pkgconfig/my_robot_description.pc'
+[2.332s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/lib/python3.10/site-packages'
+[2.333s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/bin'
+[2.333s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.ps1'
+[2.334s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.dsv'
+[2.336s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.sh'
+[2.337s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.bash'
+[2.337s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/my_robot_description/package.zsh'
+[2.338s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description/share/colcon-core/packages/my_robot_description)
+[2.340s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit' with build type 'ament_cmake'
+[2.341s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_moveit'
+[2.342s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.342s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.349s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller' with build type 'ament_cmake'
+[2.349s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robot_controller'
+[2.350s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[2.350s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[2.385s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[2.405s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller -- -j6 -l6
+[3.047s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2 -- -j6 -l6
+[3.051s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2
+[3.181s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data
+[3.212s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(pymoveit2)
+[3.213s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2' for CMake module files
+[3.214s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2' for CMake config files
+[3.216s] Level 1:colcon.colcon_core.shell:create_environment_hook('pymoveit2', 'cmake_prefix_path')
+[3.217s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.ps1'
+[3.218s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2' returned '0': CMAKE_PREFIX_PATH=/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/pymoveit2
+[3.220s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.dsv'
+[3.222s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.sh'
+[3.231s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib'
+[3.233s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/bin'
+[3.233s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pkgconfig/pymoveit2.pc'
+[3.234s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/python3.10/site-packages'
+[3.235s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/bin'
+[3.236s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.ps1'
+[3.239s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.dsv'
+[3.241s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.sh'
+[3.242s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.bash'
+[3.245s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.zsh'
+[3.246s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/colcon-core/packages/pymoveit2)
+[3.252s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(pymoveit2)
+[3.253s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2' for CMake module files
+[3.256s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2' for CMake config files
+[3.258s] Level 1:colcon.colcon_core.shell:create_environment_hook('pymoveit2', 'cmake_prefix_path')
+[3.260s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.ps1'
+[3.261s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.dsv'
+[3.263s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/hook/cmake_prefix_path.sh'
+[3.265s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib'
+[3.265s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/bin'
+[3.266s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/pkgconfig/pymoveit2.pc'
+[3.266s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/lib/python3.10/site-packages'
+[3.267s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/bin'
+[3.268s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.ps1'
+[3.271s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.dsv'
+[3.273s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.sh'
+[3.274s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.bash'
+[3.276s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/pymoveit2/package.zsh'
+[3.278s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/share/colcon-core/packages/pymoveit2)
+[3.284s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit -- -j6 -l6
+[3.288s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
+[3.312s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data
+[3.332s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_moveit)
+[3.333s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit' for CMake module files
+[3.334s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit' for CMake config files
+[3.335s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_moveit', 'cmake_prefix_path')
+[3.336s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.ps1'
+[3.336s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_moveit
+[3.339s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.dsv'
+[3.340s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.sh'
+[3.342s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/bin'
+[3.342s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/lib/pkgconfig/my_robot_moveit.pc'
+[3.342s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/lib/python3.10/site-packages'
+[3.343s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/bin'
+[3.345s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.ps1'
+[3.347s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.dsv'
+[3.352s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.sh'
+[3.354s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.bash'
+[3.355s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.zsh'
+[3.356s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/colcon-core/packages/my_robot_moveit)
+[3.360s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_moveit)
+[3.361s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit' for CMake module files
+[3.362s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit' for CMake config files
+[3.363s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_moveit', 'cmake_prefix_path')
+[3.364s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.ps1'
+[3.366s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.dsv'
+[3.368s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/hook/cmake_prefix_path.sh'
+[3.370s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/bin'
+[3.370s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/lib/pkgconfig/my_robot_moveit.pc'
+[3.370s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/lib/python3.10/site-packages'
+[3.371s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/bin'
+[3.372s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.ps1'
+[3.374s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.dsv'
+[3.376s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.sh'
+[3.377s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.bash'
+[3.378s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/my_robot_moveit/package.zsh'
+[3.379s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit/share/colcon-core/packages/my_robot_moveit)
+[3.386s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller -- -j6 -l6
+[3.390s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller
+[3.513s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_controller)
+[3.514s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller' for CMake module files
+[3.514s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/robot_controller
+[3.515s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller' for CMake config files
+[3.516s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_controller', 'cmake_prefix_path')
+[3.517s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.ps1'
+[3.518s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.dsv'
+[3.519s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.sh'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/bin'
+[3.520s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/pkgconfig/robot_controller.pc'
+[3.521s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/python3.10/site-packages'
+[3.521s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/bin'
+[3.522s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.ps1'
+[3.523s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.dsv'
+[3.524s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.sh'
+[3.525s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.bash'
+[3.525s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.zsh'
+[3.526s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/colcon-core/packages/robot_controller)
+[3.527s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robot_controller)
+[3.527s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller' for CMake module files
+[3.528s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller' for CMake config files
+[3.529s] Level 1:colcon.colcon_core.shell:create_environment_hook('robot_controller', 'cmake_prefix_path')
+[3.530s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.ps1'
+[3.531s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.dsv'
+[3.531s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/hook/cmake_prefix_path.sh'
+[3.532s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib'
+[3.532s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/bin'
+[3.533s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/pkgconfig/robot_controller.pc'
+[3.533s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/lib/python3.10/site-packages'
+[3.534s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/bin'
+[3.534s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.ps1'
+[3.535s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.dsv'
+[3.536s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.sh'
+[3.537s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.bash'
+[3.538s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/robot_controller/package.zsh'
+[3.539s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/robot_controller/share/colcon-core/packages/robot_controller)
+[3.858s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision' for CMake module files
+[3.860s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_vision' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/my_robot_vision build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_vision/install.log --single-version-externally-managed install_data
+[3.861s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision' for CMake config files
+[3.863s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib'
+[3.863s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/bin'
+[3.864s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/pkgconfig/my_robot_vision.pc'
+[3.864s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages'
+[3.864s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_vision', 'pythonpath')
+[3.865s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/pythonpath.ps1'
+[3.867s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/pythonpath.dsv'
+[3.867s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/hook/pythonpath.sh'
+[3.869s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/bin'
+[3.869s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_vision)
+[3.870s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/package.ps1'
+[3.872s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/package.dsv'
+[3.873s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/package.sh'
+[3.874s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/package.bash'
+[3.875s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/my_robot_vision/package.zsh'
+[3.876s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/share/colcon-core/packages/my_robot_vision)
+[3.877s] INFO:colcon.colcon_ros.task.ament_cmake.build:Building ROS package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_bringup' with build type 'ament_cmake'
+[3.878s] INFO:colcon.colcon_cmake.task.cmake.build:Building CMake package in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/my_robot_bringup'
+[3.878s] INFO:colcon.colcon_core.shell:Skip shell extension 'powershell' for command environment: Not usable outside of PowerShell
+[3.878s] DEBUG:colcon.colcon_core.shell:Skip shell extension 'dsv' for command environment
+[3.902s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup -- -j6 -l6
+[3.993s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --build /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup -- -j6 -l6
+[3.995s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoking command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup
+[3.998s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers' for CMake module files
+[3.999s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/src/robotic_arm_drivers' returned '0': PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../build/robotic_arm_drivers build --build-base /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/build install --record /home/smal/Pictures/robotic-hand/jarvis_ws/build/robotic_arm_drivers/install.log --single-version-externally-managed install_data
+[4.000s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers' for CMake config files
+[4.001s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib'
+[4.002s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/bin'
+[4.002s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/pkgconfig/robotic_arm_drivers.pc'
+[4.002s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/lib/python3.10/site-packages'
+[4.002s] Level 1:colcon.colcon_core.shell:create_environment_hook('robotic_arm_drivers', 'pythonpath')
+[4.003s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath.ps1'
+[4.004s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath.dsv'
+[4.005s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/hook/pythonpath.sh'
+[4.008s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/bin'
+[4.008s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(robotic_arm_drivers)
+[4.009s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/package.ps1'
+[4.010s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/package.dsv'
+[4.011s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/package.sh'
+[4.012s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/package.bash'
+[4.013s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/robotic_arm_drivers/package.zsh'
+[4.013s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/robotic_arm_drivers/share/colcon-core/packages/robotic_arm_drivers)
+[4.027s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_bringup)
+[4.029s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup' for CMake module files
+[4.029s] DEBUG:colcon.colcon_core.event_handler.log_command:Invoked command in '/home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup' returned '0': AMENT_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:${AMENT_PREFIX_PATH} CMAKE_PREFIX_PATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_moveit:/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_description:/opt/ros/humble PYTHONPATH=/home/smal/Pictures/robotic-hand/jarvis_ws/install/pymoveit2/local/lib/python3.10/dist-packages:/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_vision/lib/python3.10/site-packages:${PYTHONPATH} /usr/bin/cmake --install /home/smal/Pictures/robotic-hand/jarvis_ws/build/my_robot_bringup
+[4.032s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup' for CMake config files
+[4.034s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_bringup', 'cmake_prefix_path')
+[4.035s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.ps1'
+[4.037s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.dsv'
+[4.040s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.sh'
+[4.042s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/bin'
+[4.043s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/lib/pkgconfig/my_robot_bringup.pc'
+[4.044s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/lib/python3.10/site-packages'
+[4.045s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/bin'
+[4.046s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.ps1'
+[4.048s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.dsv'
+[4.049s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.sh'
+[4.050s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.bash'
+[4.051s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.zsh'
+[4.052s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/colcon-core/packages/my_robot_bringup)
+[4.055s] Level 1:colcon.colcon_core.environment:create_environment_scripts_only(my_robot_bringup)
+[4.055s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup' for CMake module files
+[4.057s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup' for CMake config files
+[4.057s] Level 1:colcon.colcon_core.shell:create_environment_hook('my_robot_bringup', 'cmake_prefix_path')
+[4.058s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.ps1'
+[4.060s] INFO:colcon.colcon_core.shell:Creating environment descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.dsv'
+[4.061s] INFO:colcon.colcon_core.shell:Creating environment hook '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/hook/cmake_prefix_path.sh'
+[4.064s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/bin'
+[4.065s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/lib/pkgconfig/my_robot_bringup.pc'
+[4.065s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/lib/python3.10/site-packages'
+[4.066s] Level 1:colcon.colcon_core.environment:checking '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/bin'
+[4.067s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.ps1'
+[4.069s] INFO:colcon.colcon_core.shell:Creating package descriptor '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.dsv'
+[4.071s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.sh'
+[4.073s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.bash'
+[4.075s] INFO:colcon.colcon_core.shell:Creating package script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/my_robot_bringup/package.zsh'
+[4.077s] Level 1:colcon.colcon_core.environment:create_file_with_runtime_dependencies(/home/smal/Pictures/robotic-hand/jarvis_ws/install/my_robot_bringup/share/colcon-core/packages/my_robot_bringup)
+[4.078s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:closing loop
+[4.081s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:loop closed
+[4.082s] DEBUG:colcon.colcon_parallel_executor.executor.parallel:run_until_complete finished with '0'
+[4.082s] DEBUG:colcon.colcon_core.event_reactor:joining thread
+[4.096s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.terminal_notifier': Not used on non-Darwin systems
+[4.097s] INFO:colcon.colcon_core.plugin_system:Skipping extension 'colcon_notification.desktop_notification.win32': Not used on non-Windows systems
+[4.097s] INFO:colcon.colcon_notification.desktop_notification:Sending desktop notification using 'notify2'
+[4.128s] DEBUG:colcon.colcon_core.event_reactor:joined thread
+[4.129s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.ps1'
+[4.133s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/smal/Pictures/robotic-hand/jarvis_ws/install/_local_setup_util_ps1.py'
+[4.137s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.ps1'
+[4.139s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.sh'
+[4.140s] INFO:colcon.colcon_core.shell:Creating prefix util module '/home/smal/Pictures/robotic-hand/jarvis_ws/install/_local_setup_util_sh.py'
+[4.142s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.sh'
+[4.145s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.bash'
+[4.146s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.bash'
+[4.149s] INFO:colcon.colcon_core.shell:Creating prefix script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/local_setup.zsh'
+[4.150s] INFO:colcon.colcon_core.shell:Creating prefix chain script '/home/smal/Pictures/robotic-hand/jarvis_ws/install/setup.zsh'
