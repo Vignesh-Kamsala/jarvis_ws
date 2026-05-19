@@ -44,6 +44,7 @@ def generate_launch_description():
         parameters=[
             moveit_config.to_dict(),
             {"use_sim_time": is_sim},
+            {"publish_robot_description": True},
             {"publish_robot_description_semantic": True}
         ],
         arguments=["--ros-args", "--log-level", "info"],
